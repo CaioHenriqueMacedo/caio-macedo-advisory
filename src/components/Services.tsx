@@ -27,6 +27,13 @@ export function Services() {
   const { locale } = useLocale()
   const c = copy[locale].services
   const reduced = useReducedMotion()
+  const [dragEnabled, setDragEnabled] = useState(false)
+
+  // Dragging is decided from the user's motion preference, which is unknown during SSR.
+  // Enabling it only after mount keeps the first client render identical to the server HTML.
+  useEffect(() => {
+    setDragEnabled(!reduced)
+  }, [reduced])
 
   const viewportRef = useRef<HTMLDivElement>(null)
   const trackRef = useRef<HTMLUListElement>(null)
@@ -190,7 +197,7 @@ export function Services() {
         <motion.ul
           ref={trackRef}
           style={{ x }}
-          drag={reduced ? false : 'x'}
+          drag={dragEnabled ? 'x' : false}
           dragConstraints={{ left: -maxDrag, right: 0 }}
           dragElastic={0.06}
           dragMomentum={false}

@@ -1,6 +1,6 @@
 'use client'
 
-import { motion, useReducedMotion } from 'framer-motion'
+import { motion } from 'framer-motion'
 import { copy } from '@/src/data/copy'
 import { useLocale } from './LocaleProvider'
 import { CinemaMask, EASE_SECONDARY } from './MotionPrimitives'
@@ -8,7 +8,6 @@ import { CinemaMask, EASE_SECONDARY } from './MotionPrimitives'
 export function StrategicAI() {
   const { locale } = useLocale()
   const c = copy[locale].strategic
-  const reduced = useReducedMotion()
 
   return (
     <section id="ia-estrategica" data-band="light" className="band-light relative">
@@ -94,39 +93,30 @@ export function StrategicAI() {
         aria-label={c.marqueeLabel}
         className="marquee relative mt-20 border-y border-band md:mt-28 lg:mt-36"
       >
-        {reduced ? (
-          <ul className="flex flex-wrap items-center gap-x-8 gap-y-3 px-5 py-6 md:px-10 lg:px-14">
-            {c.marquee.map((item) => (
-              <li key={item} className="flex items-center gap-8">
-                <span className="font-display text-2xl font-medium uppercase tracking-[-0.03em] text-band md:text-3xl">
-                  {item}
-                </span>
-                <span aria-hidden className="size-2 bg-crimson" />
-              </li>
+        <div className="overflow-hidden py-6">
+          <div className="marquee-track flex w-max items-center">
+            {[0, 1].map((copyIndex) => (
+              <ul
+                key={copyIndex}
+                aria-hidden={copyIndex === 1 ? true : undefined}
+                className={
+                  copyIndex === 1
+                    ? 'marquee-clone flex shrink-0 items-center'
+                    : 'flex shrink-0 items-center'
+                }
+              >
+                {c.marquee.map((item) => (
+                  <li key={item} className="flex items-center">
+                    <span className="font-display text-2xl font-medium uppercase tracking-[-0.03em] text-band md:text-3xl">
+                      {item}
+                    </span>
+                    <span aria-hidden className="mx-8 size-2 bg-crimson md:mx-12" />
+                  </li>
+                ))}
+              </ul>
             ))}
-          </ul>
-        ) : (
-          <div className="overflow-hidden py-6">
-            <div className="marquee-track flex w-max items-center">
-              {[0, 1].map((copyIndex) => (
-                <ul
-                  key={copyIndex}
-                  aria-hidden={copyIndex === 1 ? true : undefined}
-                  className="flex shrink-0 items-center"
-                >
-                  {c.marquee.map((item) => (
-                    <li key={item} className="flex items-center">
-                      <span className="font-display text-2xl font-medium uppercase tracking-[-0.03em] text-band md:text-3xl">
-                        {item}
-                      </span>
-                      <span aria-hidden className="mx-8 size-2 bg-crimson md:mx-12" />
-                    </li>
-                  ))}
-                </ul>
-              ))}
-            </div>
           </div>
-        )}
+        </div>
       </div>
     </section>
   )
