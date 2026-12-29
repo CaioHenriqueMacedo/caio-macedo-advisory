@@ -12,17 +12,13 @@ import { Contact } from './Contact'
 import { Dossier } from './Dossier'
 import { Header } from './Header'
 import { Hero } from './Hero'
-import { IntroScan } from './IntroScan'
 import { LocaleProvider, useLocale } from './LocaleProvider'
-import {
-  EASE_PRIMARY,
-  MotionRoot,
-  ScrollProgress,
-  StudioCursor,
-} from './MotionPrimitives'
+import { EASE_PRIMARY, MotionRoot, ScrollProgress } from './MotionPrimitives'
 import { Preloader } from './Preloader'
-import { Principles } from './Principles'
+import { Services } from './Services'
 import { StackMatrix } from './StackMatrix'
+import { StrategicAI } from './StrategicAI'
+import { StudioCursor } from './StudioCursor'
 import { WorkIndex } from './WorkIndex'
 
 const PRELOAD_KEY = 'ch:preloader:v2'
@@ -185,9 +181,9 @@ function PortfolioExperience() {
           className="origin-top will-change-transform"
         >
           <main id="conteudo" aria-label={c.a11y.main}>
-            <Hero started={phase === 'ready'} onDownloadSummary={downloadSummary} />
-            <IntroScan />
-            <Principles />
+            <Hero started={phase === 'ready'} />
+            <StrategicAI />
+            <Services />
             <WorkIndex onOpenCase={openCase} />
             <StackMatrix />
             <Contact />

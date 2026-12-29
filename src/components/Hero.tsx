@@ -1,48 +1,33 @@
 'use client'
 
-import { motion, useReducedMotion, useScroll, useSpring, useTransform } from 'framer-motion'
-import { ArrowDown, ArrowDownToLine } from 'lucide-react'
-import { useRef } from 'react'
+import Image from 'next/image'
+import { motion } from 'framer-motion'
+import { ArrowDown, ArrowUpRight } from 'lucide-react'
 import { copy } from '@/src/data/copy'
-import { cn } from '@/lib/utils'
 import { Clock } from './Clock'
 import { useLocale } from './LocaleProvider'
 import { CinemaMask, EASE_PRIMARY } from './MotionPrimitives'
 
 interface HeroProps {
   started: boolean
-  onDownloadSummary: () => void
 }
 
-export function Hero({ started, onDownloadSummary }: HeroProps) {
+export function Hero({ started }: HeroProps) {
   const { locale } = useLocale()
   const c = copy[locale].hero
-  const sectionRef = useRef<HTMLElement>(null)
-  const reduced = useReducedMotion()
-
-  const { scrollYProgress } = useScroll({
-    target: sectionRef,
-    offset: ['start start', 'end start'],
-  })
-  const nameYRaw = useTransform(scrollYProgress, [0, 1], [0, 96])
-  const asideYRaw = useTransform(scrollYProgress, [0, 1], [0, 44])
-  const nameY = useSpring(nameYRaw, { stiffness: 120, damping: 30, restDelta: 0.001 })
-  const asideY = useSpring(asideYRaw, { stiffness: 120, damping: 30, restDelta: 0.001 })
+  const lastLine = c.lines.length - 1
 
   return (
     <section
-      ref={sectionRef}
-      id="inicio"
+      id="home"
       data-band="dark"
-      className="band-dark relative overflow-hidden"
+      className="band-dark relative z-10 isolate flex flex-col overflow-hidden md:min-h-[100svh]"
     >
       <div className="grain" aria-hidden />
 
-      <div className="relative z-10 px-5 pt-24 md:px-10 md:pt-32 lg:px-14">
+      <div className="relative z-10 flex flex-1 flex-col px-5 pt-24 md:px-10 md:pt-28 lg:px-14 lg:pt-32">
         <div className="label-mono flex flex-wrap items-center justify-between gap-x-6 gap-y-2 border-b border-band pb-4 text-band-muted">
-          <span>
-            ({c.section}) — {c.metaLeft}
-          </span>
+          <span>{c.metaLeft}</span>
           <span className="flex items-center gap-3 md:gap-5">
             <span className="hidden sm:inline">{c.metaRight}</span>
             <span aria-hidden className="hidden h-3 w-px bg-hair-dark sm:inline-block" />
@@ -53,112 +38,107 @@ export function Hero({ started, onDownloadSummary }: HeroProps) {
           </span>
         </div>
 
-        <div className="grid grid-cols-12 gap-x-6 pt-10 md:pt-14">
-          <div className="col-span-12 lg:col-span-9">
+        <div className="grid flex-1 grid-cols-12 gap-x-6 pb-10 pt-10 md:pb-12 md:pt-14 lg:pb-14 lg:pt-16">
+          <div className="col-span-12 md:col-span-8 xl:col-span-7">
             <motion.p
               initial={{ opacity: 0 }}
               animate={{ opacity: started ? 1 : 0 }}
               transition={{ duration: 0.6, ease: EASE_PRIMARY, delay: started ? 0.1 : 0 }}
-              className="label-mono flex items-center gap-3 text-band-muted"
+              className="label-mono flex items-start gap-3 text-band-muted"
             >
-              <span aria-hidden className="size-2 bg-crimson" />
-              {c.eyebrow}
+              <span aria-hidden className="mt-[0.42em] size-2 shrink-0 bg-crimson" />
+              <span className="max-w-[50ch]">{c.eyebrow}</span>
             </motion.p>
 
-            <motion.div style={{ y: reduced ? 0 : nameY }}>
-              <CinemaMask
-                mode="controlled"
-                show={started}
-                delay={0.15}
-                stagger={0.07}
-                as="h1"
-                className="display-hero mt-6 text-band md:mt-8"
-                lines={[
-                  c.lines[0],
-                  <>
-                    {c.lines[1]}
-                    <span
-                      aria-hidden
-                      className="ml-[0.06em] inline-block size-[0.12em] bg-crimson align-baseline"
-                    />
-                  </>,
-                ]}
-              />
-            </motion.div>
+            <CinemaMask
+              mode="controlled"
+              show={started}
+              delay={0.18}
+              stagger={0.09}
+              as="h1"
+              className="display-hero-statement mt-6 text-band md:mt-8"
+              lines={c.lines.map((line, index) =>
+                index === lastLine ? (
+                  <span key={line} className="text-crimson">
+                    {line}
+                  </span>
+                ) : (
+                  line
+                ),
+              )}
+            />
 
-            <div className="mt-8 flex flex-col gap-3 border-t border-band pt-5 md:mt-10 md:flex-row md:items-center md:justify-between">
-              <p className="label-mono text-band">{c.name}</p>
-              <p className="label-mono flex items-center gap-2 text-band-muted">
-                <span aria-hidden className="size-2 bg-rust" />
-                {c.availability}
-              </p>
-            </div>
-          </div>
-
-          <motion.aside
-            style={{ y: reduced ? 0 : asideY }}
-            className="col-span-12 mt-10 lg:col-span-3 lg:mt-0 lg:border-l lg:border-band lg:pl-6"
-          >
-            <dl className="border-t border-band lg:border-t-0">
-              {c.aside.map((row) => (
-                <div
-                  key={row.k}
-                  className="grid grid-cols-12 gap-x-3 border-b border-band py-4 lg:grid-cols-1 lg:gap-y-1.5"
-                >
-                  <dt className="label-mono col-span-4 text-band-muted lg:col-span-1">{row.k}</dt>
-                  <dd className="col-span-8 text-sm leading-snug text-band lg:col-span-1">{row.v}</dd>
-                </div>
-              ))}
-            </dl>
-            <p className="label-mono mt-5 hidden items-center gap-2 text-band-muted lg:flex">
-              <span aria-hidden className="inline-block h-px w-6 bg-hair-dark" />
-              {c.scroll}
-            </p>
-          </motion.aside>
-        </div>
-
-        <div className="mt-14 grid grid-cols-12 items-end gap-x-6 gap-y-8 md:mt-20">
-          <div className="col-span-12 lg:col-span-7">
-            <p className="max-w-[26ch] font-display text-[1.7rem] leading-[1.2] tracking-[-0.025em] text-band md:max-w-[34ch] md:text-[2.15rem]">
-              {c.statement}
-            </p>
-            <p className="mt-5 max-w-[60ch] text-base leading-relaxed text-band-muted md:text-lg">
-              {c.lead}
-            </p>
-          </div>
-          <div className="col-span-12 flex flex-col items-start gap-3 lg:col-span-5 lg:items-end lg:pb-1">
-            <a href="#trabalho" className="btn btn-solid group w-full sm:w-auto">
-              {c.ctaPrimary}
-              <ArrowDown
-                aria-hidden
-                className="size-4 transition-transform duration-300 group-hover:translate-y-0.5"
-                strokeWidth={1.5}
-              />
-            </a>
-            <button type="button" onClick={onDownloadSummary} className="btn btn-hairline w-full sm:w-auto">
-              {c.ctaSecondary}
-              <ArrowDownToLine aria-hidden className="size-4" strokeWidth={1.5} />
-            </button>
+            <motion.p
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: started ? 1 : 0, y: started ? 0 : 16 }}
+              transition={{ duration: 0.8, ease: EASE_PRIMARY, delay: started ? 0.65 : 0 }}
+              className="mt-8 max-w-[40ch] text-base leading-relaxed text-band-muted md:mt-10 md:text-lg"
+            >
+              {c.subtitle}
+            </motion.p>
           </div>
         </div>
       </div>
 
-      <div className="relative z-10 mt-16 border-t border-band md:mt-24">
-        <dl className="grid grid-cols-12 px-5 md:px-10 lg:px-14">
-          {c.facts.map((fact, index) => (
-            <div
-              key={fact.k}
-              className={cn(
-                'col-span-12 border-b border-band py-6 md:col-span-4 md:border-b-0 md:border-l md:pl-6',
-                index === 0 && 'md:border-l-0 md:pl-0',
-                index === c.facts.length - 1 && 'border-b-0',
+      <div className="relative z-10 flex flex-col gap-6 border-t border-band px-5 pb-8 pt-8 md:px-10 lg:px-14">
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: started ? 1 : 0, y: started ? 0 : 16 }}
+          transition={{ duration: 0.8, ease: EASE_PRIMARY, delay: started ? 0.78 : 0 }}
+          className="flex flex-col gap-3 sm:flex-row sm:items-center"
+        >
+          <a href="#contato" className="btn btn-solid btn-lg group">
+            {c.ctaPrimary}
+            <ArrowUpRight
+              aria-hidden
+              className="size-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+              strokeWidth={1.5}
+            />
+          </a>
+          <a href="#projetos" className="btn btn-hairline btn-lg group">
+            {c.ctaSecondary}
+            <ArrowDown
+              aria-hidden
+              className="size-4 transition-transform duration-300 group-hover:translate-y-0.5"
+              strokeWidth={1.5}
+            />
+          </a>
+        </motion.div>
+
+        <motion.ul
+          initial={{ opacity: 0 }}
+          animate={{ opacity: started ? 1 : 0 }}
+          transition={{ duration: 0.8, ease: EASE_PRIMARY, delay: started ? 0.9 : 0 }}
+          className="label-mono flex flex-wrap items-center gap-x-5 gap-y-2 text-band-muted"
+        >
+          {c.status.map((item, index) => (
+            <li key={item} className="flex items-center gap-5">
+              {index > 0 ? (
+                <span aria-hidden className="h-3 w-px bg-hair-dark" />
+              ) : (
+                <span aria-hidden className="size-1.5 bg-crimson" />
               )}
-            >
-              <dt className="label-mono text-band-muted">{fact.k}</dt>
-              <dd className="mt-2 max-w-[36ch] text-base leading-snug text-band">{fact.v}</dd>
-            </div>
+              <span className={index === c.status.length - 1 ? 'text-band' : undefined}>
+                {item}
+              </span>
+            </li>
           ))}
-        </dl>
+        </motion.ul>
+      </div>
+
+      {/* Portrait lives on the hero canvas as a single masked layer: in flow on
+          small screens, right-anchored from md up. The height cap keeps the
+          framing consistent when the hero is taller than it is wide. */}
+      <div className="hero-portrait-layer pointer-events-none relative aspect-[16/11] w-full select-none sm:aspect-[16/10] md:absolute md:left-auto md:right-0 md:top-0 md:aspect-auto md:h-full md:max-h-[96vw] md:w-[65vw]">
+        <Image
+          src="/images/hero-portrait.jpg"
+          alt={c.portraitAlt}
+          fill
+          priority
+          quality={100}
+          sizes="(max-width: 768px) 100vw, 65vw"
+          className="select-none object-cover object-center"
+        />
       </div>
     </section>
   )

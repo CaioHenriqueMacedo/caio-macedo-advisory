@@ -102,7 +102,7 @@ export function Contact() {
   return (
     <section id="contato" data-band="light" className="band-light relative">
       <div className="relative z-10 px-5 py-24 md:px-10 md:py-36 lg:px-14 lg:py-44">
-        <SectionHeading index="06" label={c.label} lines={c.title} />
+        <SectionHeading label={c.label} lines={c.title} />
 
         <div className="mt-12 grid grid-cols-12 gap-x-6 gap-y-16 md:mt-16">
           <div className="col-span-12 lg:col-span-5">

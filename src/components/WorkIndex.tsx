@@ -86,9 +86,9 @@ export function WorkIndex({ onOpenCase }: WorkIndexProps) {
   }
 
   return (
-    <section id="trabalho" data-band="light" className="band-light relative">
+    <section id="projetos" data-band="light" className="band-light relative">
       <div className="relative z-10 px-5 py-24 md:px-10 md:py-36 lg:px-14 lg:py-44">
-        <SectionHeading index="04" label={c.label} lines={c.title} lead={c.lead} />
+        <SectionHeading label={c.label} lines={c.title} lead={c.lead} />
 
         <div className="mt-12 flex flex-wrap items-center justify-between gap-x-6 gap-y-4 md:mt-16">
           <div role="group" aria-label={c.filterLabel} className="inline-flex flex-wrap border border-band p-1">
@@ -170,15 +170,7 @@ export function WorkIndex({ onOpenCase }: WorkIndexProps) {
                   className="group block w-full text-left"
                 >
                   <div className="grid grid-cols-12 items-baseline gap-x-4 gap-y-3 py-6 md:py-8">
-                    <span className="label-mono col-span-2 flex items-center gap-2 text-band-muted lg:col-span-1">
-                      <span
-                        aria-hidden
-                        className="hidden size-2 bg-crimson opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100 lg:inline-block"
-                      />
-                      ({item.index})
-                    </span>
-
-                    <h3 className="display-row col-span-10 text-band transition-transform duration-500 ease-out group-hover:translate-x-2 lg:col-span-6 lg:group-hover:translate-x-4">
+                    <h3 className="display-row col-span-12 text-band transition-transform duration-500 ease-out group-hover:translate-x-2 lg:col-span-7 lg:group-hover:translate-x-4">
                       {item.title[locale]}
                     </h3>
 
@@ -221,9 +213,7 @@ export function WorkIndex({ onOpenCase }: WorkIndexProps) {
               {previewCase ? (
                 <div className="band-dark w-[320px] border border-hair-dark bg-obsidian p-5 text-band">
                   <div className="label-mono flex items-center justify-between gap-3 text-band-muted">
-                    <span>
-                      ({previewCase.index}) — {categoryLabels[previewCase.category][locale]}
-                    </span>
+                    <span>{categoryLabels[previewCase.category][locale]}</span>
                     <span className="tabular-nums">{previewCase.period[locale]}</span>
                   </div>
 

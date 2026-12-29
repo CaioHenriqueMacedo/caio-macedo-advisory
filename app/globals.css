@@ -105,6 +105,23 @@
   text-transform: uppercase;
 }
 
+@utility display-hero-statement {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(2.45rem, 5vw, 5.25rem);
+  line-height: 0.94;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+}
+
+@utility display-statement {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(2.1rem, 4.4vw, 4.3rem);
+  line-height: 0.96;
+  letter-spacing: -0.04em;
+}
+
 @utility display-section {
   font-family: var(--font-display);
   font-weight: 600;
@@ -234,6 +251,17 @@
     color 0.35s ease;
 }
 
+.btn-lg {
+  height: 3.25rem;
+  padding: 0 1.5rem;
+  font-size: 0.75rem;
+}
+
+.btn-header {
+  height: 2.5rem;
+  padding: 0 0.875rem;
+}
+
 .btn-solid {
   background-color: var(--ds-crimson);
   border-color: var(--ds-crimson);
@@ -315,6 +343,149 @@
 }
 
 /* ------------------------------------------------------------------ */
+/*  Hero portrait — one canvas layer that dissolves into obsidian      */
+/*  Mobile: full-bleed band, faded on every edge.                      */
+/*  Desktop: right-anchored layer; the horizontal reveal keeps the     */
+/*  face at 100% while the left, right and base melt into #0A0A0B.      */
+/* ------------------------------------------------------------------ */
+
+.hero-portrait-layer {
+  -webkit-mask-image:
+    linear-gradient(
+      to right,
+      transparent 0%,
+      rgba(0, 0, 0, 0.35) 6%,
+      #000 18%,
+      #000 82%,
+      rgba(0, 0, 0, 0.35) 94%,
+      transparent 100%
+    ),
+    linear-gradient(
+      to bottom,
+      transparent 0%,
+      rgba(0, 0, 0, 0.45) 4%,
+      #000 12%,
+      #000 74%,
+      transparent 100%
+    ),
+    radial-gradient(
+      ellipse 86% 88% at 50% 42%,
+      #000 58%,
+      rgba(0, 0, 0, 0.82) 82%,
+      transparent 100%
+    );
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(
+      to right,
+      transparent 0%,
+      rgba(0, 0, 0, 0.35) 6%,
+      #000 18%,
+      #000 82%,
+      rgba(0, 0, 0, 0.35) 94%,
+      transparent 100%
+    ),
+    linear-gradient(
+      to bottom,
+      transparent 0%,
+      rgba(0, 0, 0, 0.45) 4%,
+      #000 12%,
+      #000 74%,
+      transparent 100%
+    ),
+    radial-gradient(
+      ellipse 86% 88% at 50% 42%,
+      #000 58%,
+      rgba(0, 0, 0, 0.82) 82%,
+      transparent 100%
+    );
+  mask-composite: intersect;
+}
+
+@media (min-width: 768px) {
+  .hero-portrait-layer {
+    -webkit-mask-image:
+      linear-gradient(
+        to right,
+        transparent 0%,
+        rgba(0, 0, 0, 0.08) 5%,
+        rgba(0, 0, 0, 0.2) 12%,
+        rgba(0, 0, 0, 0.45) 22%,
+        rgba(0, 0, 0, 0.78) 31%,
+        rgba(0, 0, 0, 0.95) 36%,
+        #000 40%,
+        #000 68%,
+        rgba(0, 0, 0, 0.72) 83%,
+        rgba(0, 0, 0, 0.25) 94%,
+        transparent 100%
+      ),
+      linear-gradient(
+        to bottom,
+        transparent 0%,
+        transparent 4.2%,
+        rgba(0, 0, 0, 0.45) 5.6%,
+        rgba(0, 0, 0, 0.9) 7.2%,
+        #000 8.6%,
+        #000 100%
+      ),
+      linear-gradient(
+        to top,
+        transparent 0%,
+        rgba(0, 0, 0, 0.25) 6%,
+        rgba(0, 0, 0, 0.8) 14%,
+        #000 22%,
+        #000 100%
+      ),
+      radial-gradient(
+        ellipse 82% 86% at 54% 40%,
+        #000 56%,
+        rgba(0, 0, 0, 0.85) 80%,
+        transparent 100%
+      );
+    -webkit-mask-composite: source-in;
+    mask-image:
+      linear-gradient(
+        to right,
+        transparent 0%,
+        rgba(0, 0, 0, 0.08) 5%,
+        rgba(0, 0, 0, 0.2) 12%,
+        rgba(0, 0, 0, 0.45) 22%,
+        rgba(0, 0, 0, 0.78) 31%,
+        rgba(0, 0, 0, 0.95) 36%,
+        #000 40%,
+        #000 68%,
+        rgba(0, 0, 0, 0.72) 83%,
+        rgba(0, 0, 0, 0.25) 94%,
+        transparent 100%
+      ),
+      linear-gradient(
+        to bottom,
+        transparent 0%,
+        transparent 4.2%,
+        rgba(0, 0, 0, 0.45) 5.6%,
+        rgba(0, 0, 0, 0.9) 7.2%,
+        #000 8.6%,
+        #000 100%
+      ),
+      linear-gradient(
+        to top,
+        transparent 0%,
+        rgba(0, 0, 0, 0.25) 6%,
+        rgba(0, 0, 0, 0.8) 14%,
+        #000 22%,
+        #000 100%
+      ),
+      radial-gradient(
+        ellipse 82% 86% at 54% 40%,
+        #000 56%,
+        rgba(0, 0, 0, 0.85) 80%,
+        transparent 100%
+      );
+    mask-composite: intersect;
+  }
+}
+
+/* ------------------------------------------------------------------ */
 /*  Studio cursor (fine pointers only)                                 */
 /* ------------------------------------------------------------------ */
 
@@ -327,6 +498,46 @@
   html.studio-cursor input,
   html.studio-cursor textarea {
     cursor: text !important;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/*  Editorial marquee — seamless loop, frozen for reduced motion       */
+/* ------------------------------------------------------------------ */
+
+.marquee-track {
+  animation: marquee-x 42s linear infinite;
+  will-change: transform;
+}
+
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+@keyframes marquee-x {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    animation: none;
+    width: 100%;
+  }
+
+  .marquee-track > ul {
+    flex-wrap: wrap;
+    width: 100%;
+    row-gap: 0.75rem;
+    padding-inline: clamp(1.25rem, 3.5vw, 3.5rem);
+  }
+
+  .marquee-clone {
+    display: none;
   }
 }
 

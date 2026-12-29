@@ -4,8 +4,6 @@ import {
   MotionConfig,
   motion,
   useInView,
-  useMotionValue,
-  useReducedMotion,
   useScroll,
   useSpring,
   type MotionValue,
@@ -113,83 +111,6 @@ export function ScrollProgress() {
       className="pointer-events-none fixed inset-x-0 top-0 z-[60] h-[2px] origin-left bg-crimson"
       style={{ scaleX }}
     />
-  )
-}
-
-/* ------------------------------------------------------------------ */
-/*  Studio cursor — fine pointers only                                 */
-/* ------------------------------------------------------------------ */
-
-export function StudioCursor() {
-  const fine = useFinePointer()
-  const reduced = useReducedMotion()
-  const x = useMotionValue(-200)
-  const y = useMotionValue(-200)
-  const ringX = useSpring(x, {
-    stiffness: reduced ? 1200 : 240,
-    damping: reduced ? 120 : 26,
-    mass: 0.45,
-  })
-  const ringY = useSpring(y, {
-    stiffness: reduced ? 1200 : 240,
-    damping: reduced ? 120 : 26,
-    mass: 0.45,
-  })
-  const [active, setActive] = useState(false)
-
-  useEffect(() => {
-    if (!fine) return
-    const root = document.documentElement
-    root.classList.add('studio-cursor')
-
-    const onMove = (event: PointerEvent) => {
-      x.set(event.clientX)
-      y.set(event.clientY)
-    }
-    const onOver = (event: PointerEvent) => {
-      const target = event.target
-      setActive(Boolean(target instanceof Element && target.closest('a, button, [data-cursor]')))
-    }
-    const onLeave = () => {
-      x.set(-200)
-      y.set(-200)
-    }
-
-    window.addEventListener('pointermove', onMove, { passive: true })
-    window.addEventListener('pointerover', onOver, { passive: true })
-    document.documentElement.addEventListener('mouseleave', onLeave)
-
-    return () => {
-      root.classList.remove('studio-cursor')
-      window.removeEventListener('pointermove', onMove)
-      window.removeEventListener('pointerover', onOver)
-      document.documentElement.removeEventListener('mouseleave', onLeave)
-    }
-  }, [fine, x, y])
-
-  if (!fine) return null
-
-  return (
-    <>
-      <motion.div
-        aria-hidden
-        className="pointer-events-none fixed left-0 top-0 z-[110] mix-blend-difference"
-        style={{ x: ringX, y: ringY }}
-      >
-        <motion.span
-          className="block size-9 -translate-x-1/2 -translate-y-1/2 border border-white"
-          animate={{ scale: active ? 1.5 : 1, opacity: active ? 0.95 : 0.55 }}
-          transition={{ duration: 0.28, ease: EASE_PRIMARY }}
-        />
-      </motion.div>
-      <motion.div
-        aria-hidden
-        className="pointer-events-none fixed left-0 top-0 z-[110] mix-blend-difference"
-        style={{ x, y }}
-      >
-        <span className="block size-[5px] -translate-x-1/2 -translate-y-1/2 bg-white" />
-      </motion.div>
-    </>
   )
 }
 
