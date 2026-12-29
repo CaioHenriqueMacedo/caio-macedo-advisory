@@ -105,6 +105,23 @@
   text-transform: uppercase;
 }
 
+@utility display-hero-statement {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(2.45rem, 5vw, 5.25rem);
+  line-height: 0.94;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+}
+
+@utility display-statement {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(2.1rem, 4.4vw, 4.3rem);
+  line-height: 0.96;
+  letter-spacing: -0.04em;
+}
+
 @utility display-section {
   font-family: var(--font-display);
   font-weight: 600;
@@ -234,6 +251,17 @@
     color 0.35s ease;
 }
 
+.btn-lg {
+  height: 3.25rem;
+  padding: 0 1.5rem;
+  font-size: 0.75rem;
+}
+
+.btn-header {
+  height: 2.5rem;
+  padding: 0 0.875rem;
+}
+
 .btn-solid {
   background-color: var(--ds-crimson);
   border-color: var(--ds-crimson);
@@ -327,6 +355,34 @@
   html.studio-cursor input,
   html.studio-cursor textarea {
     cursor: text !important;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/*  Editorial marquee — seamless loop, frozen for reduced motion       */
+/* ------------------------------------------------------------------ */
+
+.marquee-track {
+  animation: marquee-x 42s linear infinite;
+  will-change: transform;
+}
+
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+@keyframes marquee-x {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    animation: none;
   }
 }
 

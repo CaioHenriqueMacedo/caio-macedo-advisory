@@ -1,6 +1,6 @@
 import { ImageResponse } from 'next/og'
 
-export const alt = 'Caio Henrique da Silva Macedo — Desenvolvedor de Software, Dados & Automação'
+export const alt = 'Caio Henrique da Silva Macedo — Engenharia de Software, Dados & IA Aplicada'
 export const size = { width: 1200, height: 630 }
 export const contentType = 'image/png'
 
@@ -115,7 +115,7 @@ export default async function OpengraphImage() {
               color: '#9A9AA2',
             }}
           >
-            DESENVOLVEDOR DE SOFTWARE · DADOS &amp; IA · AUTOMAÇÃO · FULL-STACK
+            ENGENHARIA DE SOFTWARE · DADOS &amp; IA APLICADA · IA ESTRATÉGICA
           </span>
         </div>
 

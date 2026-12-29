@@ -1,20 +1,19 @@
 'use client'
 
+import Image from 'next/image'
 import { motion, useReducedMotion, useScroll, useSpring, useTransform } from 'framer-motion'
-import { ArrowDown, ArrowDownToLine } from 'lucide-react'
+import { ArrowDown, ArrowUpRight } from 'lucide-react'
 import { useRef } from 'react'
 import { copy } from '@/src/data/copy'
-import { cn } from '@/lib/utils'
 import { Clock } from './Clock'
 import { useLocale } from './LocaleProvider'
 import { CinemaMask, EASE_PRIMARY } from './MotionPrimitives'
 
 interface HeroProps {
   started: boolean
-  onDownloadSummary: () => void
 }
 
-export function Hero({ started, onDownloadSummary }: HeroProps) {
+export function Hero({ started }: HeroProps) {
   const { locale } = useLocale()
   const c = copy[locale].hero
   const sectionRef = useRef<HTMLElement>(null)
@@ -24,21 +23,23 @@ export function Hero({ started, onDownloadSummary }: HeroProps) {
     target: sectionRef,
     offset: ['start start', 'end start'],
   })
-  const nameYRaw = useTransform(scrollYProgress, [0, 1], [0, 96])
-  const asideYRaw = useTransform(scrollYProgress, [0, 1], [0, 44])
-  const nameY = useSpring(nameYRaw, { stiffness: 120, damping: 30, restDelta: 0.001 })
-  const asideY = useSpring(asideYRaw, { stiffness: 120, damping: 30, restDelta: 0.001 })
+  const portraitYRaw = useTransform(scrollYProgress, [0, 1], [0, -56])
+  const copyYRaw = useTransform(scrollYProgress, [0, 1], [0, 84])
+  const portraitY = useSpring(portraitYRaw, { stiffness: 110, damping: 30, restDelta: 0.001 })
+  const copyY = useSpring(copyYRaw, { stiffness: 110, damping: 30, restDelta: 0.001 })
+
+  const lastLine = c.lines.length - 1
 
   return (
     <section
       ref={sectionRef}
       id="inicio"
       data-band="dark"
-      className="band-dark relative overflow-hidden"
+      className="band-dark relative isolate flex flex-col overflow-hidden lg:min-h-[100svh]"
     >
       <div className="grain" aria-hidden />
 
-      <div className="relative z-10 px-5 pt-24 md:px-10 md:pt-32 lg:px-14">
+      <div className="relative z-10 flex flex-1 flex-col px-5 pt-24 md:px-10 md:pt-28 lg:px-14 lg:pt-32">
         <div className="label-mono flex flex-wrap items-center justify-between gap-x-6 gap-y-2 border-b border-band pb-4 text-band-muted">
           <span>
             ({c.section}) — {c.metaLeft}
@@ -53,112 +54,133 @@ export function Hero({ started, onDownloadSummary }: HeroProps) {
           </span>
         </div>
 
-        <div className="grid grid-cols-12 gap-x-6 pt-10 md:pt-14">
-          <div className="col-span-12 lg:col-span-9">
+        <motion.div
+          style={{ y: reduced ? 0 : copyY }}
+          className="grid flex-1 grid-cols-12 gap-x-6 pt-10 md:pt-14 lg:pt-16"
+        >
+          <div className="col-span-12 lg:col-span-8 xl:col-span-7">
             <motion.p
               initial={{ opacity: 0 }}
               animate={{ opacity: started ? 1 : 0 }}
               transition={{ duration: 0.6, ease: EASE_PRIMARY, delay: started ? 0.1 : 0 }}
-              className="label-mono flex items-center gap-3 text-band-muted"
+              className="label-mono flex items-start gap-3 text-band-muted"
             >
-              <span aria-hidden className="size-2 bg-crimson" />
-              {c.eyebrow}
+              <span aria-hidden className="mt-[0.42em] size-2 shrink-0 bg-crimson" />
+              <span className="max-w-[46ch]">{c.eyebrow}</span>
             </motion.p>
 
-            <motion.div style={{ y: reduced ? 0 : nameY }}>
-              <CinemaMask
-                mode="controlled"
-                show={started}
-                delay={0.15}
-                stagger={0.07}
-                as="h1"
-                className="display-hero mt-6 text-band md:mt-8"
-                lines={[
-                  c.lines[0],
-                  <>
-                    {c.lines[1]}
-                    <span
-                      aria-hidden
-                      className="ml-[0.06em] inline-block size-[0.12em] bg-crimson align-baseline"
-                    />
-                  </>,
-                ]}
-              />
+            <CinemaMask
+              mode="controlled"
+              show={started}
+              delay={0.18}
+              stagger={0.09}
+              as="h1"
+              className="display-hero-statement mt-6 text-band md:mt-8"
+              lines={c.lines.map((line, index) =>
+                index === lastLine ? (
+                  <span key={line} className="text-crimson">
+                    {line}
+                  </span>
+                ) : (
+                  line
+                ),
+              )}
+            />
+
+            <motion.p
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: started ? 1 : 0, y: started ? 0 : 16 }}
+              transition={{ duration: 0.8, ease: EASE_PRIMARY, delay: started ? 0.65 : 0 }}
+              className="mt-8 max-w-[52ch] text-base leading-relaxed text-band-muted md:mt-10 md:text-lg"
+            >
+              {c.subtitle}
+            </motion.p>
+
+            <motion.div
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: started ? 1 : 0, y: started ? 0 : 16 }}
+              transition={{ duration: 0.8, ease: EASE_PRIMARY, delay: started ? 0.78 : 0 }}
+              className="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center"
+            >
+              <a href="#contato" className="btn btn-solid btn-lg group">
+                {c.ctaPrimary}
+                <ArrowUpRight
+                  aria-hidden
+                  className="size-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                  strokeWidth={1.5}
+                />
+              </a>
+              <a href="#trabalho" className="btn btn-hairline btn-lg group">
+                {c.ctaSecondary}
+                <ArrowDown
+                  aria-hidden
+                  className="size-4 transition-transform duration-300 group-hover:translate-y-0.5"
+                  strokeWidth={1.5}
+                />
+              </a>
             </motion.div>
-
-            <div className="mt-8 flex flex-col gap-3 border-t border-band pt-5 md:mt-10 md:flex-row md:items-center md:justify-between">
-              <p className="label-mono text-band">{c.name}</p>
-              <p className="label-mono flex items-center gap-2 text-band-muted">
-                <span aria-hidden className="size-2 bg-rust" />
-                {c.availability}
-              </p>
-            </div>
           </div>
-
-          <motion.aside
-            style={{ y: reduced ? 0 : asideY }}
-            className="col-span-12 mt-10 lg:col-span-3 lg:mt-0 lg:border-l lg:border-band lg:pl-6"
-          >
-            <dl className="border-t border-band lg:border-t-0">
-              {c.aside.map((row) => (
-                <div
-                  key={row.k}
-                  className="grid grid-cols-12 gap-x-3 border-b border-band py-4 lg:grid-cols-1 lg:gap-y-1.5"
-                >
-                  <dt className="label-mono col-span-4 text-band-muted lg:col-span-1">{row.k}</dt>
-                  <dd className="col-span-8 text-sm leading-snug text-band lg:col-span-1">{row.v}</dd>
-                </div>
-              ))}
-            </dl>
-            <p className="label-mono mt-5 hidden items-center gap-2 text-band-muted lg:flex">
-              <span aria-hidden className="inline-block h-px w-6 bg-hair-dark" />
-              {c.scroll}
-            </p>
-          </motion.aside>
-        </div>
-
-        <div className="mt-14 grid grid-cols-12 items-end gap-x-6 gap-y-8 md:mt-20">
-          <div className="col-span-12 lg:col-span-7">
-            <p className="max-w-[26ch] font-display text-[1.7rem] leading-[1.2] tracking-[-0.025em] text-band md:max-w-[34ch] md:text-[2.15rem]">
-              {c.statement}
-            </p>
-            <p className="mt-5 max-w-[60ch] text-base leading-relaxed text-band-muted md:text-lg">
-              {c.lead}
-            </p>
-          </div>
-          <div className="col-span-12 flex flex-col items-start gap-3 lg:col-span-5 lg:items-end lg:pb-1">
-            <a href="#trabalho" className="btn btn-solid group w-full sm:w-auto">
-              {c.ctaPrimary}
-              <ArrowDown
-                aria-hidden
-                className="size-4 transition-transform duration-300 group-hover:translate-y-0.5"
-                strokeWidth={1.5}
-              />
-            </a>
-            <button type="button" onClick={onDownloadSummary} className="btn btn-hairline w-full sm:w-auto">
-              {c.ctaSecondary}
-              <ArrowDownToLine aria-hidden className="size-4" strokeWidth={1.5} />
-            </button>
-          </div>
-        </div>
+        </motion.div>
       </div>
 
-      <div className="relative z-10 mt-16 border-t border-band md:mt-24">
-        <dl className="grid grid-cols-12 px-5 md:px-10 lg:px-14">
-          {c.facts.map((fact, index) => (
-            <div
-              key={fact.k}
-              className={cn(
-                'col-span-12 border-b border-band py-6 md:col-span-4 md:border-b-0 md:border-l md:pl-6',
-                index === 0 && 'md:border-l-0 md:pl-0',
-                index === c.facts.length - 1 && 'border-b-0',
+      <motion.div
+        style={{ y: reduced ? 0 : portraitY }}
+        className="relative mt-12 aspect-[4/5] w-full overflow-hidden sm:aspect-[16/10] lg:absolute lg:inset-y-0 lg:right-0 lg:mt-0 lg:aspect-auto lg:h-full lg:w-[47%]"
+      >
+        <motion.div
+          className="absolute inset-0"
+          initial={{ opacity: 0, scale: 1.08 }}
+          animate={{ opacity: started ? 1 : 0, scale: started ? 1 : 1.08 }}
+          transition={{ duration: 1.8, ease: EASE_PRIMARY, delay: started ? 0.1 : 0 }}
+        >
+          <Image
+            src="/images/hero-portrait.jpg"
+            alt={c.portraitAlt}
+            fill
+            priority
+            sizes="(min-width: 1024px) 47vw, 100vw"
+            className="select-none object-cover object-center"
+          />
+        </motion.div>
+
+        <div
+          aria-hidden
+          className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-obsidian via-obsidian/60 to-transparent"
+        />
+        <div
+          aria-hidden
+          className="absolute inset-x-0 top-0 h-28 bg-[linear-gradient(to_bottom,#0a0a0b_0%,rgba(10,10,11,0.85)_30%,rgba(10,10,11,0.45)_60%,transparent_100%)] lg:h-56"
+        />
+        <div
+          aria-hidden
+          className="absolute inset-y-0 left-0 hidden w-[38%] bg-gradient-to-r from-obsidian via-obsidian/70 to-transparent lg:block"
+        />
+        <div
+          aria-hidden
+          className="absolute inset-y-0 right-0 hidden w-16 bg-gradient-to-l from-obsidian/70 to-transparent lg:block"
+        />
+
+        <p className="label-mono absolute bottom-24 right-6 z-10 hidden items-center gap-2.5 text-band-muted lg:flex">
+          <span aria-hidden className="size-1.5 bg-crimson" />
+          {c.portraitCaption}
+        </p>
+      </motion.div>
+
+      <div className="relative z-10 border-t border-band">
+        <ul className="label-mono flex flex-wrap items-center gap-x-5 gap-y-2 px-5 py-4 text-band-muted md:px-10 lg:px-14">
+          {c.status.map((item, index) => (
+            <li key={item} className="flex items-center gap-5">
+              {index > 0 ? (
+                <span aria-hidden className="h-3 w-px bg-hair-dark" />
+              ) : (
+                <span aria-hidden className="size-1.5 bg-crimson" />
               )}
-            >
-              <dt className="label-mono text-band-muted">{fact.k}</dt>
-              <dd className="mt-2 max-w-[36ch] text-base leading-snug text-band">{fact.v}</dd>
-            </div>
+              <span className={index === c.status.length - 1 ? 'text-band' : undefined}>
+                {item}
+              </span>
+            </li>
           ))}
-        </dl>
+        </ul>
       </div>
     </section>
   )

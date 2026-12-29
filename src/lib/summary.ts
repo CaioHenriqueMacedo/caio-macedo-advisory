@@ -27,18 +27,21 @@ export function buildExecutiveSummary(locale: Locale): string {
   lines.push(RULE)
   lines.push('')
 
-  lines.push(isPt ? 'PERFIL' : 'PROFILE')
+  lines.push(isPt ? 'FILOSOFIA & IA ESTRATÉGICA' : 'PHILOSOPHY & STRATEGIC AI')
   lines.push(SUB)
-  c.intro.paragraphs.forEach((paragraph) => {
+  c.strategic.lead.forEach((paragraph) => {
     lines.push(paragraph)
     lines.push('')
   })
-  c.hero.facts.forEach((fact) => lines.push(`${fact.k}: ${fact.v}`))
-  lines.push('')
+  c.strategic.pillars.forEach((pillar) => {
+    lines.push(`(${pillar.n}) ${pillar.title}`)
+    lines.push(`    ${pillar.body}`)
+    lines.push('')
+  })
 
-  lines.push(isPt ? 'PRINCÍPIOS DE TRABALHO' : 'WORKING PRINCIPLES')
+  lines.push(isPt ? 'SOLUÇÕES & SERVIÇOS' : 'SOLUTIONS & SERVICES')
   lines.push(SUB)
-  c.principles.items.forEach((item) => {
+  c.services.items.forEach((item) => {
     lines.push(`(${item.n}) ${item.title} — ${item.tag}`)
     lines.push(`    ${item.body}`)
     lines.push('')

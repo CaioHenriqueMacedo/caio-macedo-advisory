@@ -1,7 +1,7 @@
 'use client'
 
 import { motion } from 'framer-motion'
-import { Search } from 'lucide-react'
+import { ArrowUpRight, Search } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { copy } from '@/src/data/copy'
 import { cn } from '@/lib/utils'
@@ -94,15 +94,15 @@ export function Header({ onOpenPalette }: { onOpenPalette: () => void }) {
           <a
             href="#inicio"
             aria-label={`${c.wordmark} — ${c.tagline}`}
-            className="flex shrink-0 items-baseline gap-3"
+            className="flex shrink-0 items-center gap-2.5"
           >
             <span className="font-display text-[0.98rem] font-semibold uppercase tracking-[-0.03em] text-band">
               {c.wordmark}
             </span>
-            <span className="label-mono hidden text-band-muted sm:inline">{c.tagline}</span>
+            <span aria-hidden className="size-1.5 bg-crimson" />
           </a>
 
-          <nav aria-label={c.navLabel} className="hidden items-center gap-6 lg:flex">
+          <nav aria-label={c.navLabel} className="hidden items-center gap-4 xl:flex 2xl:gap-7">
             {c.nav.map((item) => {
               const isActive = active === item.id
               return (
@@ -111,11 +111,11 @@ export function Header({ onOpenPalette }: { onOpenPalette: () => void }) {
                   href={item.href}
                   aria-current={isActive ? 'location' : undefined}
                   className={cn(
-                    'label-mono relative transition-colors duration-300',
+                    'label-mono relative whitespace-nowrap transition-colors duration-300',
                     isActive ? 'text-band' : 'text-band-muted hover:text-band',
                   )}
                 >
-                  <span className="tabular-nums">{item.index}</span> <span>{item.label}</span>
+                  <span className="tabular-nums">({item.index})</span> <span>{item.label}</span>
                   {isActive ? (
                     <motion.span
                       layoutId="nav-indicator"
@@ -137,10 +137,10 @@ export function Header({ onOpenPalette }: { onOpenPalette: () => void }) {
               className="label-mono inline-flex h-10 items-center gap-2 px-2 text-band-muted transition-colors duration-300 hover:text-band"
             >
               <Search aria-hidden className="size-4" strokeWidth={1.5} />
-              <span className="hidden sm:inline">{c.indexLabel}</span>
+              <span className="hidden whitespace-nowrap sm:inline">{c.indexLabel}</span>
               <kbd
                 suppressHydrationWarning
-                className="hidden rounded-[2px] border border-band px-1.5 py-0.5 font-mono text-[10px] text-band-muted md:inline"
+                className="hidden whitespace-nowrap rounded-[2px] border border-band px-1.5 py-0.5 font-mono text-[10px] text-band-muted 2xl:inline"
               >
                 {shortcut}
               </kbd>
@@ -178,6 +178,15 @@ export function Header({ onOpenPalette }: { onOpenPalette: () => void }) {
                 )
               })}
             </div>
+
+            <a href="#contato" aria-label={c.cta} className="btn btn-solid btn-header ml-1">
+              <span className="hidden sm:inline">{c.cta}</span>
+              <ArrowUpRight
+                aria-hidden
+                className="size-4 sm:size-3.5"
+                strokeWidth={1.5}
+              />
+            </a>
           </div>
         </div>
       </div>

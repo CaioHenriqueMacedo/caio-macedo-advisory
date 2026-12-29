@@ -33,15 +33,16 @@ function resolveSiteUrl() {
 export const metadata: Metadata = {
   metadataBase: new URL(resolveSiteUrl()),
   title: {
-    default: 'Caio Henrique da Silva Macedo — Desenvolvedor de Software, Dados & Automação',
+    default: 'Caio Henrique da Silva Macedo — Engenharia de Software, Dados & IA Aplicada',
     template: '%s — Caio Henrique da Silva Macedo',
   },
   description:
-    'Portfólio de Caio Henrique da Silva Macedo — desenvolvedor de software e projetos de dados em Lins, São Paulo. Automação, dados & IA e desenvolvimento full-stack para operações reais.',
+    'Engenharia de software, pipelines de dados com Databricks, automação operacional com Google AppSheet e IA estratégica para negócios. Lins, São Paulo.',
   keywords: [
     'Caio Henrique da Silva Macedo',
-    'desenvolvedor de software',
-    'dados e IA',
+    'engenharia de software',
+    'dados e IA aplicada',
+    'IA estratégica para negócios',
     'automação',
     'full-stack',
     'AppSheet',
@@ -58,15 +59,15 @@ export const metadata: Metadata = {
     locale: 'pt_BR',
     url: '/',
     siteName: 'Caio Henrique da Silva Macedo',
-    title: 'Caio Henrique da Silva Macedo — Desenvolvedor de Software, Dados & Automação',
+    title: 'Caio Henrique da Silva Macedo — Engenharia de Software, Dados & IA Aplicada',
     description:
-      'Automação, dados & IA e desenvolvimento full-stack. Casos verificados entre operação corporativa, setor público e produtos digitais.',
+      'Sistemas robustos, dados integrados e IA com propósito de negócio. Portfólio executivo entre operação corporativa, setor público e produtos digitais.',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Caio Henrique da Silva Macedo — Desenvolvedor de Software, Dados & Automação',
+    title: 'Caio Henrique da Silva Macedo — Engenharia de Software, Dados & IA Aplicada',
     description:
-      'Automação, dados & IA e desenvolvimento full-stack para operações reais.',
+      'Sistemas robustos, dados integrados e IA com propósito de negócio.',
   },
   robots: { index: true, follow: true },
   icons: {
