@@ -123,10 +123,7 @@ export function Dossier({ item, onClose, onNavigate }: DossierProps) {
           className="flex h-full min-h-0 flex-col"
         >
           <div className="flex h-14 shrink-0 items-center justify-between gap-3 border-b border-band px-4 md:px-6">
-            <p className="label-mono text-band-muted">
-              {c.kicker} <span className="text-band">{item.index}</span> {c.of}{' '}
-              {String(total).padStart(2, '0')}
-            </p>
+            <p className="label-mono text-band-muted">{c.kicker}</p>
 
             <div className="flex items-center gap-2">
               <button
@@ -203,7 +200,6 @@ export function Dossier({ item, onClose, onNavigate }: DossierProps) {
                     />
                   ) : (
                     <CaseWireframe
-                      index={item.index}
                       title={item.title[locale]}
                       slug={item.slug}
                       label={c.wireframeLabel}
@@ -212,9 +208,7 @@ export function Dossier({ item, onClose, onNavigate }: DossierProps) {
                   )}
                 </div>
                 <figcaption className="label-mono mt-3 flex flex-wrap items-center justify-between gap-x-4 gap-y-1 text-band-muted">
-                  <span>
-                    FIG. {item.index} — {c.labels.visual}
-                  </span>
+                  <span>{c.labels.visual}</span>
                   <span className="flex items-center gap-2">
                     <span
                       aria-hidden
@@ -258,11 +252,9 @@ export function Dossier({ item, onClose, onNavigate }: DossierProps) {
                   {item.deliverables.map((deliverable, index) => (
                     <li
                       key={index}
-                      className="flex items-baseline gap-4 border-b border-band py-3 first:border-t"
+                      className="flex items-start gap-4 border-b border-band py-3 first:border-t"
                     >
-                      <span className="label-mono shrink-0 text-band-muted">
-                        {String(index + 1).padStart(2, '0')}
-                      </span>
+                      <span aria-hidden className="mt-2 size-1.5 shrink-0 bg-crimson" />
                       <span className="text-base leading-snug text-band">
                         {deliverable[locale]}
                       </span>

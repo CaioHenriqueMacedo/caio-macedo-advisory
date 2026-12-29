@@ -3,14 +3,13 @@ const GRID_Y = Array.from({ length: 10 }, (_, i) => (i + 1) * 40)
 const TICKS = Array.from({ length: 37 }, (_, i) => 40 + i * 20)
 
 interface CaseWireframeProps {
-  index: string
   title: string
   slug: string
   label: string
   note: string
 }
 
-export function CaseWireframe({ index, title, slug, label, note }: CaseWireframeProps) {
+export function CaseWireframe({ title, slug, label, note }: CaseWireframeProps) {
   const upperTitle = title.toUpperCase()
 
   return (
@@ -51,7 +50,7 @@ export function CaseWireframe({ index, title, slug, label, note }: CaseWireframe
         fill="var(--ds-ink-light)"
         style={{ fontFamily: 'var(--font-mono)' }}
       >
-        {`[ ${index} / 06 ]`}
+        {slug.toUpperCase()}
       </text>
       <text
         x="752"
@@ -73,23 +72,6 @@ export function CaseWireframe({ index, title, slug, label, note }: CaseWireframe
         <rect x="109" y="369" width="6" height="6" />
         <rect x="685" y="369" width="6" height="6" />
       </g>
-
-      {/* monumental index */}
-      <text
-        x="400"
-        y="326"
-        textAnchor="middle"
-        fontSize="250"
-        fontWeight="600"
-        letterSpacing="-0.05em"
-        fill="none"
-        stroke="var(--ds-ink-light)"
-        strokeOpacity="0.5"
-        strokeWidth="1"
-        style={{ fontFamily: 'var(--font-display)' }}
-      >
-        {index}
-      </text>
 
       {/* measurement axis */}
       <g stroke="var(--ds-ink-light)" strokeOpacity="0.45" strokeWidth="1">

@@ -126,7 +126,6 @@ export function Services() {
 
       <div className="relative z-10 px-5 pt-24 md:px-10 md:pt-36 lg:px-14 lg:pt-44">
         <div className="flex items-center gap-4 border-b border-band pb-4">
-          <span className="label-mono text-band-muted">({c.section})</span>
           <span className="label-mono text-band">{c.tag}</span>
           <span
             aria-hidden
@@ -155,13 +154,20 @@ export function Services() {
           </p>
 
           <div className="flex items-center gap-6">
-            <p className="label-mono text-band-muted">
-              <span className="sr-only">{c.carouselLabel}</span>
-              <span className="tabular-nums text-band">
-                {String(Math.min(current + 1, c.items.length)).padStart(2, '0')}
-              </span>
-              <span className="tabular-nums"> / {String(c.items.length).padStart(2, '0')}</span>
+            <p className="sr-only" aria-live="polite">
+              {`${c.carouselLabel}: ${c.items[Math.min(current, c.items.length - 1)].title}`}
             </p>
+            <div aria-hidden className="flex items-center gap-1.5">
+              {c.items.map((item, index) => (
+                <span
+                  key={item.title}
+                  className={cn(
+                    'h-[2px] w-6 transition-colors duration-300',
+                    index === current ? 'bg-crimson' : 'bg-hair-dark',
+                  )}
+                />
+              ))}
+            </div>
             <div className="flex gap-2">
               <button
                 type="button"
@@ -207,7 +213,7 @@ export function Services() {
         >
           {c.items.map((item) => (
             <motion.li
-              key={item.n}
+              key={item.title}
               data-service-card
               variants={CARD_VARIANTS}
               className="group relative flex w-[78vw] shrink-0 flex-col border border-band bg-band-surface sm:w-[400px] lg:w-[440px]"
@@ -225,9 +231,6 @@ export function Services() {
                   aria-hidden
                   className="absolute inset-0 bg-gradient-to-t from-obsidian/70 via-transparent to-transparent"
                 />
-                <span className="label-mono absolute left-4 top-4 bg-obsidian/75 px-2 py-1 text-ink-dark backdrop-blur-sm">
-                  ({item.n})
-                </span>
               </div>
 
               <div className="flex flex-1 flex-col p-6 md:p-7">

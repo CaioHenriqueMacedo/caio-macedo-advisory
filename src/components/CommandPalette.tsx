@@ -75,7 +75,7 @@ export function CommandPalette({
     const sections: PaletteEntry[] = nav.map((item) => ({
       id: `section-${item.id}`,
       group: 'sections',
-      label: `${item.index} — ${item.label}`,
+      label: item.label,
       meta: '',
       run: () => goToSection(item.id),
     }))
@@ -84,7 +84,7 @@ export function CommandPalette({
       id: `case-${item.slug}`,
       group: 'cases',
       label: item.title[locale],
-      meta: `(${item.index}) ${categoryLabels[item.category][locale]}`,
+      meta: categoryLabels[item.category][locale],
       run: () => onOpenCase(item.slug),
     }))
 

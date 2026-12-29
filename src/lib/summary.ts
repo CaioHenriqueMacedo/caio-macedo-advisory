@@ -16,7 +16,7 @@ export function buildExecutiveSummary(locale: Locale): string {
   const lines: string[] = []
 
   lines.push('CAIO HENRIQUE DA SILVA MACEDO')
-  lines.push(isPt ? 'Desenvolvedor de Software · Dados & Automação' : 'Software Developer · Data & Automation')
+  lines.push(isPt ? 'IA Aplicada · Automação de Processos · Web sob medida' : 'Applied AI · Process Automation · Bespoke Web')
   lines.push(isPt ? 'Lins, São Paulo — Brasil · Remoto, híbrido e projetos corporativos' : 'Lins, São Paulo — Brazil · Remote, hybrid and corporate projects')
   lines.push(`E-mail: ${PROFILE.email}`)
   lines.push(`LinkedIn: ${PROFILE.linkedin}`)
@@ -34,7 +34,7 @@ export function buildExecutiveSummary(locale: Locale): string {
     lines.push('')
   })
   c.strategic.pillars.forEach((pillar) => {
-    lines.push(`(${pillar.n}) ${pillar.title}`)
+    lines.push(`- ${pillar.title}`)
     lines.push(`    ${pillar.body}`)
     lines.push('')
   })
@@ -42,7 +42,7 @@ export function buildExecutiveSummary(locale: Locale): string {
   lines.push(isPt ? 'SOLUÇÕES & SERVIÇOS' : 'SOLUTIONS & SERVICES')
   lines.push(SUB)
   c.services.items.forEach((item) => {
-    lines.push(`(${item.n}) ${item.title} — ${item.tag}`)
+    lines.push(`- ${item.title} — ${item.tag}`)
     lines.push(`    ${item.body}`)
     lines.push('')
   })
@@ -51,7 +51,7 @@ export function buildExecutiveSummary(locale: Locale): string {
   lines.push(SUB)
   cases.forEach((item) => {
     const classification = item.nda ? c.dossier.ndaTag : c.dossier.publicTag
-    lines.push(`(${item.index}) ${tx(item.title, locale)} — ${tx(item.org, locale)}`)
+    lines.push(`- ${tx(item.title, locale)} — ${tx(item.org, locale)}`)
     lines.push(
       `    ${tx(categoryLabels[item.category], locale)} · ${tx(item.period, locale)} · ${classification}`,
     )
@@ -64,7 +64,7 @@ export function buildExecutiveSummary(locale: Locale): string {
   lines.push(isPt ? 'MATRIZ TÉCNICA' : 'TECHNICAL MATRIX')
   lines.push(SUB)
   stackGroups.forEach((group) => {
-    lines.push(`${group.index}. ${tx(group.title, locale)} — ${tx(group.desc, locale)}`)
+    lines.push(`- ${tx(group.title, locale)} — ${tx(group.desc, locale)}`)
     lines.push(`   ${group.items.join(' · ')}`)
     lines.push('')
   })

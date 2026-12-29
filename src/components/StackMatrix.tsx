@@ -16,12 +16,12 @@ export function StackMatrix() {
       <div className="grain" aria-hidden />
 
       <div className="relative z-10 px-5 py-24 md:px-10 md:py-36 lg:px-14 lg:py-44">
-        <SectionHeading index="05" label={c.label} lines={c.title} lead={c.lead} />
+        <SectionHeading label={c.label} lines={c.title} lead={c.lead} />
 
         <div className="mt-12 md:mt-16">
           {stackGroups.map((group, groupIndex) => (
             <motion.div
-              key={group.index}
+              key={group.title.pt}
               initial={{ opacity: 0, y: 24 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.25 }}
@@ -33,8 +33,7 @@ export function StackMatrix() {
               className="grid grid-cols-12 gap-x-6 gap-y-5 border-t border-band py-8 last:border-b md:py-10"
             >
               <div className="col-span-12 md:col-span-3">
-                <p className="label-mono text-band-muted">({group.index})</p>
-                <h3 className="mt-3 font-display text-2xl leading-[1.05] tracking-[-0.03em] text-band md:text-[1.7rem]">
+                <h3 className="font-display text-2xl leading-[1.05] tracking-[-0.03em] text-band md:text-[1.7rem]">
                   {group.title[locale]}
                 </h3>
                 <p className="mt-3 max-w-[30ch] text-sm leading-relaxed text-band-muted">

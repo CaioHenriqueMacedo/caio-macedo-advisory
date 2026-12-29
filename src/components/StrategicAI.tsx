@@ -13,7 +13,6 @@ export function StrategicAI() {
     <section id="ia-estrategica" data-band="light" className="band-light relative">
       <div className="relative z-10 px-5 pt-24 md:px-10 md:pt-36 lg:px-14 lg:pt-44">
         <div className="flex items-center gap-4 border-b border-band pb-4">
-          <span className="label-mono text-band-muted">({c.section})</span>
           <span className="label-mono text-band">{c.tag}</span>
           <span
             aria-hidden
@@ -57,22 +56,19 @@ export function StrategicAI() {
             <ol>
               {c.pillars.map((pillar, index) => (
                 <motion.li
-                  key={pillar.n}
+                  key={pillar.title}
                   initial={{ opacity: 0, y: 22 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, amount: 0.5 }}
                   transition={{ duration: 0.7, ease: EASE_SECONDARY, delay: index * 0.07 }}
                   className="group border-b border-band"
                 >
-                  <div className="grid grid-cols-12 gap-x-4 gap-y-2 py-6 md:py-7">
-                    <span className="label-mono col-span-2 flex items-start gap-2 pt-1.5 text-band-muted md:col-span-1">
-                      <span
-                        aria-hidden
-                        className="mt-1 hidden size-2 bg-crimson opacity-0 transition-opacity duration-300 group-hover:opacity-100 md:inline-block"
-                      />
-                      ({pillar.n})
-                    </span>
-                    <div className="col-span-10 md:col-span-11">
+                  <div className="flex items-start gap-4 py-6 md:py-7">
+                    <span
+                      aria-hidden
+                      className="mt-2.5 hidden size-2 shrink-0 bg-crimson opacity-0 transition-opacity duration-300 group-hover:opacity-100 md:inline-block"
+                    />
+                    <div>
                       <h3 className="font-display text-2xl leading-[1.05] tracking-[-0.035em] text-band md:text-[1.85rem]">
                         {pillar.title}
                       </h3>

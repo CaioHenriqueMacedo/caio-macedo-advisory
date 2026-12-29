@@ -14,7 +14,7 @@ export function Header({ onOpenPalette }: { onOpenPalette: () => void }) {
   const { locale, setLocale } = useLocale()
   const c = copy[locale].header
   const [band, setBand] = useState<Band>('dark')
-  const [active, setActive] = useState('inicio')
+  const [active, setActive] = useState('home')
   const [scrolled, setScrolled] = useState(false)
   const [shortcut, setShortcut] = useState('⌘K')
 
@@ -92,7 +92,7 @@ export function Header({ onOpenPalette }: { onOpenPalette: () => void }) {
       >
         <div className="flex h-16 items-center justify-between gap-4 px-5 md:px-10 lg:px-14">
           <a
-            href="#inicio"
+            href="#home"
             aria-label={`${c.wordmark} — ${c.tagline}`}
             className="flex shrink-0 items-center gap-2.5"
           >
@@ -115,7 +115,7 @@ export function Header({ onOpenPalette }: { onOpenPalette: () => void }) {
                     isActive ? 'text-band' : 'text-band-muted hover:text-band',
                   )}
                 >
-                  <span className="tabular-nums">({item.index})</span> <span>{item.label}</span>
+                  <span>{item.label}</span>
                   {isActive ? (
                     <motion.span
                       layoutId="nav-indicator"

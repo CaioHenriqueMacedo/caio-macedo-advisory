@@ -13,16 +13,12 @@ import { Dossier } from './Dossier'
 import { Header } from './Header'
 import { Hero } from './Hero'
 import { LocaleProvider, useLocale } from './LocaleProvider'
-import {
-  EASE_PRIMARY,
-  MotionRoot,
-  ScrollProgress,
-  StudioCursor,
-} from './MotionPrimitives'
+import { EASE_PRIMARY, MotionRoot, ScrollProgress } from './MotionPrimitives'
 import { Preloader } from './Preloader'
 import { Services } from './Services'
 import { StackMatrix } from './StackMatrix'
 import { StrategicAI } from './StrategicAI'
+import { StudioCursor } from './StudioCursor'
 import { WorkIndex } from './WorkIndex'
 
 const PRELOAD_KEY = 'ch:preloader:v2'

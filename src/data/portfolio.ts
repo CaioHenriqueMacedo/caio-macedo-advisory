@@ -23,7 +23,6 @@ export interface Blueprint {
 
 export interface PortfolioCase {
   slug: string
-  index: string
   title: Localized
   org: Localized
   period: Localized
@@ -50,7 +49,6 @@ export const PROFILE = {
 export const cases: PortfolioCase[] = [
   {
     slug: 'triunfo-transbrasiliana',
-    index: '01',
     title: { pt: 'Suíte operacional BR-153', en: 'BR-153 Operations Suite' },
     org: { pt: 'Triunfo Transbrasiliana', en: 'Triunfo Transbrasiliana' },
     period: { pt: '08/2026 – Atual', en: '08/2026 – Present' },
@@ -109,7 +107,6 @@ export const cases: PortfolioCase[] = [
   },
   {
     slug: 'wstech-dashhcm',
-    index: '02',
     title: { pt: 'DashHCM', en: 'DashHCM' },
     org: { pt: 'WSTech', en: 'WSTech' },
     period: { pt: '03/2026 – 06/2026', en: '03/2026 – 06/2026' },
@@ -169,7 +166,6 @@ export const cases: PortfolioCase[] = [
   },
   {
     slug: 'prefeitura-lins',
-    index: '03',
     title: { pt: 'Relatórios e processos administrativos', en: 'Administrative reporting & processes' },
     org: { pt: 'Prefeitura Municipal de Lins', en: 'Lins City Hall' },
     period: { pt: '01/2024 – 12/2025', en: '01/2024 – 12/2025' },
@@ -225,7 +221,6 @@ export const cases: PortfolioCase[] = [
   },
   {
     slug: 'biblioteca-web',
-    index: '04',
     title: { pt: 'Biblioteca Web', en: 'Library Web System' },
     org: { pt: 'Fatec Lins — Prof. Antonio Seabra', en: 'Fatec Lins — Prof. Antonio Seabra' },
     period: { pt: '2025', en: '2025' },
@@ -278,7 +273,6 @@ export const cases: PortfolioCase[] = [
   },
   {
     slug: 'android-quiz-app',
-    index: '05',
     title: { pt: 'Quiz Android', en: 'Android Quiz App' },
     org: { pt: 'Fatec Lins — Prof. Antonio Seabra', en: 'Fatec Lins — Prof. Antonio Seabra' },
     period: { pt: '2025', en: '2025' },
@@ -332,7 +326,6 @@ export const cases: PortfolioCase[] = [
   },
   {
     slug: 'fabio-cabelos',
-    index: '06',
     title: { pt: 'Fábio Cabelos', en: 'Fábio Cabelos' },
     org: { pt: 'Projeto de produto · Front-end & branding', en: 'Product project · Front-end & branding' },
     period: { pt: '2025 – 2026', en: '2025 – 2026' },
@@ -392,7 +385,6 @@ export const categoryLabels: Record<CaseCategory, Localized> = {
 }
 
 export interface StackGroup {
-  index: string
   title: Localized
   desc: Localized
   items: string[]
@@ -400,13 +392,11 @@ export interface StackGroup {
 
 export const stackGroups: StackGroup[] = [
   {
-    index: 'A',
     title: { pt: 'Linguagens & Web', en: 'Languages & Web' },
     desc: { pt: 'Interfaces, serviços e integrações.', en: 'Interfaces, services and integrations.' },
     items: ['HTML', 'CSS', 'JavaScript', 'PHP', 'Java', 'Python', 'SQL', 'REST / SOAP APIs'],
   },
   {
-    index: 'B',
     title: { pt: 'Dados & IA', en: 'Data & AI' },
     desc: { pt: 'Armazenamento, transformação e leitura analítica.', en: 'Storage, transformation and analytics.' },
     items: [
@@ -423,13 +413,11 @@ export const stackGroups: StackGroup[] = [
     ],
   },
   {
-    index: 'C',
     title: { pt: 'Automação & Plataformas', en: 'Automation & Platforms' },
     desc: { pt: 'Processos operacionais digitalizados de ponta a ponta.', en: 'End-to-end digital operations.' },
     items: ['Google AppSheet', 'Vercel', 'Supabase'],
   },
   {
-    index: 'D',
     title: { pt: 'Ferramentas & Copilotos', en: 'Tools & Copilots' },
     desc: { pt: 'Versionamento, edição, design e desenvolvimento assistido por IA.', en: 'Version control, editing, design and AI-assisted development.' },
     items: ['Git', 'GitHub', 'VS Code', 'Cursor', 'Claude Code', 'Gemini CLI (Antigravity)', 'Codex', 'v0.dev', 'Figma', 'Canva'],
