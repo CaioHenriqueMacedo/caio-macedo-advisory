@@ -1,0 +1,468 @@
+import type { Localized } from '@/src/lib/i18n'
+
+export type CaseCategory = 'dados-ia' | 'full-stack' | 'automacao'
+
+export interface BlueprintNode {
+  id: string
+  label: Localized
+  sub?: Localized
+  col: 0 | 1 | 2
+  row: number
+  accent?: boolean
+}
+
+export interface BlueprintEdge {
+  from: string
+  to: string
+}
+
+export interface Blueprint {
+  nodes: BlueprintNode[]
+  edges: BlueprintEdge[]
+}
+
+export interface PortfolioCase {
+  slug: string
+  index: string
+  title: Localized
+  org: Localized
+  period: Localized
+  category: CaseCategory
+  role: Localized
+  context: Localized
+  nda: boolean
+  summary: Localized
+  body: Localized[]
+  deliverables: Localized[]
+  stack: string[]
+  blueprint: Blueprint
+}
+
+export const PROFILE = {
+  name: 'Caio Henrique da Silva Macedo',
+  shortName: 'Caio Henrique',
+  location: 'Lins, São Paulo, Brazil',
+  email: 'caiohenriquemacedo01@gmail.com',
+  linkedin: 'https://www.linkedin.com/in/caio-henrique-0a91b0291?trk=contact-info',
+  github: 'https://github.com/CaioHenriqueMacedo',
+} as const
+
+export const cases: PortfolioCase[] = [
+  {
+    slug: 'triunfo-transbrasiliana',
+    index: '01',
+    title: { pt: 'Suíte operacional BR-153', en: 'BR-153 Operations Suite' },
+    org: { pt: 'Triunfo Transbrasiliana', en: 'Triunfo Transbrasiliana' },
+    period: { pt: '08/2026 – Atual', en: '08/2026 – Present' },
+    category: 'automacao',
+    role: {
+      pt: 'Auxiliar Administrativo & Sistemas Operacionais',
+      en: 'Administrative Analyst & Operations Systems',
+    },
+    context: {
+      pt: 'Conservação viária · BR-153 · Lins, SP',
+      en: 'Highway maintenance · BR-153 · Lins, SP',
+    },
+    nda: true,
+    summary: {
+      pt: 'Suíte Google AppSheet para conservação viária (Roçada e Apoio), diários de serviço, controle de produção, checklists de frota, relatórios PDF/Google Docs, auditoria de transações e imagens de pedágio, veículos isentos e gestão de OS e notas fiscais.',
+      en: 'Google AppSheet suite for highway maintenance (Mowing and Support), service logs, production control, fleet checklists, PDF/Google Docs reporting, toll transaction and image audits, exempt vehicles, and work-order and invoice management.',
+    },
+    body: [
+      {
+        pt: 'Concebi e mantenho uma suíte de aplicativos em Google AppSheet que substituiu planilhas soltas e formulários em papel pela operação diária de conservação da BR-153. O conjunto cobre as frentes de Roçada e Apoio, com diários de serviço digitalizados, controle de produção por equipe e checklists de frota preenchidos em campo.',
+        en: 'I designed and maintain a Google AppSheet suite that replaced scattered spreadsheets and paper forms across the daily maintenance of the BR-153 highway. It covers the Mowing and Support crews with digital service logs, per-team production tracking and fleet checklists completed in the field.',
+      },
+      {
+        pt: 'A suíte também centraliza a auditoria de transações e imagens de pedágio, o controle de veículos isentos e a gestão de ordens de serviço e notas fiscais, gerando relatórios em PDF e Google Docs a partir de uma única base operacional.',
+        en: 'The suite also centralises toll transaction and image audits, exempt-vehicle control, and work-order and invoice management, producing PDF and Google Docs reports from a single operational source of record.',
+      },
+    ],
+    deliverables: [
+      { pt: 'Diários de serviço — Roçada e Apoio', en: 'Service logs for Mowing and Support crews' },
+      { pt: 'Controle de produção por equipe', en: 'Per-team production control' },
+      { pt: 'Checklists de frota preenchidos em campo', en: 'Field fleet checklists' },
+      { pt: 'Relatórios em PDF e Google Docs', en: 'PDF and Google Docs reporting' },
+      { pt: 'Auditoria de transações e imagens de pedágio', en: 'Toll transaction and image audits' },
+      { pt: 'Veículos isentos, ordens de serviço e notas fiscais', en: 'Exempt vehicles, work orders and invoices' },
+    ],
+    stack: ['Google AppSheet', 'Google Sheets', 'Google Docs', 'PDF'],
+    blueprint: {
+      nodes: [
+        { id: 'campo', col: 0, row: 0, label: { pt: 'Roçada & Apoio', en: 'Mowing & Support' }, sub: { pt: 'Registro em campo', en: 'Field capture' } },
+        { id: 'diarios', col: 0, row: 1, label: { pt: 'Diários de serviço', en: 'Service logs' }, sub: { pt: 'AppSheet', en: 'AppSheet' } },
+        { id: 'frota', col: 0, row: 2, label: { pt: 'Checklists de frota', en: 'Fleet checklists' }, sub: { pt: 'Inspeção', en: 'Inspection' } },
+        { id: 'base', col: 1, row: 1, accent: true, label: { pt: 'Base operacional', en: 'Operations base' }, sub: { pt: 'Fonte única', en: 'Single source' } },
+        { id: 'pedagio', col: 2, row: 0, label: { pt: 'Pedágio & isentos', en: 'Toll & exemptions' }, sub: { pt: 'Transações e imagens', en: 'Transactions & images' } },
+        { id: 'relatorios', col: 2, row: 1, label: { pt: 'Relatórios PDF / Docs', en: 'PDF & Docs reports' }, sub: { pt: 'Gestão e fiscalização', en: 'Management & audit' } },
+        { id: 'os', col: 2, row: 2, label: { pt: 'OS & notas fiscais', en: 'Work orders & invoices' }, sub: { pt: 'Controle documental', en: 'Document control' } },
+      ],
+      edges: [
+        { from: 'campo', to: 'base' },
+        { from: 'diarios', to: 'base' },
+        { from: 'frota', to: 'base' },
+        { from: 'base', to: 'pedagio' },
+        { from: 'base', to: 'relatorios' },
+        { from: 'base', to: 'os' },
+      ],
+    },
+  },
+  {
+    slug: 'wstech-dashhcm',
+    index: '02',
+    title: { pt: 'DashHCM', en: 'DashHCM' },
+    org: { pt: 'WSTech', en: 'WSTech' },
+    period: { pt: '03/2026 – 06/2026', en: '03/2026 – 06/2026' },
+    category: 'dados-ia',
+    role: {
+      pt: 'Desenvolvedor de Software & Projetos de Dados — PJ',
+      en: 'Software Developer & Data Projects — Contractor',
+    },
+    context: {
+      pt: 'Dashboard corporativo de RH · Databricks',
+      en: 'Corporate HR dashboard · Databricks',
+    },
+    nda: true,
+    summary: {
+      pt: 'DashHCM, dashboard corporativo de RH: autenticação, refatoração de aplicação e integração de pipelines de dados com Databricks.',
+      en: 'DashHCM, a corporate HR dashboard: authentication, application refactoring and data pipeline integration with Databricks.',
+    },
+    body: [
+      {
+        pt: 'Atuação como pessoa jurídica no desenvolvimento do DashHCM, dashboard corporativo de Recursos Humanos que reúne indicadores de pessoas em uma única superfície de leitura. Fui responsável pela autenticação, pela refatoração de rotas e componentes e pela integração das telas aos pipelines de dados.',
+        en: 'Worked as a contractor on DashHCM, a corporate Human Resources dashboard that brings people metrics onto a single reading surface. I was responsible for authentication, for refactoring routes and components, and for integrating the screens with the data pipelines.',
+      },
+      {
+        pt: 'No lado de dados, refatorei pipelines e integrei fluxos no Databricks, organizando transformações, catálogo e consumo para que a entrega ao RH fosse previsível e governável.',
+        en: 'On the data side, I refactored pipelines and integrated flows in Databricks, organising transformations, catalog and consumption so that delivery to HR was predictable and governed.',
+      },
+    ],
+    deliverables: [
+      { pt: 'Desenvolvimento do DashHCM', en: 'DashHCM development' },
+      { pt: 'Autenticação e controle de sessão', en: 'Authentication and session control' },
+      { pt: 'Refatoração de front-end e rotas', en: 'Front-end and routing refactor' },
+      { pt: 'Integração de pipelines com Databricks', en: 'Databricks pipeline integration' },
+      { pt: 'Modelagem e organização de dados de RH', en: 'HR data modelling and organisation' },
+    ],
+    stack: ['Databricks Lakehouse', 'Delta Lake', 'Unity Catalog', 'Lakebase Postgres', 'Databricks Apps', 'REST APIs'],
+    blueprint: {
+      nodes: [
+        { id: 'fontes', col: 0, row: 0, label: { pt: 'Fontes de RH', en: 'HR sources' }, sub: { pt: 'Folha, ponto, cadastro', en: 'Payroll, time, records' } },
+        { id: 'lakehouse', col: 0, row: 1, label: { pt: 'Databricks Lakehouse', en: 'Databricks Lakehouse' }, sub: { pt: 'Delta Lake', en: 'Delta Lake' } },
+        { id: 'lakebase', col:0, row: 2, label: { pt: 'Lakebase Postgres', en: 'Lakebase Postgres' }, sub: { pt: 'Serviço de dados', en: 'Data service' } },
+        { id: 'unity', col: 1, row: 0, label: { pt: 'Unity Catalog', en: 'Unity Catalog' }, sub: { pt: 'Governança', en: 'Governance' } },
+        { id: 'pipelines', col: 1, row: 1, accent: true, label: { pt: 'Pipelines de dados', en: 'Data pipelines' }, sub: { pt: 'Refatoração e integração', en: 'Refactor & integration' } },
+        { id: 'auth', col: 1, row: 2, label: { pt: 'Autenticação', en: 'Authentication' }, sub: { pt: 'Sessão e acesso', en: 'Session & access' } },
+        { id: 'dashhcm', col: 2, row: 0, label: { pt: 'DashHCM', en: 'DashHCM' }, sub: { pt: 'Dashboard de RH', en: 'HR dashboard' } },
+        { id: 'apps', col: 2, row: 2, label: { pt: 'Databricks Apps', en: 'Databricks Apps' }, sub: { pt: 'Publicação gerenciada', en: 'Managed delivery' } },
+      ],
+      edges: [
+        { from: 'fontes', to: 'pipelines' },
+        { from: 'lakehouse', to: 'pipelines' },
+        { from: 'lakebase', to: 'pipelines' },
+        { from: 'unity', to: 'pipelines' },
+        { from: 'pipelines', to: 'dashhcm' },
+        { from: 'auth', to: 'dashhcm' },
+        { from: 'pipelines', to: 'apps' },
+      ],
+    },
+  },
+  {
+    slug: 'prefeitura-lins',
+    index: '03',
+    title: { pt: 'Relatórios e processos administrativos', en: 'Administrative reporting & processes' },
+    org: { pt: 'Prefeitura Municipal de Lins', en: 'Lins City Hall' },
+    period: { pt: '01/2024 – 12/2025', en: '01/2024 – 12/2025' },
+    category: 'automacao',
+    role: {
+      pt: 'Estagiário em Gestão de Documentos & Suporte Técnico',
+      en: 'Document Management & Technical Support Intern',
+    },
+    context: {
+      pt: 'Setor público · Gestão documental',
+      en: 'Public sector · Document management',
+    },
+    nda: false,
+    summary: {
+      pt: 'Relatórios analíticos em Excel, notas de empenho, comunicações oficiais e suporte técnico de hardware e impressoras.',
+      en: 'Analytical Excel reports, commitment notes, official communications and technical support for hardware and printers.',
+    },
+    body: [
+      {
+        pt: 'Organizei e acompanhei o fluxo de documentos administrativos, transformando controles dispersos em relatórios analíticos em Excel usados na leitura de demandas, prazos e movimentações financeiras.',
+        en: 'I organised and tracked the flow of administrative documents, turning scattered controls into analytical Excel reports used to read demands, deadlines and financial movements.',
+      },
+      {
+        pt: 'Emiti e conferi notas de empenho, redigi comunicações oficiais e prestei suporte técnico a servidores — manutenção de hardware, configuração de impressoras e resolução de incidentes no dia a dia dos setores.',
+        en: 'I issued and verified commitment notes, drafted official communications and provided technical support to staff — hardware maintenance, printer setup and day-to-day incident resolution across departments.',
+      },
+    ],
+    deliverables: [
+      { pt: 'Relatórios analíticos em Excel', en: 'Analytical Excel reports' },
+      { pt: 'Notas de empenho e conferência de dados', en: 'Commitment notes and data verification' },
+      { pt: 'Comunicações e documentos oficiais', en: 'Official communications and documents' },
+      { pt: 'Suporte técnico de hardware e impressoras', en: 'Hardware and printer technical support' },
+    ],
+    stack: ['Excel', 'Documents', 'Hardware support'],
+    blueprint: {
+      nodes: [
+        { id: 'documentos', col: 0, row: 0, label: { pt: 'Documentos & processos', en: 'Documents & processes' }, sub: { pt: 'Entrada', en: 'Intake' } },
+        { id: 'empenhos', col: 0, row: 1, label: { pt: 'Notas de empenho', en: 'Commitment notes' }, sub: { pt: 'Conferência', en: 'Verification' } },
+        { id: 'ti', col: 0, row: 2, label: { pt: 'Demandas de TI', en: 'IT requests' }, sub: { pt: 'Hardware e impressoras', en: 'Hardware & printers' } },
+        { id: 'rotina', col: 1, row: 1, accent: true, label: { pt: 'Rotina administrativa', en: 'Administrative routine' }, sub: { pt: 'Excel & documentos', en: 'Excel & documents' } },
+        { id: 'relatorios', col: 2, row: 0, label: { pt: 'Relatórios analíticos', en: 'Analytical reports' }, sub: { pt: 'Leitura de dados', en: 'Data reading' } },
+        { id: 'oficios', col: 2, row: 1, label: { pt: 'Comunicações oficiais', en: 'Official communications' }, sub: { pt: 'Documentos públicos', en: 'Public documents' } },
+        { id: 'suporte', col: 2, row: 2, label: { pt: 'Suporte técnico', en: 'Technical support' }, sub: { pt: 'Atendimento', en: 'On-site support' } },
+      ],
+      edges: [
+        { from: 'documentos', to: 'rotina' },
+        { from: 'empenhos', to: 'rotina' },
+        { from: 'rotina', to: 'relatorios' },
+        { from: 'rotina', to: 'oficios' },
+        { from: 'ti', to: 'suporte' },
+      ],
+    },
+  },
+  {
+    slug: 'biblioteca-web',
+    index: '04',
+    title: { pt: 'Biblioteca Web', en: 'Library Web System' },
+    org: { pt: 'Fatec Lins — Prof. Antonio Seabra', en: 'Fatec Lins — Prof. Antonio Seabra' },
+    period: { pt: '2025', en: '2025' },
+    category: 'full-stack',
+    role: {
+      pt: 'Projeto acadêmico · Desenvolvimento full-stack',
+      en: 'Academic project · Full-stack development',
+    },
+    context: {
+      pt: 'Sistema web de empréstimos · Java EE',
+      en: 'Web lending system · Java EE',
+    },
+    nda: false,
+    summary: {
+      pt: 'Sistema web de empréstimos em Java, JSP, Servlets e JPA.',
+      en: 'Web lending system built with Java, JSP, Servlets and JPA.',
+    },
+    body: [
+      {
+        pt: 'Sistema web de gestão de empréstimos de acervo bibliográfico desenvolvido na Fatec Lins. A aplicação organiza livros, leitores e movimentações de empréstimo e devolução, com interface renderizada no servidor via JSP.',
+        en: 'A web system for managing library loans developed at Fatec Lins. The application organises books, readers and loan and return movements, with a server-rendered interface built in JSP.',
+      },
+      {
+        pt: 'No back-end, Servlets controlam o fluxo das requisições e a camada JPA encapsula o mapeamento e a persistência das entidades em banco relacional.',
+        en: 'On the back end, Servlets control request flow while the JPA layer encapsulates entity mapping and persistence in a relational database.',
+      },
+    ],
+    deliverables: [
+      { pt: 'Modelagem do acervo e dos empréstimos', en: 'Collection and loan modelling' },
+      { pt: 'Interface em JSP renderizada no servidor', en: 'Server-rendered JSP interface' },
+      { pt: 'Controladores em Servlets', en: 'Servlet controllers' },
+      { pt: 'Persistência com JPA', en: 'JPA persistence' },
+    ],
+    stack: ['Java', 'JSP', 'Servlets', 'JPA', 'SQL'],
+    blueprint: {
+      nodes: [
+        { id: 'jsp', col: 0, row: 0, label: { pt: 'JSP & formulários', en: 'JSP & forms' }, sub: { pt: 'Camada de visão', en: 'View layer' } },
+        { id: 'servlets', col: 1, row: 0, accent: true, label: { pt: 'Servlets', en: 'Servlets' }, sub: { pt: 'Controladores', en: 'Controllers' } },
+        { id: 'regras', col: 1, row: 1, label: { pt: 'Regras de empréstimo', en: 'Loan rules' }, sub: { pt: 'Acervo, prazos, devolução', en: 'Collection, terms, returns' } },
+        { id: 'jpa', col: 2, row: 0, label: { pt: 'JPA', en: 'JPA' }, sub: { pt: 'Entidades e mapeamento', en: 'Entities & mapping' } },
+        { id: 'banco', col: 2, row: 1, label: { pt: 'Banco de dados', en: 'Database' }, sub: { pt: 'Persistência', en: 'Persistence' } },
+      ],
+      edges: [
+        { from: 'jsp', to: 'servlets' },
+        { from: 'servlets', to: 'regras' },
+        { from: 'regras', to: 'jpa' },
+        { from: 'jpa', to: 'banco' },
+      ],
+    },
+  },
+  {
+    slug: 'android-quiz-app',
+    index: '05',
+    title: { pt: 'Quiz Android', en: 'Android Quiz App' },
+    org: { pt: 'Fatec Lins — Prof. Antonio Seabra', en: 'Fatec Lins — Prof. Antonio Seabra' },
+    period: { pt: '2025', en: '2025' },
+    category: 'full-stack',
+    role: {
+      pt: 'Projeto acadêmico · Aplicativo nativo',
+      en: 'Academic project · Native application',
+    },
+    context: {
+      pt: 'Aplicativo mobile · Java & SQLite',
+      en: 'Mobile application · Java & SQLite',
+    },
+    nda: false,
+    summary: {
+      pt: 'Aplicativo Android nativo em Java com SQLite.',
+      en: 'Native Android application in Java with SQLite.',
+    },
+    body: [
+      {
+        pt: 'Aplicativo de perguntas e respostas nativo para Android, escrito em Java, com telas de quiz, apuração de respostas e histórico de resultados.',
+        en: 'A native Android quiz application written in Java, with quiz screens, answer scoring and a results history.',
+      },
+      {
+        pt: 'A persistência local usa SQLite, mantendo perguntas, pontuações e progresso disponíveis mesmo sem conexão.',
+        en: 'Local persistence uses SQLite, keeping questions, scores and progress available even offline.',
+      },
+    ],
+    deliverables: [
+      { pt: 'Fluxo completo de quiz', en: 'End-to-end quiz flow' },
+      { pt: 'Apuração e pontuação em Java', en: 'Scoring logic in Java' },
+      { pt: 'Histórico de resultados offline', en: 'Offline results history' },
+      { pt: 'Base local em SQLite', en: 'Local SQLite database' },
+    ],
+    stack: ['Java', 'Android', 'SQLite'],
+    blueprint: {
+      nodes: [
+        { id: 'telas', col: 0, row: 0, label: { pt: 'Telas de quiz', en: 'Quiz screens' }, sub: { pt: 'Android Views', en: 'Android Views' } },
+        { id: 'entrada', col: 0, row: 1, label: { pt: 'Entrada do usuário', en: 'User input' }, sub: { pt: 'Toque e seleção', en: 'Tap & selection' } },
+        { id: 'logica', col: 1, row: 0, accent: true, label: { pt: 'Lógica do quiz', en: 'Quiz logic' }, sub: { pt: 'Java', en: 'Java' } },
+        { id: 'sqlite', col: 2, row: 0, label: { pt: 'SQLite', en: 'SQLite' }, sub: { pt: 'Perguntas e resultados', en: 'Questions & results' } },
+        { id: 'historico', col: 2, row: 1, label: { pt: 'Histórico de resultados', en: 'Results history' }, sub: { pt: 'Offline', en: 'Offline' } },
+      ],
+      edges: [
+        { from: 'telas', to: 'logica' },
+        { from: 'entrada', to: 'logica' },
+        { from: 'logica', to: 'sqlite' },
+        { from: 'logica', to: 'historico' },
+        { from: 'sqlite', to: 'historico' },
+      ],
+    },
+  },
+  {
+    slug: 'fabio-cabelos',
+    index: '06',
+    title: { pt: 'Fábio Cabelos', en: 'Fábio Cabelos' },
+    org: { pt: 'Projeto de produto · Front-end & branding', en: 'Product project · Front-end & branding' },
+    period: { pt: '2025 – 2026', en: '2025 – 2026' },
+    category: 'full-stack',
+    role: {
+      pt: 'Front-end, UI & Branding de Produto',
+      en: 'Front-end, UI & Product Branding',
+    },
+    context: {
+      pt: 'Interface dark & gold · Produto físico e digital',
+      en: 'Dark & gold interface · Physical and digital product',
+    },
+    nda: false,
+    summary: {
+      pt: 'Interface responsiva dark & gold, módulo de avaliação de clientes e sistema de rótulos para o Tônico Capilar.',
+      en: 'Responsive dark & gold interface, customer review module and a label system for the Tônico Capilar hair tonic.',
+    },
+    body: [
+      {
+        pt: 'Interface responsiva para o salão e sua linha de produtos, construída sobre uma direção visual dark & gold com tipografia editorial e leitura rápida no celular.',
+        en: 'A responsive interface for the salon and its product line, built on a dark & gold visual direction with editorial typography and quick reading on mobile.',
+      },
+      {
+        pt: 'Além do front-end, desenvolvi o módulo de avaliação de clientes e o sistema de rótulos do Tônico Capilar, levando a identidade visual consistente até o produto físico.',
+        en: 'Beyond the front end, I built the customer review module and the label system for Tônico Capilar, carrying a consistent visual identity through to the physical product.',
+      },
+    ],
+    deliverables: [
+      { pt: 'Direção visual dark & gold', en: 'Dark & gold visual direction' },
+      { pt: 'Front-end responsivo', en: 'Responsive front end' },
+      { pt: 'Módulo de avaliação de clientes', en: 'Customer review module' },
+      { pt: 'Sistema de rótulos do Tônico Capilar', en: 'Label system for Tônico Capilar' },
+    ],
+    stack: ['HTML', 'CSS', 'JavaScript', 'Figma', 'Branding'],
+    blueprint: {
+      nodes: [
+        { id: 'marca', col: 0, row: 0, label: { pt: 'Identidade dark & gold', en: 'Dark & gold identity' }, sub: { pt: 'Direção visual', en: 'Visual direction' } },
+        { id: 'ui', col: 0, row: 1, label: { pt: 'Interface responsiva', en: 'Responsive interface' }, sub: { pt: 'Front-end', en: 'Front end' } },
+        { id: 'site', col: 1, row: 0, accent: true, label: { pt: 'Site do salão', en: 'Salon website' }, sub: { pt: 'HTML · CSS · JavaScript', en: 'HTML · CSS · JavaScript' } },
+        { id: 'avaliacoes', col: 1, row: 1, label: { pt: 'Módulo de avaliações', en: 'Review module' }, sub: { pt: 'Clientes', en: 'Customers' } },
+        { id: 'rotulos', col: 2, row: 1, label: { pt: 'Rótulos do Tônico Capilar', en: 'Tônico Capilar labels' }, sub: { pt: 'Sistema de rótulos', en: 'Label system' } },
+      ],
+      edges: [
+        { from: 'marca', to: 'site' },
+        { from: 'ui', to: 'avaliacoes' },
+        { from: 'site', to: 'avaliacoes' },
+        { from: 'avaliacoes', to: 'rotulos' },
+      ],
+    },
+  },
+]
+
+export const categoryLabels: Record<CaseCategory, Localized> = {
+  'dados-ia': { pt: 'Dados & IA', en: 'Data & AI' },
+  'full-stack': { pt: 'Full-Stack', en: 'Full-Stack' },
+  automacao: { pt: 'Automação', en: 'Automation' },
+}
+
+export interface StackGroup {
+  index: string
+  title: Localized
+  desc: Localized
+  items: string[]
+}
+
+export const stackGroups: StackGroup[] = [
+  {
+    index: 'A',
+    title: { pt: 'Linguagens & Web', en: 'Languages & Web' },
+    desc: { pt: 'Interfaces, serviços e integrações.', en: 'Interfaces, services and integrations.' },
+    items: ['HTML', 'CSS', 'JavaScript', 'PHP', 'Java', 'Python', 'SQL', 'REST / SOAP APIs'],
+  },
+  {
+    index: 'B',
+    title: { pt: 'Dados & IA', en: 'Data & AI' },
+    desc: { pt: 'Armazenamento, transformação e leitura analítica.', en: 'Storage, transformation and analytics.' },
+    items: [
+      'Databricks',
+      'Lakehouse',
+      'Delta Lake',
+      'Lakebase Postgres',
+      'Unity Catalog',
+      'Databricks Apps',
+      'MySQL',
+      'PostgreSQL',
+      'Power BI',
+      'Streamlit',
+    ],
+  },
+  {
+    index: 'C',
+    title: { pt: 'Automação & Plataformas', en: 'Automation & Platforms' },
+    desc: { pt: 'Processos operacionais digitalizados de ponta a ponta.', en: 'End-to-end digital operations.' },
+    items: ['Google AppSheet', 'Vercel', 'Supabase'],
+  },
+  {
+    index: 'D',
+    title: { pt: 'Ferramentas & Copilotos', en: 'Tools & Copilots' },
+    desc: { pt: 'Versionamento, edição, design e desenvolvimento assistido por IA.', en: 'Version control, editing, design and AI-assisted development.' },
+    items: ['Git', 'GitHub', 'VS Code', 'Cursor', 'Claude Code', 'Gemini CLI (Antigravity)', 'Codex', 'v0.dev', 'Figma', 'Canva'],
+  },
+]
+
+export interface Credential {
+  kind: Localized
+  title: Localized
+  org: string
+  year: Localized
+}
+
+export const credentials: Credential[] = [
+  {
+    kind: { pt: 'Pós-graduação', en: 'Postgraduate' },
+    title: {
+      pt: 'Inteligência Artificial para a Gestão Estratégica de Negócios',
+      en: 'Artificial Intelligence for Strategic Business Management',
+    },
+    org: 'UNINTER',
+    year: { pt: '2027', en: '2027' },
+  },
+  {
+    kind: { pt: 'Tecnólogo', en: 'Associate degree' },
+    title: { pt: 'Sistemas para a Internet', en: 'Internet Systems' },
+    org: 'Fatec Lins — Prof. Antonio Seabra',
+    year: { pt: 'fev/2026', en: 'Feb/2026' },
+  },
+  {
+    kind: { pt: 'Congresso', en: 'Conference' },
+    title: { pt: 'VIII Congresso de Inovação e Tecnologia', en: 'VIII Congress on Innovation and Technology' },
+    org: 'Fatec Lins',
+    year: { pt: 'nov/2025', en: 'Nov/2025' },
+  },
+]

@@ -1,0 +1,340 @@
+@import 'tailwindcss';
+
+/* ------------------------------------------------------------------ */
+/*  DESIGN SYSTEM — SINGLE SOURCE OF TRUTH                             */
+/*  Obsidian / warm paper monograph · crimson + rust accents           */
+/* ------------------------------------------------------------------ */
+
+:root {
+  /* Surfaces & borders */
+  --ds-bg-dark: #0a0a0b;
+  --ds-surface-dark: #111114;
+  --ds-surface-dark-elevated: #17171c;
+  --ds-border-dark: rgba(245, 245, 243, 0.11);
+  --ds-bg-light: #f4f3ef;
+  --ds-surface-light: #eae8e2;
+  --ds-border-light: rgba(14, 14, 16, 0.13);
+
+  /* Ink hierarchy */
+  --ds-ink-dark: #f5f5f3;
+  --ds-muted-dark: #9a9aa2;
+  --ds-ink-light: #0e0e10;
+  --ds-muted-light: #52525b;
+
+  /* Signature accents (restrained) */
+  --ds-crimson: #d9231a;
+  --ds-crimson-deep: #b41c14;
+  --ds-rust: #c45a1a;
+
+  --ds-grain-opacity: 0.032;
+}
+
+@theme inline {
+  --font-display: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
+
+  --color-obsidian: var(--ds-bg-dark);
+  --color-graphite: var(--ds-surface-dark);
+  --color-graphite-raised: var(--ds-surface-dark-elevated);
+  --color-hair-dark: var(--ds-border-dark);
+  --color-paper: var(--ds-bg-light);
+  --color-paper-sunk: var(--ds-surface-light);
+  --color-hair-light: var(--ds-border-light);
+  --color-ink-dark: var(--ds-ink-dark);
+  --color-muted-dark: var(--ds-muted-dark);
+  --color-ink-light: var(--ds-ink-light);
+  --color-muted-light: var(--ds-muted-light);
+  --color-crimson: var(--ds-crimson);
+  --color-crimson-deep: var(--ds-crimson-deep);
+  --color-rust: var(--ds-rust);
+}
+
+/* ------------------------------------------------------------------ */
+/*  Band tokens — every component reads --band-* so it adapts          */
+/* ------------------------------------------------------------------ */
+
+.band-dark,
+.tone-dark {
+  --band-bg: var(--ds-bg-dark);
+  --band-surface: var(--ds-surface-dark);
+  --band-elevated: var(--ds-surface-dark-elevated);
+  --band-ink: var(--ds-ink-dark);
+  --band-muted: var(--ds-muted-dark);
+  --band-border: var(--ds-border-dark);
+  color: var(--band-ink);
+}
+
+.band-light,
+.tone-light {
+  --band-bg: var(--ds-bg-light);
+  --band-surface: var(--ds-surface-light);
+  --band-ink: var(--ds-ink-light);
+  --band-muted: var(--ds-muted-light);
+  --band-border: var(--ds-border-light);
+  color: var(--band-ink);
+}
+
+.band-dark {
+  background-color: var(--band-bg);
+}
+
+.band-light {
+  background-color: var(--band-bg);
+}
+
+/* ------------------------------------------------------------------ */
+/*  Typography utilities                                               */
+/* ------------------------------------------------------------------ */
+
+@utility label-mono {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  line-height: 1.5;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+}
+
+@utility display-hero {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(2.8rem, 7.6vw, 7.8rem);
+  line-height: 0.91;
+  letter-spacing: -0.045em;
+  text-transform: uppercase;
+}
+
+@utility display-section {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(2.2rem, 5vw, 4.6rem);
+  line-height: 0.91;
+  letter-spacing: -0.045em;
+  text-transform: uppercase;
+}
+
+@utility display-row {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(1.6rem, 3.4vw, 3rem);
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+
+@utility display-alt {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(1.35rem, 2.2vw, 1.9rem);
+  line-height: 1.06;
+  letter-spacing: -0.03em;
+}
+
+@utility text-band {
+  color: var(--band-ink);
+}
+
+@utility text-band-muted {
+  color: var(--band-muted);
+}
+
+@utility bg-band {
+  background-color: var(--band-bg);
+}
+
+@utility bg-band-surface {
+  background-color: var(--band-surface);
+}
+
+@utility border-band {
+  border-color: var(--band-border);
+}
+
+/* ------------------------------------------------------------------ */
+/*  Base                                                               */
+/* ------------------------------------------------------------------ */
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+    background-color: var(--ds-bg-dark);
+  }
+
+  body {
+    font-family: var(--font-sans);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background-color: var(--ds-crimson);
+    color: var(--ds-ink-dark);
+  }
+
+  :focus-visible {
+    outline: 1px solid var(--ds-crimson);
+    outline-offset: 3px;
+  }
+
+  section[id] {
+    scroll-margin-top: 64px;
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/*  Micro-texture — noise grain on dark surfaces only                  */
+/* ------------------------------------------------------------------ */
+
+.grain {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: var(--ds-grain-opacity);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 180px 180px;
+}
+
+/* ------------------------------------------------------------------ */
+/*  Buttons — 2px radius, mono spec labels                             */
+/* ------------------------------------------------------------------ */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.625rem;
+  height: 3rem;
+  padding: 0 1.25rem;
+  border: 1px solid transparent;
+  border-radius: 2px;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  line-height: 1;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  transition:
+    background-color 0.35s ease,
+    border-color 0.35s ease,
+    color 0.35s ease;
+}
+
+.btn-solid {
+  background-color: var(--ds-crimson);
+  border-color: var(--ds-crimson);
+  color: var(--ds-ink-dark);
+}
+
+.btn-solid:hover {
+  background-color: var(--ds-crimson-deep);
+  border-color: var(--ds-crimson-deep);
+}
+
+.btn-hairline {
+  border-color: var(--band-border);
+  color: var(--band-ink);
+  background-color: transparent;
+}
+
+.btn-hairline:hover {
+  border-color: var(--band-ink);
+  background-color: color-mix(in srgb, var(--band-ink) 6%, transparent);
+}
+
+/* ------------------------------------------------------------------ */
+/*  Form fields — hairline underline only                              */
+/* ------------------------------------------------------------------ */
+
+.field {
+  width: 100%;
+  background-color: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--band-border);
+  border-radius: 0;
+  padding: 0.625rem 0;
+  color: var(--band-ink);
+  font-size: 1rem;
+  line-height: 1.5;
+  transition: border-color 0.3s ease;
+}
+
+.field::placeholder {
+  color: var(--band-muted);
+  opacity: 0.65;
+}
+
+.field:hover {
+  border-color: color-mix(in srgb, var(--band-ink) 38%, transparent);
+}
+
+.field:focus {
+  border-color: var(--ds-crimson);
+}
+
+.field[aria-invalid='true'] {
+  border-color: var(--ds-crimson);
+}
+
+/* ------------------------------------------------------------------ */
+/*  Architecture blueprint tones                                       */
+/* ------------------------------------------------------------------ */
+
+.bp-light {
+  --bp-ink: var(--ds-ink-light);
+  --bp-muted: var(--ds-muted-light);
+  --bp-line: rgba(14, 14, 16, 0.3);
+  --bp-node: var(--ds-bg-light);
+  --bp-fill: var(--ds-ink-light);
+  --bp-fill-ink: var(--ds-bg-light);
+  --bp-mark: var(--ds-rust);
+}
+
+.bp-dark {
+  --bp-ink: var(--ds-ink-dark);
+  --bp-muted: var(--ds-muted-dark);
+  --bp-line: rgba(245, 245, 243, 0.28);
+  --bp-node: var(--ds-bg-dark);
+  --bp-fill: var(--ds-ink-dark);
+  --bp-fill-ink: var(--ds-bg-dark);
+  --bp-mark: var(--ds-rust);
+}
+
+/* ------------------------------------------------------------------ */
+/*  Studio cursor (fine pointers only)                                 */
+/* ------------------------------------------------------------------ */
+
+@media (pointer: fine) and (hover: hover) {
+  html.studio-cursor,
+  html.studio-cursor * {
+    cursor: none !important;
+  }
+
+  html.studio-cursor input,
+  html.studio-cursor textarea {
+    cursor: text !important;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/*  Slim scrollbar for dossier panel                                   */
+/* ------------------------------------------------------------------ */
+
+.scroll-slim {
+  scrollbar-width: thin;
+  scrollbar-color: var(--ds-border-light) transparent;
+}
