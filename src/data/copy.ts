@@ -1,13 +1,16 @@
 const pt = {
   meta: {
-    title: 'Caio Henrique da Silva Macedo — Engenharia de Software, Dados & IA Aplicada',
+    title: 'Caio Henrique da Silva Macedo — IA Aplicada, Automação de Processos & Desenvolvimento Web',
     description:
-      'Portfólio de Caio Henrique da Silva Macedo — engenharia de software, pipelines de dados com Databricks, automação operacional com Google AppSheet e IA estratégica para negócios. Lins, São Paulo.',
+      'Portfólio de Caio Henrique da Silva Macedo — IA aplicada, automação de processos com Google AppSheet e desenvolvimento e design web sob medida. Lins, São Paulo.',
   },
   a11y: {
     skip: 'Pular para o conteúdo',
     main: 'Conteúdo principal',
     openMenu: 'Abrir índice rápido',
+  },
+  cursor: {
+    open: 'Abrir',
   },
   preloader: {
     wordmark: 'Caio Henrique',
@@ -17,7 +20,7 @@ const pt = {
   },
   header: {
     wordmark: 'Caio Henrique',
-    tagline: 'Engenharia de Software · Dados & IA',
+    tagline: 'IA Aplicada · Automação de Processos · Web',
     navLabel: 'Seções do portfólio',
     indexLabel: 'Índice',
     openIndexAria: 'Abrir índice rápido (⌘K)',
@@ -25,7 +28,7 @@ const pt = {
     langPT: 'PT',
     langEN: 'EN',
     switchToAria: 'Alternar idioma para inglês',
-    cta: 'Falar comigo',
+    cta: 'Entre em contato',
     nav: [
       { href: '#inicio', id: 'inicio', index: '01', label: 'Home' },
       { href: '#ia-estrategica', id: 'ia-estrategica', index: '02', label: 'IA Estratégica' },
@@ -40,11 +43,12 @@ const pt = {
     metaLeft: 'Portfólio · 2026',
     metaRight: 'Lins, São Paulo — BR',
     clockLabel: 'Horário de Brasília',
-    eyebrow: 'Caio Henrique da Silva Macedo — Engenharia de Software · Dados · IA Aplicada',
-    lines: ['Sistemas robustos.', 'Dados integrados.', 'IA com propósito', 'de negócio.'],
+    eyebrow:
+      'Caio Henrique da Silva Macedo — IA Aplicada · Automação de Processos · Desenvolvimento & Design Web',
+    lines: ['IA aplicada.', 'Automação de', 'processos.', 'Web sob medida.'],
     subtitle:
-      'Engenharia de software, pipelines de dados com Databricks, automações operacionais com Google AppSheet e soluções de IA estratégica em Lins/SP.',
-    ctaPrimary: 'Falar comigo',
+      'IA aplicada, automação de processos e desenvolvimento e design web sob medida — soluções que reduzem trabalho manual, dão clareza às decisões e fortalecem a operação.',
+    ctaPrimary: 'Entre em contato',
     ctaSecondary: 'Explorar trabalhos',
     portraitAlt:
       'Retrato em preto e branco de Caio Henrique em longa exposição, cercado pelo movimento desfocado de pessoas ao redor',
@@ -57,7 +61,7 @@ const pt = {
     lines: ['Negócios são complexos.', 'Sua arquitetura de', 'tecnologia não deve ser.'],
     lead: [
       'IA aplicada só gera valor quando nasce de uma decisão de negócio — não de uma ferramenta. O trabalho começa entendendo onde custo, tempo e risco se acumulam na operação, e só então desenha a arquitetura que vai resolvê-los.',
-      'Lakehouses em Databricks, automações em Google AppSheet e aplicações sob medida compartilham a mesma base: dados confiáveis, governança clara e entregas que a equipe consegue operar sozinha. O resultado aparece na redução de custo operacional e na eficiência de quem decide.',
+      'Arquiteturas lakehouse, automações em Google AppSheet e aplicações sob medida compartilham a mesma base: dados confiáveis, governança clara e entregas que a equipe consegue operar sozinha. O resultado aparece na redução de custo operacional e na eficiência de quem decide.',
     ],
     pillarsLabel: 'Como isso se traduz em arquitetura',
     pillars: [
@@ -69,7 +73,7 @@ const pt = {
       {
         n: '02',
         title: 'Lakehouse como fundação',
-        body: 'Ingestão, transformação e governança em Databricks com Delta Lake — uma única fonte de verdade para BI e IA.',
+        body: 'Ingestão, transformação e governança em arquitetura lakehouse com Delta Lake — uma única fonte de verdade para BI e IA.',
       },
       {
         n: '03',
@@ -78,7 +82,7 @@ const pt = {
       },
     ],
     marqueeLabel: 'Domínios e princípios',
-    marquee: ['Architecture', 'Databricks', 'Automation', 'Applied AI', 'Data Governance'],
+    marquee: ['Architecture', 'Lakehouse', 'Automation', 'Applied AI', 'Data Governance'],
   },
   services: {
     section: '03',
@@ -96,11 +100,11 @@ const pt = {
       },
       {
         n: '02',
-        title: 'Engenharia de Dados & Pipelines',
+        title: 'Dados & Pipelines',
         body: 'Ingestão, transformação e governança de dados para suporte executivo.',
         image: '/images/services/data-pipelines.jpg',
         alt: 'Corredor de data center em preto e branco com trilhas de luz e pequenos LEDs vermelhos',
-        tag: 'Databricks · Delta Lake',
+        tag: 'Lakehouse · Delta Lake',
       },
       {
         n: '03',
@@ -259,14 +263,17 @@ const pt = {
 
 const en: typeof pt = {
   meta: {
-    title: 'Caio Henrique da Silva Macedo — Software Engineering, Data & Applied AI',
+    title: 'Caio Henrique da Silva Macedo — Applied AI, Process Automation & Web Development',
     description:
-      'Portfolio of Caio Henrique da Silva Macedo — software engineering, Databricks data pipelines, Google AppSheet operational automation and strategic AI for business. Lins, São Paulo, Brazil.',
+      'Portfolio of Caio Henrique da Silva Macedo — applied AI, process automation with Google AppSheet and bespoke web development and design. Lins, São Paulo, Brazil.',
   },
   a11y: {
     skip: 'Skip to content',
     main: 'Main content',
     openMenu: 'Open quick index',
+  },
+  cursor: {
+    open: 'Open',
   },
   preloader: {
     wordmark: 'Caio Henrique',
@@ -276,7 +283,7 @@ const en: typeof pt = {
   },
   header: {
     wordmark: 'Caio Henrique',
-    tagline: 'Software Engineering · Data & AI',
+    tagline: 'Applied AI · Process Automation · Web',
     navLabel: 'Portfolio sections',
     indexLabel: 'Index',
     openIndexAria: 'Open quick index (⌘K)',
@@ -284,7 +291,7 @@ const en: typeof pt = {
     langPT: 'PT',
     langEN: 'EN',
     switchToAria: 'Switch language to Portuguese',
-    cta: "Let's talk",
+    cta: 'Contact',
     nav: [
       { href: '#inicio', id: 'inicio', index: '01', label: 'Home' },
       { href: '#ia-estrategica', id: 'ia-estrategica', index: '02', label: 'Strategic AI' },
@@ -299,11 +306,12 @@ const en: typeof pt = {
     metaLeft: 'Portfolio · 2026',
     metaRight: 'Lins, São Paulo — BR',
     clockLabel: 'Brasília time',
-    eyebrow: 'Caio Henrique da Silva Macedo — Software Engineering · Data · Applied AI',
-    lines: ['Robust systems.', 'Integrated data.', 'AI built for', 'business impact.'],
+    eyebrow:
+      'Caio Henrique da Silva Macedo — Applied AI · Process Automation · Web Development & Design',
+    lines: ['Applied AI.', 'Process', 'automation.', 'Tailored web.'],
     subtitle:
-      'Software engineering, Databricks data pipelines, Google AppSheet operational automation and strategic AI solutions from Lins, Brazil.',
-    ctaPrimary: "Let's talk",
+      'Applied AI, process automation and bespoke web development and design — solutions that cut manual work, sharpen decisions and strengthen operations.',
+    ctaPrimary: 'Contact',
     ctaSecondary: 'Explore work',
     portraitAlt:
       'Black-and-white long-exposure portrait of Caio Henrique surrounded by the blurred motion of people passing by',
@@ -316,7 +324,7 @@ const en: typeof pt = {
     lines: ['Business is complex.', 'Your technology', "architecture shouldn't be."],
     lead: [
       'Applied AI only creates value when it begins with a business decision — not a tool. The work starts by understanding where cost, time and risk pile up in the operation, and only then designing the architecture that resolves them.',
-      'Databricks lakehouses, Google AppSheet automations and custom applications share the same foundation: trustworthy data, clear governance and deliveries the team can run on its own. The result shows up in lower operating cost and in better decisions.',
+      'Lakehouse architectures, Google AppSheet automations and custom applications share the same foundation: trustworthy data, clear governance and deliveries the team can run on its own. The result shows up in lower operating cost and in better decisions.',
     ],
     pillarsLabel: 'How that translates into architecture',
     pillars: [
@@ -328,7 +336,7 @@ const en: typeof pt = {
       {
         n: '02',
         title: 'Lakehouse as the foundation',
-        body: 'Ingestion, transformation and governance in the Databricks lakehouse with Delta Lake — one source of truth for BI and AI.',
+        body: 'Ingestion, transformation and governance in a lakehouse architecture with Delta Lake — one source of truth for BI and AI.',
       },
       {
         n: '03',
@@ -337,7 +345,7 @@ const en: typeof pt = {
       },
     ],
     marqueeLabel: 'Domains and principles',
-    marquee: ['Architecture', 'Databricks', 'Automation', 'Applied AI', 'Data Governance'],
+    marquee: ['Architecture', 'Lakehouse', 'Automation', 'Applied AI', 'Data Governance'],
   },
   services: {
     section: '03',
@@ -355,11 +363,11 @@ const en: typeof pt = {
       },
       {
         n: '02',
-        title: 'Data Engineering & Pipelines',
+        title: 'Data & Pipelines',
         body: 'Data ingestion, transformation and governance for executive support.',
         image: '/images/services/data-pipelines.jpg',
         alt: 'Black-and-white data centre corridor with light trails and small red LEDs',
-        tag: 'Databricks · Delta Lake',
+        tag: 'Lakehouse · Delta Lake',
       },
       {
         n: '03',

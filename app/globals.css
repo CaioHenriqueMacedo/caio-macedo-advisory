@@ -343,6 +343,31 @@
 }
 
 /* ------------------------------------------------------------------ */
+/*  Hero portrait — soft edge vignette that dissolves into obsidian    */
+/* ------------------------------------------------------------------ */
+
+.hero-portrait-vignette {
+  -webkit-mask-image:
+    linear-gradient(to bottom, transparent 0%, #000 12%, #000 74%, transparent 100%),
+    radial-gradient(
+      ellipse 66% 70% at 50% 40%,
+      #000 46%,
+      rgba(0, 0, 0, 0.85) 66%,
+      transparent 100%
+    );
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(to bottom, transparent 0%, #000 12%, #000 74%, transparent 100%),
+    radial-gradient(
+      ellipse 66% 70% at 50% 40%,
+      #000 46%,
+      rgba(0, 0, 0, 0.85) 66%,
+      transparent 100%
+    );
+  mask-composite: intersect;
+}
+
+/* ------------------------------------------------------------------ */
 /*  Studio cursor (fine pointers only)                                 */
 /* ------------------------------------------------------------------ */
 

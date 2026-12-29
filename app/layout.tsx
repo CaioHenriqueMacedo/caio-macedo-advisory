@@ -33,20 +33,20 @@ function resolveSiteUrl() {
 export const metadata: Metadata = {
   metadataBase: new URL(resolveSiteUrl()),
   title: {
-    default: 'Caio Henrique da Silva Macedo — Engenharia de Software, Dados & IA Aplicada',
+    default: 'Caio Henrique da Silva Macedo — IA Aplicada, Automação de Processos & Desenvolvimento Web',
     template: '%s — Caio Henrique da Silva Macedo',
   },
   description:
-    'Engenharia de software, pipelines de dados com Databricks, automação operacional com Google AppSheet e IA estratégica para negócios. Lins, São Paulo.',
+    'IA aplicada, automação de processos com Google AppSheet e desenvolvimento e design web sob medida. Portfólio executivo de Caio Henrique da Silva Macedo — Lins, São Paulo.',
   keywords: [
     'Caio Henrique da Silva Macedo',
-    'engenharia de software',
-    'dados e IA aplicada',
+    'IA aplicada',
+    'automação de processos',
+    'desenvolvimento web',
+    'design web',
     'IA estratégica para negócios',
-    'automação',
     'full-stack',
     'AppSheet',
-    'Databricks',
     'Lins',
     'São Paulo',
     'portfólio',
@@ -59,15 +59,15 @@ export const metadata: Metadata = {
     locale: 'pt_BR',
     url: '/',
     siteName: 'Caio Henrique da Silva Macedo',
-    title: 'Caio Henrique da Silva Macedo — Engenharia de Software, Dados & IA Aplicada',
+    title: 'Caio Henrique da Silva Macedo — IA Aplicada, Automação de Processos & Desenvolvimento Web',
     description:
-      'Sistemas robustos, dados integrados e IA com propósito de negócio. Portfólio executivo entre operação corporativa, setor público e produtos digitais.',
+      'IA aplicada, automação de processos e desenvolvimento e design web sob medida. Portfólio executivo entre operação corporativa, setor público e produtos digitais.',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Caio Henrique da Silva Macedo — Engenharia de Software, Dados & IA Aplicada',
+    title: 'Caio Henrique da Silva Macedo — IA Aplicada, Automação de Processos & Desenvolvimento Web',
     description:
-      'Sistemas robustos, dados integrados e IA com propósito de negócio.',
+      'IA aplicada, automação de processos e desenvolvimento e design web sob medida.',
   },
   robots: { index: true, follow: true },
   icons: {
@@ -115,7 +115,7 @@ const personJsonLd = {
   knowsAbout: [
     'Automação de processos',
     'Google AppSheet',
-    'Databricks',
+    'Arquitetura lakehouse',
     'Ciência de dados',
     'Inteligência artificial',
     'Desenvolvimento full-stack',
