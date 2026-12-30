@@ -1,8 +1,7 @@
-
 <div align="center">
 
-<!-- BANNER PRINCIPAL (subir em public/images/readme/banner-hero.png) -->
-<img src="./public/images/readme/banner-hero.png" alt="Caio Henrique da Silva Macedo — Portfólio Executivo" width="100%" />
+<!-- Substitui por um banner real no repositório (ex.: ./public/images/readme/banner-hero.png) ou remove esta linha -->
+<!-- <img src="./public/images/readme/banner-hero.png" alt="Caio Henrique da Silva Macedo — Portfólio Executivo" width="100%" /> -->
 
 # Caio Henrique da Silva Macedo
 
@@ -11,7 +10,7 @@
 Portfólio executivo desenvolvido com estética editorial minimalista, performance de carregamento e apresentação estruturada de cases reais, competências técnicas e credenciais acadêmicas.
 
 <p>
-  <a href="https://github.com/CaioHenriqueMacedo/SEU-REPOSITORIO">
+  <a href="https://nextjs.org/">
     <img src="https://img.shields.io/badge/Next.js-App_Router-0A0A0B?style=for-the-badge&logo=next.js&logoColor=F4F3EF" alt="Next.js" />
   </a>
   <a href="https://react.dev/">
@@ -27,12 +26,12 @@ Portfólio executivo desenvolvido com estética editorial minimalista, performan
 </p>
 
 <p>
-  <a href="#-preview-visual">Preview Visual</a> •
-  <a href="#-design-system">Design System</a> •
-  <a href="#-projetos-em-destaque">Projetos</a> •
-  <a href="#-formação-acadêmica">Formação</a> •
-  <a href="#-certificações">Certificações</a> •
-  <a href="#-contato">Contato</a>
+  <a href="#preview-visual">Preview Visual</a> •
+  <a href="#design-system">Design System</a> •
+  <a href="#projetos-em-destaque">Projetos</a> •
+  <a href="#formação-acadêmica">Formação</a> •
+  <a href="#certificações">Certificações</a> •
+  <a href="#contato">Contato</a>
 </p>
 
 </div>
@@ -41,15 +40,15 @@ Portfólio executivo desenvolvido com estética editorial minimalista, performan
 
 ## Preview Visual
 
-> *Substitua os arquivos dentro de `public/images/readme/` pelas capturas reais do seu site em produção.*
+> Envie as capturas para `public/images/readme/` e descomente as tags `<img>` abaixo para exibir as imagens sem ícones partidos.
 
 | Hero Executiva | Filosofia & Marquee Contínuo |
 | :---: | :---: |
-| <img src="./public/images/readme/hero-desktop.png" alt="Hero Executiva" width="100%" /> | <img src="./public/images/readme/philosophy-marquee.png" alt="Filosofia e Marquee" width="100%" /> |
+| *Aguardando `hero-desktop.png`* | *Aguardando `philosophy-marquee.png`* |
 
 | Galeria de Cases & Busca | Formação & Certificações |
 | :---: | :---: |
-| <img src="./public/images/readme/projects-grid.png" alt="Galeria de Projetos" width="100%" /> | <img src="./public/images/readme/education-certs.png" alt="Formação e Certificações" width="100%" /> |
+| *Aguardando `projects-grid.png`* | *Aguardando `education-certs.png`* |
 
 ---
 
@@ -59,11 +58,9 @@ O portfólio foi projetado para traduzir rigor técnico em uma leitura executiva
 
 ```mermaid
 flowchart LR
-    A[Hero Executiva] --> B[Filosofia & IA Estratégica]
+    A[Hero Executiva] --> B[Filosofia e IA Estratégica]
     B --> C[Marquee Contínuo CSS]
-    C --> D[Serviços & Frentes de Atuação]
-    D --> E[Galeria de 7 Cases + Busca]
-    E --> F[Formação & Certificações]
+    C --> D[Serviços e Frentes]
+    D --> E[Galeria de 7 Cases]
+    E --> F[Formação e Certificações]
     F --> G[Contato Direto]
-
-<img width="1894" height="922" alt="image" src="https://github.com/user-attachments/assets/d9abf875-771a-4a3f-8be8-03f50008beeb" />
