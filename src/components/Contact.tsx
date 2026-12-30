@@ -163,13 +163,9 @@ export function Contact() {
                 </li>
               ))}
 
-              <li className="border-b border-band py-6">
+              <li className="py-6">
                 <p className="label-mono text-band-muted">{c.baseLabel}</p>
                 <p className="mt-2 text-base text-band">{c.baseValue}</p>
-              </li>
-              <li className="py-6">
-                <p className="label-mono text-band-muted">{c.languagesLabel}</p>
-                <p className="mt-2 text-base text-band">{c.languagesValue}</p>
               </li>
             </ol>
           </div>

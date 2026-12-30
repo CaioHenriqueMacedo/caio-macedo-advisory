@@ -28,7 +28,7 @@ export function StrategicAI() {
               as="h2"
               lines={c.lines}
               stagger={0.09}
-              className="font-display text-[clamp(2.1rem,3.3vw,3.5rem)] font-semibold leading-[0.96] tracking-[-0.04em] text-band"
+              className="overflow-visible font-display text-[clamp(2.1rem,3.3vw,3.5rem)] font-semibold leading-[1.14] tracking-[-0.04em] text-band"
             />
 
             <motion.p
@@ -36,27 +36,10 @@ export function StrategicAI() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.4 }}
               transition={{ duration: 0.7, ease: EASE_SECONDARY }}
-              className="mt-8 max-w-[44ch] text-base leading-relaxed text-band-muted md:text-lg"
+              className="mt-8 max-w-[48ch] text-base leading-relaxed text-band-muted md:text-lg"
             >
               {c.lead}
             </motion.p>
-
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.4 }}
-              transition={{ duration: 0.7, ease: EASE_SECONDARY, delay: 0.08 }}
-              className="mt-10 max-w-[44ch] border border-band bg-paper-sunk p-5"
-            >
-              <p className="label-mono flex items-center gap-2.5 text-band-muted">
-                <span aria-hidden className="size-1.5 shrink-0 bg-crimson" />
-                {c.degreeLabel}
-              </p>
-              <p className="mt-3 font-display text-lg leading-tight tracking-[-0.02em] text-band md:text-xl">
-                {c.degreeTitle}
-              </p>
-              <p className="label-mono mt-2 text-band-muted">{c.degreeMeta}</p>
-            </motion.div>
           </div>
 
           <div className="lg:col-span-7">
@@ -76,10 +59,10 @@ export function StrategicAI() {
                   <div className="flex items-start gap-4 py-6 md:py-8">
                     <span
                       aria-hidden
-                      className="mt-2.5 hidden size-2 shrink-0 bg-crimson opacity-0 transition-opacity duration-300 group-hover:opacity-100 md:inline-block"
+                      className="mt-[0.8em] hidden size-2 shrink-0 bg-crimson opacity-0 transition-opacity duration-300 group-hover:opacity-100 md:inline-block"
                     />
                     <div>
-                      <h3 className="font-display text-2xl leading-[1.05] tracking-[-0.035em] text-band md:text-[1.85rem]">
+                      <h3 className="overflow-visible font-display text-2xl leading-[1.14] tracking-[-0.035em] text-band md:text-[1.85rem]">
                         {pillar.title}
                       </h3>
                       <p className="mt-2 max-w-[52ch] text-base leading-relaxed text-band-muted">
@@ -97,26 +80,22 @@ export function StrategicAI() {
       <div
         role="group"
         aria-label={c.marqueeLabel}
-        className="marquee relative mt-20 border-y border-band md:mt-28 lg:mt-36"
+        className="relative mt-20 overflow-hidden whitespace-nowrap border-y border-band bg-paper md:mt-28 lg:mt-36"
       >
-        <div className="overflow-hidden py-6">
-          <div className="marquee-track flex w-max items-center">
+        <div className="overflow-hidden whitespace-nowrap py-6">
+          <div className="portfolio-marquee-track items-center whitespace-nowrap">
             {[0, 1].map((copyIndex) => (
               <ul
                 key={copyIndex}
                 aria-hidden={copyIndex === 1 ? true : undefined}
-                className={
-                  copyIndex === 1
-                    ? 'marquee-clone flex shrink-0 items-center'
-                    : 'flex shrink-0 items-center'
-                }
+                className="flex shrink-0 items-center whitespace-nowrap"
               >
                 {c.marquee.map((item) => (
-                  <li key={item} className="flex items-center">
-                    <span className="font-display text-2xl font-medium uppercase tracking-[-0.03em] text-band md:text-3xl">
+                  <li key={item} className="flex shrink-0 items-center whitespace-nowrap">
+                    <span className="font-display text-2xl font-medium uppercase leading-[1.12] tracking-[-0.03em] text-band md:text-3xl">
                       {item}
                     </span>
-                    <span aria-hidden className="mx-8 size-2 bg-crimson md:mx-12" />
+                    <span aria-hidden className="mx-8 size-2 shrink-0 bg-crimson md:mx-12" />
                   </li>
                 ))}
               </ul>

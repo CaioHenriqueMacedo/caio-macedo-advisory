@@ -24,7 +24,7 @@ export function Credentials() {
               {education.map((item) => (
                 <li key={item.title.pt} className="border-b border-band py-6">
                   <p className="label-mono text-band-muted">{item.kind[locale]}</p>
-                  <p className="mt-3 font-display text-xl leading-[1.08] tracking-[-0.025em] text-band md:text-[1.6rem]">
+                  <p className="mt-3 overflow-visible text-pretty font-display text-xl leading-[1.14] tracking-[-0.025em] text-band md:text-[1.6rem]">
                     {item.title[locale]}
                   </p>
                   <p className="mt-3 text-sm leading-relaxed text-band-muted">
@@ -47,7 +47,7 @@ export function Credentials() {
             <ol>
               {certificates.map((cert) => (
                 <li key={cert.title.pt} className="border-b border-band py-6">
-                  <p className="font-display text-xl leading-[1.08] tracking-[-0.025em] text-band md:text-[1.6rem]">
+                  <p className="overflow-visible text-pretty font-display text-xl leading-[1.14] tracking-[-0.025em] text-band md:text-[1.6rem]">
                     {cert.title[locale]}
                   </p>
                   <p className="mt-3 text-sm leading-relaxed text-band-muted">{cert.org[locale]}</p>

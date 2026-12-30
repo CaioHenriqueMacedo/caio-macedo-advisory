@@ -3,7 +3,7 @@ const pt = {
     title:
       'Caio Henrique da Silva Macedo — IA Aplicada, Automação de Processos e Inteligência Preditiva',
     description:
-      'Portfólio executivo de Caio Henrique da Silva Macedo — IA aplicada, automação de processos e inteligência preditiva para negócios. Lins, São Paulo.',
+      'Portfólio executivo de Caio Henrique da Silva Macedo — IA aplicada, automação de processos e inteligência preditiva para negócios.',
   },
   a11y: {
     skip: 'Pular para o conteúdo',
@@ -15,8 +15,7 @@ const pt = {
   },
   preloader: {
     wordmark: 'Caio Henrique',
-    label: 'Portfólio — 2026',
-    place: 'Lins, São Paulo — BR',
+    label: 'Portfólio executivo',
     loading: 'Carregando portfólio',
   },
   header: {
@@ -42,24 +41,21 @@ const pt = {
     metaLeft: 'Portfólio · 2026',
     metaRight: 'Lins, São Paulo — BR',
     clockLabel: 'Horário de Brasília',
-    eyebrow: 'Caio Henrique da Silva Macedo — IA Aplicada · Automação · Inteligência Preditiva',
+    eyebrow: 'Caio Henrique da Silva Macedo',
     lines: ['IA aplicada.', 'Automação de', 'processos.', 'Web sob medida.'],
     subtitle:
-      'Pós-graduando em IA para Gestão Estratégica (UNINTER). Automação operacional, leitura preditiva e arquitetura web em Lins/SP.',
+      'Arquitetura de sistemas, automação de fluxos e modelos preditivos aplicados a operações reais.',
     ctaPrimary: 'Entre em contato',
     ctaSecondary: 'Explorar trabalhos',
     portraitAlt:
       'Retrato em preto e branco de Caio Henrique em longa exposição, cercado pelo movimento desfocado de pessoas ao redor',
-    status: ['Lins, SP — BR', 'Remoto & híbrido', 'Disponível para projetos corporativos'],
+    status: ['Remoto & híbrido', 'Disponível para projetos corporativos'],
   },
   strategic: {
     tag: 'Filosofia & IA Estratégica',
     lines: ['Negócios são complexos.', 'Sua arquitetura de', 'tecnologia não deve ser.'],
     lead:
       'IA aplicada só gera valor quando nasce de uma decisão de negócio. Mapeio custo, tempo e risco na operação — e desenho a arquitetura que resolve isso com dados confiáveis.',
-    degreeLabel: 'Pós-graduação em andamento',
-    degreeTitle: 'IA para a Gestão Estratégica de Negócios',
-    degreeMeta: 'UNINTER · Prev. 2027',
     pillarsLabel: 'Como isso se traduz em arquitetura',
     pillars: [
       {
@@ -90,11 +86,11 @@ const pt = {
   services: {
     tag: 'Soluções & Serviços',
     title: ['Tudo o que sua operação', 'precisa para evoluir.'],
-    subtitle: 'Da definição estratégica à automação de fluxos de trabalho.',
+    subtitle: 'Cinco frentes conectadas, do diagnóstico à entrega.',
     items: [
       {
         title: 'IA Estratégica & Negócios',
-        body: 'IA conectada às decisões que movem o negócio.',
+        body: 'Estratégia de IA desenhada a partir do contexto do negócio e dos dados disponíveis.',
         image: '/images/services/ai-strategy.jpg',
         alt: 'Maquete arquitetônica em preto e branco com fios vermelhos conectando estruturas de vidro',
         tag: 'Estratégia',
@@ -108,7 +104,7 @@ const pt = {
       },
       {
         title: 'Automação Operacional',
-        body: 'Rotinas manuais viram sistemas integrados e relatórios automáticos.',
+        body: 'Formulários em papel e controles paralelos viram sistemas integrados e relatórios automáticos.',
         image: '/images/services/automation-field.jpg',
         alt: 'Equipe de conservação rodoviária em preto e branco com uma bandeira vermelha à beira da rodovia',
         tag: 'AppSheet · BI',
@@ -122,7 +118,7 @@ const pt = {
       },
       {
         title: 'IA Preditiva & Gestão de Riscos',
-        body: 'Antecipação de gargalos, cenários e desvios operacionais com leitura preditiva.',
+        body: 'Modelos preditivos para risco, capacidade e continuidade da operação.',
         image: '/images/services/predictive-risk.png',
         alt: 'Peças de dominó em preto e branco com uma única peça vermelha em destaque sobre um fio vermelho',
         tag: 'Previsibilidade · Decisão',
@@ -136,9 +132,9 @@ const pt = {
     openItemAria: 'Abrir contato sobre',
   },
   work: {
-    label: 'Trabalhos selecionados',
+    label: 'Projetos',
     title: ['Trabalhos', 'selecionados.'],
-    lead: 'Sete casos entre operação corporativa, IA aplicada e produtos digitais. Casos sob NDA em visão arquitetural.',
+    lead: 'Sete casos entre operação corporativa, IA aplicada e produtos digitais. Casos sob NDA são apresentados em visão arquitetural.',
     filterLabel: 'Filtrar casos por categoria',
     filters: [
       { id: 'todos', label: 'Todos' },
@@ -188,27 +184,25 @@ const pt = {
   stack: {
     label: 'Stack',
     title: ['Matriz', 'técnica.'],
-    lead: 'Ferramentas que uso com frequência, organizadas por camada do trabalho.',
-    note: 'A proficiência varia por ferramenta e fica evidente nos dossiês — sem barras de progresso.',
+    lead: 'O que uso no dia a dia, organizado por camada do trabalho.',
+    note: 'A lista reflete prática real de projeto — não cursos ou certificados.',
   },
   credentials: {
-    label: 'Formação & certificações',
+    label: 'Qualificação',
     title: ['Formação,', 'certificações.'],
-    lead: 'Formações acadêmicas e certificações exibidas por escrito, com instituição, carga horária, data e código de validação.',
+    lead: 'Formações acadêmicas e certificações com instituição, carga horária, data e código de validação.',
     educationTitle: 'Formações',
     certificatesTitle: 'Certificações',
     languagesLabel: 'Idiomas',
-    languagesValue: 'Português (nativo) · Inglês (intermediário)',
+    languagesValue: 'Português (nativo) · Inglês (intermediário — certificado Prime Cursos / ABED)',
   },
   contact: {
-    label: 'Contato',
+    label: 'Fale direto',
     title: ['Entre em', 'contato.'],
-    lead: 'Aberto a projetos corporativos, consultorias e posições remotas ou híbridas.',
+    lead: 'Escolha o canal direto ou envie uma mensagem com contexto, escopo e prazo.',
     directLabel: 'Canais diretos',
     baseLabel: 'Base',
-    baseValue: 'Lins, São Paulo — BR · Remoto & híbrido',
-    languagesLabel: 'Idiomas',
-    languagesValue: 'Português (nativo) · Inglês (intermediário)',
+    baseValue: 'Lins, São Paulo — BR',
     emailLabel: 'E-mail',
     phoneLabel: 'Telefone',
     copy: 'Copiar',
@@ -281,7 +275,7 @@ const en: typeof pt = {
     title:
       'Caio Henrique da Silva Macedo — Applied AI, Process Automation and Predictive Intelligence',
     description:
-      'Executive portfolio of Caio Henrique da Silva Macedo — applied AI, process automation and predictive intelligence for business. Lins, São Paulo, Brazil.',
+      'Executive portfolio of Caio Henrique da Silva Macedo — applied AI, process automation and predictive intelligence for business.',
   },
   a11y: {
     skip: 'Skip to content',
@@ -293,8 +287,7 @@ const en: typeof pt = {
   },
   preloader: {
     wordmark: 'Caio Henrique',
-    label: 'Portfolio — 2026',
-    place: 'Lins, São Paulo — BR',
+    label: 'Executive portfolio',
     loading: 'Loading portfolio',
   },
   header: {
@@ -320,24 +313,21 @@ const en: typeof pt = {
     metaLeft: 'Portfolio · 2026',
     metaRight: 'Lins, São Paulo — BR',
     clockLabel: 'Brasília time',
-    eyebrow: 'Caio Henrique da Silva Macedo — Applied AI · Automation · Predictive Intelligence',
+    eyebrow: 'Caio Henrique da Silva Macedo',
     lines: ['Applied AI.', 'Process', 'automation.', 'Bespoke web.'],
     subtitle:
-      'Postgraduate in AI for Strategic Management (UNINTER). Operational automation, predictive insights, and web architecture in Lins/SP.',
+      'Systems architecture, workflow automation, and predictive models built for real-world operations.',
     ctaPrimary: 'Contact',
     ctaSecondary: 'Explore work',
     portraitAlt:
       'Black-and-white long-exposure portrait of Caio Henrique surrounded by the blurred motion of people passing by',
-    status: ['Lins, SP — BR', 'Remote & hybrid', 'Available for corporate projects'],
+    status: ['Remote & hybrid', 'Available for corporate projects'],
   },
   strategic: {
     tag: 'Philosophy & Strategic AI',
     lines: ['Business is complex.', 'Your technology', "architecture shouldn't be."],
     lead:
       'Applied AI only creates value when it starts from a business decision. I map cost, time and risk in the operation — and design the architecture that solves it with trustworthy data.',
-    degreeLabel: 'Ongoing postgraduate degree',
-    degreeTitle: 'AI for Strategic Business Management',
-    degreeMeta: 'UNINTER · Expected 2027',
     pillarsLabel: 'How that translates into architecture',
     pillars: [
       {
@@ -368,11 +358,11 @@ const en: typeof pt = {
   services: {
     tag: 'Solutions & Services',
     title: ['Everything your operation', 'needs to move forward.'],
-    subtitle: 'From strategic definition to workflow automation.',
+    subtitle: 'Five fronts connected, from diagnosis to delivery.',
     items: [
       {
         title: 'Strategic AI & Business',
-        body: 'AI connected to the decisions that move the business.',
+        body: 'AI strategy shaped by the business context and the data at hand.',
         image: '/images/services/ai-strategy.jpg',
         alt: 'Black-and-white architectural model with red threads linking glass structures',
         tag: 'Strategy',
@@ -386,7 +376,7 @@ const en: typeof pt = {
       },
       {
         title: 'Operational Automation',
-        body: 'Manual routines become integrated systems and automated reports.',
+        body: 'Paper forms and shadow spreadsheets become integrated systems and automated reports.',
         image: '/images/services/automation-field.jpg',
         alt: 'Black-and-white highway maintenance crew with a red flag beside the road',
         tag: 'AppSheet · BI',
@@ -400,7 +390,7 @@ const en: typeof pt = {
       },
       {
         title: 'Predictive AI & Risk Management',
-        body: 'Anticipating bottlenecks, scenarios and operational drift with predictive reading.',
+        body: 'Predictive models for risk, capacity and operational continuity.',
         image: '/images/services/predictive-risk.png',
         alt: 'Black-and-white domino blocks with a single red piece highlighted along a red thread',
         tag: 'Predictive · Decision',
@@ -414,9 +404,9 @@ const en: typeof pt = {
     openItemAria: 'Open contact about',
   },
   work: {
-    label: 'Selected work',
+    label: 'Projects',
     title: ['Selected', 'works.'],
-    lead: 'Seven cases across corporate operations, applied AI and digital products. Cases under NDA as an architecture overview.',
+    lead: 'Seven cases across corporate operations, applied AI and digital products. Cases under NDA are shown as an architecture overview.',
     filterLabel: 'Filter cases by category',
     filters: [
       { id: 'todos', label: 'All' },
@@ -466,27 +456,25 @@ const en: typeof pt = {
   stack: {
     label: 'Stack',
     title: ['Technical', 'matrix.'],
-    lead: 'Tools I use regularly, organised by layer of the work.',
-    note: 'Proficiency varies by tool and is demonstrated in the dossiers — no progress bars.',
+    lead: 'What I use day to day, organised by layer of the work.',
+    note: 'The list reflects real project practice — not coursework or certificates.',
   },
   credentials: {
-    label: 'Education & certifications',
+    label: 'Qualifications',
     title: ['Education,', 'certifications.'],
-    lead: 'Academic credentials and certifications shown in full, with institution, workload, date and verification code.',
+    lead: 'Academic education and certifications with institution, workload, date and verification code.',
     educationTitle: 'Education',
     certificatesTitle: 'Certifications',
     languagesLabel: 'Languages',
-    languagesValue: 'Portuguese (native) · English (intermediate)',
+    languagesValue: 'Portuguese (native) · English (intermediate — Prime Cursos / ABED certificate)',
   },
   contact: {
-    label: 'Contact',
+    label: 'Direct line',
     title: ['Get in', 'touch.'],
-    lead: 'Open to corporate projects, consulting and remote or hybrid positions.',
+    lead: 'Pick a direct channel or send a message with context, scope and timeline.',
     directLabel: 'Direct channels',
     baseLabel: 'Base',
-    baseValue: 'Lins, São Paulo — BR · Remote & hybrid',
-    languagesLabel: 'Languages',
-    languagesValue: 'Portuguese (native) · English (intermediate)',
+    baseValue: 'Lins, São Paulo — BR',
     emailLabel: 'Email',
     phoneLabel: 'Phone',
     copy: 'Copy',

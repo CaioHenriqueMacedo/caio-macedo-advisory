@@ -23,11 +23,11 @@ export function Colophon() {
       <div className="relative z-10 px-5 pb-10 pt-20 md:px-10 md:pt-28 lg:px-14">
         <div className="flex flex-col gap-6 border-b border-band pb-10 md:flex-row md:items-end md:justify-between">
           <div>
-            <p className="font-display text-[clamp(2.2rem,6.4vw,5.4rem)] font-semibold uppercase leading-[0.9] tracking-[-0.045em] text-band">
+            <p className="overflow-visible font-display text-[clamp(2.2rem,6.4vw,5.4rem)] font-semibold uppercase leading-[1.12] tracking-[-0.045em] text-band">
               {copy[locale].header.wordmark}
               <span
                 aria-hidden
-                className="ml-[0.08em] inline-block size-[0.14em] bg-crimson align-baseline"
+                className="ml-[0.16em] inline-block size-[0.14em] bg-crimson align-baseline"
               />
             </p>
             <p className="label-mono mt-4 max-w-[60ch] leading-relaxed text-band-muted">

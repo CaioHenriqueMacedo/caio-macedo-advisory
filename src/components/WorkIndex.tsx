@@ -119,7 +119,7 @@ export function WorkIndex({ onOpenCase }: WorkIndexProps) {
             {c.hint}
           </p>
           <p role="status" className="sr-only">
-            {String(filtered.length).padStart(2, '0')} {c.resultsLabel}
+            {filtered.length} {c.resultsLabel}
           </p>
         </div>
 
@@ -212,7 +212,7 @@ export function WorkIndex({ onOpenCase }: WorkIndexProps) {
                       <span className="tabular-nums">{previewCase.period[locale]}</span>
                     </div>
 
-                    <p className="mt-3 font-display text-[1.7rem] font-medium leading-[1.02] tracking-[-0.035em] text-band">
+                    <p className="mt-3 text-pretty font-display text-[1.7rem] font-medium leading-[1.14] tracking-[-0.035em] text-band">
                       {previewCase.title[locale]}
                     </p>
                     <p className="mt-1.5 text-sm leading-snug text-band-muted">

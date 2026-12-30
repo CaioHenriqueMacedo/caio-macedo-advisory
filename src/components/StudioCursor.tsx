@@ -27,7 +27,7 @@ export function StudioCursor() {
 
     const place = (x: number, y: number) => {
       dot.style.transform = `translate3d(${x}px, ${y}px, 0)`
-      label.style.transform = `translate3d(${x + 14}px, ${y + 14}px, 0)`
+      label.style.transform = `translate3d(${x + 18}px, ${y + 18}px, 0)`
     }
 
     const onMove = (event: PointerEvent) => {

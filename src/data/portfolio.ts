@@ -22,7 +22,7 @@ export interface Blueprint {
 }
 
 export type CoverMark = 'databricks' | 'linktree' | 'openai'
-export type CoverGlyph = 'route' | 'landmark' | 'book' | 'phone'
+export type CoverGlyph = 'route' | 'book' | 'phone' | 'people'
 
 export interface CaseCoverMeta {
   /** Production slot: replace `public/images/cases/<slug>.jpg` to swap the cover photo. */
@@ -32,7 +32,7 @@ export interface CaseCoverMeta {
   /** Minimal glyph for editorial covers without a third-party mark. */
   glyph?: CoverGlyph
   /** Large identity word rendered on the cover. */
-  wordmark: string
+  wordmark: Localized
   /** Secondary one-line descriptor. */
   line: Localized
 }
@@ -80,7 +80,7 @@ export const cases: PortfolioCase[] = [
     category: 'automacao',
     role: {
       pt: 'Auxiliar Administrativo & Sistemas Operacionais',
-      en: 'Administrative Analyst & Operations Systems',
+      en: 'Administrative Assistant & Operations Systems',
     },
     context: {
       pt: 'Conservação viária · BR-153 · Lins, SP',
@@ -113,7 +113,7 @@ export const cases: PortfolioCase[] = [
     cover: {
       image: '/images/cases/triunfo-transbrasiliana.jpg',
       glyph: 'route',
-      wordmark: 'BR-153',
+      wordmark: { pt: 'BR-153', en: 'BR-153' },
       line: { pt: 'Diários de serviço · AppSheet', en: 'Service logs · AppSheet' },
     },
     blueprint: {
@@ -176,7 +176,7 @@ export const cases: PortfolioCase[] = [
     cover: {
       image: '/images/cases/wstech-dashhcm.jpg',
       mark: 'databricks',
-      wordmark: 'Databricks',
+      wordmark: { pt: 'Databricks', en: 'Databricks' },
       line: { pt: 'Lakehouse · Unity Catalog', en: 'Lakehouse · Unity Catalog' },
     },
     blueprint: {
@@ -243,7 +243,7 @@ export const cases: PortfolioCase[] = [
     cover: {
       image: '/images/cases/fitmind.jpg',
       mark: 'openai',
-      wordmark: 'OpenAI',
+      wordmark: { pt: 'OpenAI', en: 'OpenAI' },
       line: { pt: 'AI Coach · Next.js · Supabase', en: 'AI Coach · Next.js · Supabase' },
     },
     blueprint: {
@@ -306,8 +306,8 @@ export const cases: PortfolioCase[] = [
     stack: ['Excel', 'Documents', 'Hardware support'],
     cover: {
       image: '/images/cases/prefeitura-lins.jpg',
-      glyph: 'landmark',
-      wordmark: 'Lins',
+      glyph: 'people',
+      wordmark: { pt: 'Recursos Humanos', en: 'Human Resources' },
       line: { pt: 'Gestão documental · Excel', en: 'Document management · Excel' },
     },
     blueprint: {
@@ -368,7 +368,7 @@ export const cases: PortfolioCase[] = [
     cover: {
       image: '/images/cases/biblioteca-web.jpg',
       glyph: 'book',
-      wordmark: 'Acervo',
+      wordmark: { pt: 'Acervo', en: 'Acervo' },
       line: { pt: 'Java EE · JSP · JPA', en: 'Java EE · JSP · JPA' },
     },
     blueprint: {
@@ -426,7 +426,7 @@ export const cases: PortfolioCase[] = [
     cover: {
       image: '/images/cases/android-quiz-app.jpg',
       glyph: 'phone',
-      wordmark: 'Quiz',
+      wordmark: { pt: 'Quiz', en: 'Quiz' },
       line: { pt: 'Android nativo · SQLite', en: 'Native Android · SQLite' },
     },
     blueprint: {
@@ -485,7 +485,7 @@ export const cases: PortfolioCase[] = [
     cover: {
       image: '/images/cases/linktree.jpg',
       mark: 'linktree',
-      wordmark: 'Linktree',
+      wordmark: { pt: 'Linktree', en: 'Linktree' },
       line: { pt: 'Hub de links · Branding', en: 'Link hub · Branding' },
     },
     blueprint: {
@@ -520,7 +520,7 @@ export interface StackGroup {
 
 export const stackGroups: StackGroup[] = [
   {
-    title: { pt: 'Linguagens & Web', en: 'Languages & Web' },
+    title: { pt: 'Linguagens & Web', en: 'Programming & Web' },
     desc: { pt: 'Interfaces, serviços e integrações.', en: 'Interfaces, services and integrations.' },
     items: ['HTML', 'CSS', 'JavaScript', 'Next.js', 'PHP', 'Java', 'Python', 'SQL', 'REST / SOAP APIs', 'Zod'],
   },
@@ -583,8 +583,8 @@ export const education: Education[] = [
     },
   },
   {
-    kind: { pt: 'Ensino médio', en: 'High school' },
-    title: { pt: 'Ensino Médio Completo', en: 'Complete High School' },
+    kind: { pt: 'Educação básica', en: 'Basic education' },
+    title: { pt: 'Ensino Médio', en: 'High School' },
     org: { pt: 'ETL de Lins', en: 'ETL de Lins' },
     status: { pt: 'Concluído', en: 'Completed' },
   },

@@ -242,7 +242,7 @@ export function Services() {
 
               <div className="flex flex-1 flex-col p-6 md:p-7">
                 <span className="label-mono text-band-muted">{item.tag}</span>
-                <h3 className="mt-3 font-display text-[1.7rem] leading-[1.04] tracking-[-0.035em] text-band">
+                <h3 className="mt-3 overflow-visible text-pretty font-display text-[1.7rem] leading-[1.14] tracking-[-0.035em] text-band">
                   {item.title}
                 </h3>
                 <p className="mt-3 max-w-[36ch] text-base leading-relaxed text-band-muted">

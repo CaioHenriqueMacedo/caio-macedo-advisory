@@ -72,7 +72,7 @@ export function Hero({ started }: HeroProps) {
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: started ? 1 : 0, y: started ? 0 : 16 }}
               transition={{ duration: 0.8, ease: EASE_PRIMARY, delay: started ? 0.65 : 0 }}
-              className="mt-6 max-w-[40ch] text-base leading-relaxed text-band-muted md:mt-8 md:text-lg"
+              className="mt-6 max-w-[46ch] text-pretty text-base leading-relaxed text-band-muted md:mt-8 md:text-lg"
             >
               {c.subtitle}
             </motion.p>

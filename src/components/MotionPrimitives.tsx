@@ -78,9 +78,12 @@ export function CinemaMask({
   return (
     <Tag ref={headingRef} className={className}>
       {lines.map((line, i) => (
-        <span key={i} className="-mb-[0.08em] block overflow-hidden pb-[0.08em]">
+        <span key={i} className="block overflow-visible">
           <motion.span
-            className={cn('block will-change-transform', lineClassName)}
+            className={cn(
+              'block -mb-[0.14em] -mt-[0.14em] overflow-visible pb-[0.14em] pt-[0.14em] will-change-transform',
+              lineClassName,
+            )}
             initial={MASK_HIDDEN}
             animate={active ? MASK_VISIBLE : MASK_HIDDEN}
             transition={{

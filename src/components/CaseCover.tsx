@@ -1,6 +1,6 @@
 'use client'
 
-import { BookOpen, Landmark, Route, Smartphone } from 'lucide-react'
+import { BookOpen, Route, Smartphone, Users } from 'lucide-react'
 import Image from 'next/image'
 import { useState } from 'react'
 import {
@@ -24,9 +24,9 @@ const BRAND_MARKS: Record<CoverMark, string> = {
 
 const GLYPHS: Record<CoverGlyph, typeof Route> = {
   route: Route,
-  landmark: Landmark,
   book: BookOpen,
   phone: Smartphone,
+  people: Users,
 }
 
 interface CaseCoverProps {
@@ -40,6 +40,8 @@ export function CaseCover({ item, locale, variant = 'full', className }: CaseCov
   const [failed, setFailed] = useState(false)
   const thumb = variant === 'thumb'
   const { cover } = item
+  const wordmark = cover.wordmark[locale]
+  const longWordmark = wordmark.length > 12
   const markPath = cover.mark ? BRAND_MARKS[cover.mark] : null
   const Glyph = cover.glyph ? GLYPHS[cover.glyph] : null
 
@@ -51,7 +53,7 @@ export function CaseCover({ item, locale, variant = 'full', className }: CaseCov
       )}
     >
       {failed ? (
-        <CoverPlate wordmark={cover.wordmark} compact={thumb} />
+        <CoverPlate wordmark={wordmark} compact={thumb} />
       ) : (
         <Image
           src={cover.image}
@@ -105,6 +107,18 @@ export function CaseCover({ item, locale, variant = 'full', className }: CaseCov
               >
                 <path d={markPath} />
               </svg>
+            ) : Glyph && cover.glyph === 'people' ? (
+              <span className="flex shrink-0 items-center gap-3">
+                <span
+                  aria-hidden
+                  className={cn('block w-[2px] shrink-0 bg-crimson', thumb ? 'h-6' : 'h-8 md:h-10')}
+                />
+                <Glyph
+                  aria-hidden
+                  className={cn('shrink-0 text-ink-dark', thumb ? 'size-4' : 'size-5 md:size-6')}
+                  strokeWidth={1.5}
+                />
+              </span>
             ) : Glyph ? (
               <span
                 className={cn(
@@ -121,17 +135,23 @@ export function CaseCover({ item, locale, variant = 'full', className }: CaseCov
             ) : null}
             <span
               className={cn(
-                'font-display font-semibold leading-none tracking-[-0.045em] text-ink-dark',
-                thumb ? 'text-[1.7rem]' : 'text-[2.5rem] md:text-[3.5rem]',
+                'text-balance font-display font-semibold leading-[1.12] tracking-[-0.045em] text-ink-dark',
+                thumb
+                  ? longWordmark
+                    ? 'text-[1.05rem]'
+                    : 'text-[1.7rem]'
+                  : longWordmark
+                    ? 'max-w-[11ch] text-[1.55rem] md:text-[2.25rem]'
+                    : 'text-[2.5rem] md:text-[3.5rem]',
               )}
             >
-              {cover.wordmark}
+              {wordmark}
             </span>
           </div>
 
           <p
             className={cn(
-              'mt-3 font-display font-semibold uppercase leading-none tracking-[-0.035em] text-ink-dark',
+              'mt-3 text-pretty font-display font-semibold uppercase leading-[1.16] tracking-[-0.035em] text-ink-dark',
               thumb ? 'text-sm' : 'text-lg md:text-2xl',
             )}
           >

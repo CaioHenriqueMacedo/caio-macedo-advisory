@@ -38,7 +38,7 @@ export const metadata: Metadata = {
     template: '%s — Caio Henrique da Silva Macedo',
   },
   description:
-    'Portfólio executivo de Caio Henrique da Silva Macedo — IA aplicada, automação de processos e inteligência preditiva para negócios. Lins, São Paulo.',
+    'Portfólio executivo de Caio Henrique da Silva Macedo — IA aplicada, automação de processos e inteligência preditiva para negócios.',
   keywords: [
     'Caio Henrique da Silva Macedo',
     'IA aplicada',

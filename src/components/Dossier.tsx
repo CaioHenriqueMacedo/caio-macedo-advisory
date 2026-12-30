@@ -165,7 +165,7 @@ export function Dossier({ item, onClose, onNavigate }: DossierProps) {
 
               <h2
                 id={`dossier-title-${item.slug}`}
-                className="mt-5 max-w-[20ch] font-display text-[2.1rem] font-semibold uppercase leading-[0.94] tracking-[-0.045em] text-band md:text-[3.1rem]"
+                className="mt-5 max-w-[20ch] overflow-visible text-balance font-display text-[2.1rem] font-semibold uppercase leading-[1.12] tracking-[-0.045em] text-band md:text-[3.1rem]"
               >
                 {item.title[locale]}
               </h2>
@@ -201,7 +201,7 @@ export function Dossier({ item, onClose, onNavigate }: DossierProps) {
                   <span>{c.labels.visual}</span>
                   <span className="flex items-center gap-2">
                     <span aria-hidden className="size-1.5 bg-crimson" />
-                    {item.cover.mark ? item.cover.wordmark : c.editorialCredit}
+                    {item.cover.mark ? item.cover.wordmark[locale] : c.editorialCredit}
                   </span>
                 </figcaption>
               </figure>

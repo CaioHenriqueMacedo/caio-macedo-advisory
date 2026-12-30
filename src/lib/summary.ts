@@ -24,11 +24,6 @@ export function buildExecutiveSummary(locale: Locale): string {
 
   lines.push('CAIO HENRIQUE DA SILVA MACEDO')
   lines.push(PROFILE.role[locale])
-  lines.push(
-    isPt
-      ? 'IA aplicada · Automação de processos · Inteligência preditiva'
-      : 'Applied AI · Process automation · Predictive intelligence',
-  )
   lines.push(isPt ? 'Lins, São Paulo — Brasil · Remoto, híbrido e projetos corporativos' : 'Lins, São Paulo — Brazil · Remote, hybrid and corporate projects')
   lines.push(`E-mail: ${PROFILE.email}`)
   lines.push(`Telefone: ${PROFILE.phone}`)
@@ -58,7 +53,7 @@ export function buildExecutiveSummary(locale: Locale): string {
     lines.push('')
   })
 
-  lines.push(isPt ? 'CASOS VERIFICADOS' : 'VERIFIED CASES')
+  lines.push(isPt ? 'TRABALHOS SELECIONADOS' : 'SELECTED WORK')
   lines.push(SUB)
   cases.forEach((item) => {
     const classification = item.nda ? c.dossier.ndaTag : c.dossier.publicTag
@@ -93,10 +88,10 @@ export function buildExecutiveSummary(locale: Locale): string {
       `- ${tx(item.title, locale)} — ${tx(item.org, locale)} · ${item.workload} · ${tx(item.completed, locale)} · ${tx(item.codeLabel, locale)} ${item.code}`,
     )
   })
-  lines.push(`- ${c.contact.languagesLabel}: ${c.contact.languagesValue}`)
+  lines.push(`- ${c.credentials.languagesLabel}: ${c.credentials.languagesValue}`)
   lines.push('')
   lines.push(RULE)
-  lines.push(isPt ? 'Portfólio completo: caiohenriquemacedo — Edição 2026' : 'Full portfolio: caiohenriquemacedo — 2026 Edition')
+  lines.push(isPt ? 'Fim do resumo executivo — Caio Henrique da Silva Macedo' : 'End of executive summary — Caio Henrique da Silva Macedo')
 
   return lines.join('\n')
 }
