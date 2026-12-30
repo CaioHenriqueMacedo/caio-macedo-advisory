@@ -14,8 +14,8 @@ export function Credentials() {
       <div className="relative z-10 px-5 py-24 md:px-10 md:py-36 lg:px-14 lg:py-44">
         <SectionHeading label={c.label} lines={c.title} lead={c.lead} />
 
-        <div className="mt-12 grid grid-cols-1 gap-12 md:mt-16 lg:grid-cols-12 lg:gap-12">
-          <div className="lg:col-span-6">
+        <div className="mt-12 grid grid-cols-1 gap-14 md:mt-16 lg:grid-cols-12 lg:gap-12">
+          <div className="lg:col-span-5">
             <h3 className="label-mono flex items-center gap-3 border-b border-band pb-4 text-band-muted">
               <span aria-hidden className="size-1.5 bg-crimson" />
               {c.educationTitle}
@@ -23,20 +23,23 @@ export function Credentials() {
             <ol>
               {education.map((item) => (
                 <li key={item.title.pt} className="border-b border-band py-6">
-                  <div className="label-mono flex flex-wrap items-center justify-between gap-x-4 gap-y-1 text-band-muted">
-                    <span>{item.kind[locale]}</span>
-                    <span>{item.status[locale]}</span>
-                  </div>
-                  <p className="mt-3 font-display text-xl leading-[1.1] tracking-[-0.025em] text-band md:text-[1.5rem]">
+                  <p className="label-mono text-band-muted">{item.kind[locale]}</p>
+                  <p className="mt-3 font-display text-xl leading-[1.08] tracking-[-0.025em] text-band md:text-[1.6rem]">
                     {item.title[locale]}
                   </p>
-                  <p className="mt-2 text-sm text-band-muted">{item.org[locale]}</p>
+                  <p className="mt-3 text-sm leading-relaxed text-band-muted">
+                    {item.org[locale]}
+                    <span aria-hidden className="mx-2">
+                      ·
+                    </span>
+                    <span className="tabular-nums">{item.status[locale]}</span>
+                  </p>
                 </li>
               ))}
             </ol>
           </div>
 
-          <div className="lg:col-span-6">
+          <div className="lg:col-span-7">
             <h3 className="label-mono flex items-center gap-3 border-b border-band pb-4 text-band-muted">
               <span aria-hidden className="size-1.5 bg-crimson" />
               {c.certificatesTitle}
@@ -44,17 +47,19 @@ export function Credentials() {
             <ol>
               {certificates.map((cert) => (
                 <li key={cert.title.pt} className="border-b border-band py-6">
-                  <div className="label-mono flex flex-wrap items-center justify-between gap-x-4 gap-y-1 text-band-muted">
-                    <span>{cert.org[locale]}</span>
-                    <span className="tabular-nums">{cert.workload}</span>
-                  </div>
-                  <p className="mt-3 font-display text-xl leading-[1.1] tracking-[-0.025em] text-band md:text-[1.5rem]">
+                  <p className="font-display text-xl leading-[1.08] tracking-[-0.025em] text-band md:text-[1.6rem]">
                     {cert.title[locale]}
                   </p>
-                  <p className="mt-2 text-sm text-band-muted">{cert.completed[locale]}</p>
-                  <p className="label-mono mt-2 break-all text-band-muted">
-                    {cert.codeLabel[locale]} {cert.code}
-                  </p>
+                  <p className="mt-3 text-sm leading-relaxed text-band-muted">{cert.org[locale]}</p>
+                  <div className="label-mono mt-3 flex flex-wrap items-center gap-x-3 gap-y-2 text-band-muted">
+                    <span className="tabular-nums">{cert.workload}</span>
+                    <span aria-hidden className="h-3 w-px bg-hair-light" />
+                    <span className="tabular-nums">{cert.completed[locale]}</span>
+                    <span aria-hidden className="h-3 w-px bg-hair-light" />
+                    <span className="break-all">
+                      {cert.codeLabel[locale]} {cert.code}
+                    </span>
+                  </div>
                 </li>
               ))}
             </ol>

@@ -21,6 +21,22 @@ export interface Blueprint {
   edges: BlueprintEdge[]
 }
 
+export type CoverMark = 'databricks' | 'linktree' | 'openai'
+export type CoverGlyph = 'route' | 'landmark' | 'book' | 'phone'
+
+export interface CaseCoverMeta {
+  /** Production slot: replace `public/images/cases/<slug>.jpg` to swap the cover photo. */
+  image: string
+  /** Recognisable technology mark rendered over the photo. */
+  mark?: CoverMark
+  /** Minimal glyph for editorial covers without a third-party mark. */
+  glyph?: CoverGlyph
+  /** Large identity word rendered on the cover. */
+  wordmark: string
+  /** Secondary one-line descriptor. */
+  line: Localized
+}
+
 export interface PortfolioCase {
   slug: string
   title: Localized
@@ -35,14 +51,17 @@ export interface PortfolioCase {
   deliverables: Localized[]
   stack: string[]
   blueprint: Blueprint
+  /** Live demonstration, when the project is public. */
+  demo?: string
+  cover: CaseCoverMeta
 }
 
 export const PROFILE = {
   name: 'Caio Henrique da Silva Macedo',
   shortName: 'Caio Henrique',
   role: {
-    pt: 'Especialista em IA Aplicada, Automação de Processos, IA Preditiva e IA Estratégica para Negócios',
-    en: 'Specialist in Applied AI, Process Automation, Predictive AI and Strategic AI for Business',
+    pt: 'IA aplicada, automação de processos e inteligência preditiva para negócios',
+    en: 'Applied AI, process automation and predictive intelligence for business',
   },
   location: 'Lins, São Paulo, Brazil',
   email: 'caiohenriquemacedo01@gmail.com',
@@ -91,6 +110,12 @@ export const cases: PortfolioCase[] = [
       { pt: 'Veículos isentos, ordens de serviço e notas fiscais', en: 'Exempt vehicles, work orders and invoices' },
     ],
     stack: ['Google AppSheet', 'Google Sheets', 'Google Docs', 'PDF'],
+    cover: {
+      image: '/images/cases/triunfo-transbrasiliana.jpg',
+      glyph: 'route',
+      wordmark: 'BR-153',
+      line: { pt: 'Diários de serviço · AppSheet', en: 'Service logs · AppSheet' },
+    },
     blueprint: {
       nodes: [
         { id: 'campo', col: 0, row: 0, label: { pt: 'Roçada & Apoio', en: 'Mowing & Support' }, sub: { pt: 'Registro em campo', en: 'Field capture' } },
@@ -148,6 +173,12 @@ export const cases: PortfolioCase[] = [
       { pt: 'Modelagem e organização de dados de RH', en: 'HR data modelling and organisation' },
     ],
     stack: ['Databricks Lakehouse', 'Delta Lake', 'Unity Catalog', 'Lakebase Postgres', 'Databricks Apps', 'REST APIs'],
+    cover: {
+      image: '/images/cases/wstech-dashhcm.jpg',
+      mark: 'databricks',
+      wordmark: 'Databricks',
+      line: { pt: 'Lakehouse · Unity Catalog', en: 'Lakehouse · Unity Catalog' },
+    },
     blueprint: {
       nodes: [
         { id: 'fontes', col: 0, row: 0, label: { pt: 'Fontes de RH', en: 'HR sources' }, sub: { pt: 'Folha, ponto, cadastro', en: 'Payroll, time, records' } },
@@ -167,6 +198,73 @@ export const cases: PortfolioCase[] = [
         { from: 'pipelines', to: 'dashhcm' },
         { from: 'auth', to: 'dashhcm' },
         { from: 'pipelines', to: 'apps' },
+      ],
+    },
+  },
+  {
+    slug: 'fitmind',
+    title: { pt: 'FitMind', en: 'FitMind' },
+    org: { pt: 'Plataforma SaaS de fitness com IA', en: 'AI fitness SaaS platform' },
+    period: { pt: '2026', en: '2026' },
+    category: 'dados-ia',
+    role: {
+      pt: 'Desenvolvedor Full-Stack & Produto de IA',
+      en: 'Full-Stack Developer & AI Product',
+    },
+    context: {
+      pt: 'SaaS de fitness · Next.js + OpenAI',
+      en: 'Fitness SaaS · Next.js + OpenAI',
+    },
+    nda: false,
+    summary: {
+      pt: 'Plataforma SaaS de fitness com IA: treinos personalizados, AI Coach, evolução física e nutrição.',
+      en: 'AI-powered fitness SaaS: personalised workouts, an AI Coach, physical progress and nutrition.',
+    },
+    body: [
+      {
+        pt: 'FitMind gera treinos personalizados a partir do perfil e da evolução de cada pessoa. O AI Coach acompanha o histórico de treinos e responde em linguagem natural, enquanto o painel de evolução física e os planos de nutrição fecham o ciclo de acompanhamento.',
+        en: 'FitMind generates personalised workouts from each person’s profile and progress. The AI Coach follows training history and answers in natural language, while the physical progress dashboard and nutrition plans close the coaching loop.',
+      },
+      {
+        pt: 'Construído com Next.js App Router, o app chama a OpenAI API no servidor, isola os dados de cada usuário com Supabase Row Level Security, valida contratos com Zod e entrega continuamente na Vercel.',
+        en: 'Built with the Next.js App Router, the app calls the OpenAI API on the server, isolates each user’s data with Supabase Row Level Security, validates contracts with Zod and ships continuously on Vercel.',
+      },
+    ],
+    deliverables: [
+      { pt: 'Treinos personalizados gerados por IA', en: 'AI-generated personalised workouts' },
+      { pt: 'AI Coach com histórico de treinos', en: 'AI Coach with training history' },
+      { pt: 'Acompanhamento de evolução física', en: 'Physical progress tracking' },
+      { pt: 'Planos de nutrição', en: 'Nutrition plans' },
+      { pt: 'Supabase com RLS para dados por usuário', en: 'Supabase RLS for per-user data' },
+      { pt: 'OpenAI API com validação Zod', en: 'OpenAI API with Zod validation' },
+    ],
+    stack: ['Next.js App Router', 'OpenAI API', 'Supabase RLS', 'Zod', 'Vercel'],
+    demo: 'https://v0-apple-style-scroll-animation-3-jet-three.vercel.app/',
+    cover: {
+      image: '/images/cases/fitmind.jpg',
+      mark: 'openai',
+      wordmark: 'OpenAI',
+      line: { pt: 'AI Coach · Next.js · Supabase', en: 'AI Coach · Next.js · Supabase' },
+    },
+    blueprint: {
+      nodes: [
+        { id: 'perfil', col: 0, row: 0, label: { pt: 'Perfil & objetivos', en: 'Profile & goals' }, sub: { pt: 'Anamnese', en: 'Assessment' } },
+        { id: 'historico', col: 0, row: 1, label: { pt: 'Histórico de treinos', en: 'Training history' }, sub: { pt: 'Evolução física', en: 'Physical progress' } },
+        { id: 'nutricao', col: 0, row: 2, label: { pt: 'Nutrição', en: 'Nutrition' }, sub: { pt: 'Planos alimentares', en: 'Meal plans' } },
+        { id: 'zod', col: 1, row: 0, label: { pt: 'Zod', en: 'Zod' }, sub: { pt: 'Contratos validados', en: 'Validated contracts' } },
+        { id: 'coach', col: 1, row: 1, accent: true, label: { pt: 'AI Coach & treinos', en: 'AI Coach & workouts' }, sub: { pt: 'OpenAI API', en: 'OpenAI API' } },
+        { id: 'rls', col: 1, row: 2, label: { pt: 'Supabase RLS', en: 'Supabase RLS' }, sub: { pt: 'Dados por usuário', en: 'Per-user data' } },
+        { id: 'app', col: 2, row: 0, label: { pt: 'App Next.js', en: 'Next.js app' }, sub: { pt: 'App Router', en: 'App Router' } },
+        { id: 'vercel', col: 2, row: 2, label: { pt: 'Vercel', en: 'Vercel' }, sub: { pt: 'Deploy contínuo', en: 'Continuous deploy' } },
+      ],
+      edges: [
+        { from: 'perfil', to: 'coach' },
+        { from: 'historico', to: 'coach' },
+        { from: 'nutricao', to: 'coach' },
+        { from: 'zod', to: 'coach' },
+        { from: 'coach', to: 'app' },
+        { from: 'rls', to: 'app' },
+        { from: 'app', to: 'vercel' },
       ],
     },
   },
@@ -206,6 +304,12 @@ export const cases: PortfolioCase[] = [
       { pt: 'Suporte técnico de hardware e impressoras', en: 'Hardware and printer technical support' },
     ],
     stack: ['Excel', 'Documents', 'Hardware support'],
+    cover: {
+      image: '/images/cases/prefeitura-lins.jpg',
+      glyph: 'landmark',
+      wordmark: 'Lins',
+      line: { pt: 'Gestão documental · Excel', en: 'Document management · Excel' },
+    },
     blueprint: {
       nodes: [
         { id: 'documentos', col: 0, row: 0, label: { pt: 'Documentos & processos', en: 'Documents & processes' }, sub: { pt: 'Entrada', en: 'Intake' } },
@@ -261,6 +365,12 @@ export const cases: PortfolioCase[] = [
       { pt: 'Persistência com JPA', en: 'JPA persistence' },
     ],
     stack: ['Java', 'JSP', 'Servlets', 'JPA', 'SQL'],
+    cover: {
+      image: '/images/cases/biblioteca-web.jpg',
+      glyph: 'book',
+      wordmark: 'Acervo',
+      line: { pt: 'Java EE · JSP · JPA', en: 'Java EE · JSP · JPA' },
+    },
     blueprint: {
       nodes: [
         { id: 'jsp', col: 0, row: 0, label: { pt: 'JSP & formulários', en: 'JSP & forms' }, sub: { pt: 'Camada de visão', en: 'View layer' } },
@@ -313,6 +423,12 @@ export const cases: PortfolioCase[] = [
       { pt: 'Base local em SQLite', en: 'Local SQLite database' },
     ],
     stack: ['Java', 'Android', 'SQLite'],
+    cover: {
+      image: '/images/cases/android-quiz-app.jpg',
+      glyph: 'phone',
+      wordmark: 'Quiz',
+      line: { pt: 'Android nativo · SQLite', en: 'Native Android · SQLite' },
+    },
     blueprint: {
       nodes: [
         { id: 'telas', col: 0, row: 0, label: { pt: 'Telas de quiz', en: 'Quiz screens' }, sub: { pt: 'Android Views', en: 'Android Views' } },
@@ -366,6 +482,12 @@ export const cases: PortfolioCase[] = [
       { pt: 'Identidade visual e rótulo do Tônico Capilar', en: 'Tônico Capilar visual identity and label' },
     ],
     stack: ['HTML', 'CSS', 'JavaScript', 'Figma', 'Branding'],
+    cover: {
+      image: '/images/cases/linktree.jpg',
+      mark: 'linktree',
+      wordmark: 'Linktree',
+      line: { pt: 'Hub de links · Branding', en: 'Link hub · Branding' },
+    },
     blueprint: {
       nodes: [
         { id: 'marca', col: 0, row: 0, label: { pt: 'Identidade visual', en: 'Visual identity' }, sub: { pt: 'Direção de marca', en: 'Brand direction' } },
@@ -400,7 +522,7 @@ export const stackGroups: StackGroup[] = [
   {
     title: { pt: 'Linguagens & Web', en: 'Languages & Web' },
     desc: { pt: 'Interfaces, serviços e integrações.', en: 'Interfaces, services and integrations.' },
-    items: ['HTML', 'CSS', 'JavaScript', 'PHP', 'Java', 'Python', 'SQL', 'REST / SOAP APIs'],
+    items: ['HTML', 'CSS', 'JavaScript', 'Next.js', 'PHP', 'Java', 'Python', 'SQL', 'REST / SOAP APIs', 'Zod'],
   },
   {
     title: { pt: 'Dados & IA', en: 'Data & AI' },
@@ -412,6 +534,7 @@ export const stackGroups: StackGroup[] = [
       'Lakebase Postgres',
       'Unity Catalog',
       'Databricks Apps',
+      'OpenAI API',
       'MySQL',
       'PostgreSQL',
       'Power BI',
@@ -483,28 +606,28 @@ export const certificates: Certificate[] = [
       en: 'Artificial Intelligence for Small and Medium Enterprises',
     },
     org: {
-      pt: 'Fundação Bradesco / Escola Virtual (Microsoft)',
-      en: 'Fundação Bradesco / Escola Virtual (Microsoft)',
+      pt: 'Fundação Bradesco / Escola Virtual — Microsoft',
+      en: 'Fundação Bradesco / Escola Virtual — Microsoft',
     },
     workload: '4h',
-    completed: { pt: 'Concluído em 03/03/2026', en: 'Completed on 03/03/2026' },
-    codeLabel: { pt: 'Cód.', en: 'Code' },
+    completed: { pt: '03/03/2026', en: '03/03/2026' },
+    codeLabel: { pt: 'cód.', en: 'code' },
     code: '5A6EF576-4EFC-475C-B1FB-FD9290D2EA1B',
   },
   {
     title: { pt: 'Python', en: 'Python' },
     org: { pt: 'Santander Open Academy', en: 'Santander Open Academy' },
     workload: '8h',
-    completed: { pt: 'Concluído em 01/04/2025', en: 'Completed on 01/04/2025' },
-    codeLabel: { pt: 'Série', en: 'Series' },
+    completed: { pt: '01/04/2025', en: '01/04/2025' },
+    codeLabel: { pt: 'série', en: 'series' },
     code: 'OA-2025-0401000963274',
   },
   {
     title: { pt: 'Inglês Intermediário', en: 'Intermediate English' },
-    org: { pt: 'Prime Cursos do Brasil (ABED)', en: 'Prime Cursos do Brasil (ABED)' },
+    org: { pt: 'Prime Cursos do Brasil / ABED', en: 'Prime Cursos do Brasil / ABED' },
     workload: '50h',
-    completed: { pt: 'Concluído em 05/2025', en: 'Completed in 05/2025' },
-    codeLabel: { pt: 'Cód.', en: 'Code' },
+    completed: { pt: '05/2025', en: '05/2025' },
+    codeLabel: { pt: 'cód.', en: 'code' },
     code: '10091-16469415',
   },
 ]

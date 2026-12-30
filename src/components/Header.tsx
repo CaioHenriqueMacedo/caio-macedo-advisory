@@ -136,7 +136,7 @@ export function Header({ onOpenPalette }: { onOpenPalette: () => void }) {
               aria-label={c.openIndexAria}
               className="inline-flex size-11 items-center justify-center text-band-muted transition-colors duration-300 hover:text-band"
             >
-              <Search aria-hidden className="size-5" strokeWidth={1.75} />
+              <Search aria-hidden className="size-6" strokeWidth={2.1} />
             </button>
 
             <div

@@ -1,13 +1,12 @@
 'use client'
 
 import { motion } from 'framer-motion'
-import { ArrowLeft, ArrowRight, X } from 'lucide-react'
-import Image from 'next/image'
-import { useEffect, useRef, useState } from 'react'
+import { ArrowLeft, ArrowRight, ArrowUpRight, X } from 'lucide-react'
+import { useEffect, useRef } from 'react'
 import { copy } from '@/src/data/copy'
 import { cases, categoryLabels, type PortfolioCase } from '@/src/data/portfolio'
 import { Blueprint } from './Blueprint'
-import { CaseWireframe } from './CaseWireframe'
+import { CaseCover } from './CaseCover'
 import { useLocale } from './LocaleProvider'
 import { EASE_PRIMARY, EASE_SECONDARY } from './MotionPrimitives'
 
@@ -25,7 +24,6 @@ export function Dossier({ item, onClose, onNavigate }: DossierProps) {
   const c = copy[locale].dossier
   const panelRef = useRef<HTMLDivElement>(null)
   const closeRef = useRef<HTMLButtonElement>(null)
-  const [failedImages, setFailedImages] = useState<Record<string, boolean>>({})
 
   const total = cases.length
   const position = Math.max(
@@ -34,7 +32,6 @@ export function Dossier({ item, onClose, onNavigate }: DossierProps) {
   )
   const prevCase = cases[(position - 1 + total) % total]
   const nextCase = cases[(position + 1) % total]
-  const showImage = !failedImages[item.slug]
 
   useEffect(() => {
     const timer = window.setTimeout(() => closeRef.current?.focus({ preventScroll: true }), 90)
@@ -184,37 +181,27 @@ export function Dossier({ item, onClose, onNavigate }: DossierProps) {
                 </p>
               ) : null}
 
+              {item.demo ? (
+                <a
+                  href={item.demo}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn btn-hairline mt-5"
+                >
+                  {c.demo}
+                  <ArrowUpRight aria-hidden className="size-4" strokeWidth={1.5} />
+                </a>
+              ) : null}
+
               <figure className="mt-8 md:mt-10">
-                <div className="relative aspect-[16/10] w-full overflow-hidden border border-band bg-paper-sunk">
-                  {showImage ? (
-                    <Image
-                      key={item.slug}
-                      src={`/images/${item.slug}.png`}
-                      alt={`${c.imageAltPrefix} ${item.title[locale]}`}
-                      fill
-                      sizes="(max-width: 768px) 100vw, 900px"
-                      className="object-cover"
-                      onError={() =>
-                        setFailedImages((previous) => ({ ...previous, [item.slug]: true }))
-                      }
-                    />
-                  ) : (
-                    <CaseWireframe
-                      title={item.title[locale]}
-                      slug={item.slug}
-                      label={c.wireframeLabel}
-                      note={c.wireframeNote}
-                    />
-                  )}
+                <div className="relative aspect-[16/10] w-full overflow-hidden border border-band bg-obsidian">
+                  <CaseCover item={item} locale={locale} />
                 </div>
                 <figcaption className="label-mono mt-3 flex flex-wrap items-center justify-between gap-x-4 gap-y-1 text-band-muted">
                   <span>{c.labels.visual}</span>
                   <span className="flex items-center gap-2">
-                    <span
-                      aria-hidden
-                      className={showImage ? 'size-1.5 bg-crimson' : 'size-1.5 bg-rust'}
-                    />
-                    {showImage ? item.slug.toUpperCase() : c.wireframeLabel}
+                    <span aria-hidden className="size-1.5 bg-crimson" />
+                    {item.cover.mark ? item.cover.wordmark : c.editorialCredit}
                   </span>
                 </figcaption>
               </figure>

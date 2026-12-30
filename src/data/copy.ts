@@ -1,9 +1,9 @@
 const pt = {
   meta: {
     title:
-      'Caio Henrique da Silva Macedo — IA Aplicada, Automação de Processos, IA Preditiva & IA Estratégica',
+      'Caio Henrique da Silva Macedo — IA Aplicada, Automação de Processos e Inteligência Preditiva',
     description:
-      'Portfólio executivo de Caio Henrique da Silva Macedo — IA aplicada, IA preditiva, automação de processos e arquitetura web para negócios. Lins, São Paulo.',
+      'Portfólio executivo de Caio Henrique da Silva Macedo — IA aplicada, automação de processos e inteligência preditiva para negócios. Lins, São Paulo.',
   },
   a11y: {
     skip: 'Pular para o conteúdo',
@@ -21,7 +21,7 @@ const pt = {
   },
   header: {
     wordmark: 'Caio Henrique',
-    tagline: 'IA Aplicada · Automação de Processos · IA Preditiva',
+    tagline: 'IA Aplicada · Automação de Processos · Inteligência Preditiva',
     navLabel: 'Seções do portfólio',
     openIndexAria: 'Abrir busca rápida',
     languageLabel: 'Idioma',
@@ -42,7 +42,7 @@ const pt = {
     metaLeft: 'Portfólio · 2026',
     metaRight: 'Lins, São Paulo — BR',
     clockLabel: 'Horário de Brasília',
-    eyebrow: 'Caio Henrique da Silva Macedo — IA Aplicada · Automação · IA Preditiva',
+    eyebrow: 'Caio Henrique da Silva Macedo — IA Aplicada · Automação · Inteligência Preditiva',
     lines: ['IA aplicada.', 'Automação de', 'processos.', 'Web sob medida.'],
     subtitle:
       'Pós-graduando em IA para Gestão Estratégica (UNINTER). Automação operacional, leitura preditiva e arquitetura web em Lins/SP.',
@@ -138,7 +138,7 @@ const pt = {
   work: {
     label: 'Trabalhos selecionados',
     title: ['Trabalhos', 'selecionados.'],
-    lead: 'Seis casos entre operação corporativa, dados e produtos digitais. Casos sob NDA em visão arquitetural.',
+    lead: 'Sete casos entre operação corporativa, IA aplicada e produtos digitais. Casos sob NDA em visão arquitetural.',
     filterLabel: 'Filtrar casos por categoria',
     filters: [
       { id: 'todos', label: 'Todos' },
@@ -176,9 +176,8 @@ const pt = {
     ndaTag: 'NDA / Visão Arquitetural',
     publicTag: 'Público',
     blueprintPrefix: 'Blueprint de arquitetura do caso',
-    imageAltPrefix: 'Composição visual do caso',
-    wireframeLabel: 'Wireframe arquitetural',
-    wireframeNote: 'Imagem de produção pendente — exibindo wireframe',
+    editorialCredit: 'Fotografia editorial',
+    demo: 'Ver demonstração',
     swipeHint: 'Deslize para explorar o blueprint',
     legend: [
       { label: 'Nó do sistema', kind: 'node' },
@@ -193,11 +192,11 @@ const pt = {
     note: 'A proficiência varia por ferramenta e fica evidente nos dossiês — sem barras de progresso.',
   },
   credentials: {
-    label: 'Formação & certificados',
-    title: ['Formação,', 'certificados.'],
-    lead: 'Formações acadêmicas e certificações exibidas por escrito, com instituição, carga horária e código de validação.',
+    label: 'Formação & certificações',
+    title: ['Formação,', 'certificações.'],
+    lead: 'Formações acadêmicas e certificações exibidas por escrito, com instituição, carga horária, data e código de validação.',
     educationTitle: 'Formações',
-    certificatesTitle: 'Certificados',
+    certificatesTitle: 'Certificações',
     languagesLabel: 'Idiomas',
     languagesValue: 'Português (nativo) · Inglês (intermediário)',
   },
@@ -280,9 +279,9 @@ const pt = {
 const en: typeof pt = {
   meta: {
     title:
-      'Caio Henrique da Silva Macedo — Applied AI, Process Automation, Predictive AI & Strategic AI',
+      'Caio Henrique da Silva Macedo — Applied AI, Process Automation and Predictive Intelligence',
     description:
-      'Executive portfolio of Caio Henrique da Silva Macedo — applied AI, predictive AI, process automation and web architecture for business. Lins, São Paulo, Brazil.',
+      'Executive portfolio of Caio Henrique da Silva Macedo — applied AI, process automation and predictive intelligence for business. Lins, São Paulo, Brazil.',
   },
   a11y: {
     skip: 'Skip to content',
@@ -300,7 +299,7 @@ const en: typeof pt = {
   },
   header: {
     wordmark: 'Caio Henrique',
-    tagline: 'Applied AI · Process Automation · Predictive AI',
+    tagline: 'Applied AI · Process Automation · Predictive Intelligence',
     navLabel: 'Portfolio sections',
     openIndexAria: 'Open quick search',
     languageLabel: 'Language',
@@ -321,7 +320,7 @@ const en: typeof pt = {
     metaLeft: 'Portfolio · 2026',
     metaRight: 'Lins, São Paulo — BR',
     clockLabel: 'Brasília time',
-    eyebrow: 'Caio Henrique da Silva Macedo — Applied AI · Automation · Predictive AI',
+    eyebrow: 'Caio Henrique da Silva Macedo — Applied AI · Automation · Predictive Intelligence',
     lines: ['Applied AI.', 'Process', 'automation.', 'Bespoke web.'],
     subtitle:
       'Postgraduate in AI for Strategic Management (UNINTER). Operational automation, predictive insights, and web architecture in Lins/SP.',
@@ -417,7 +416,7 @@ const en: typeof pt = {
   work: {
     label: 'Selected work',
     title: ['Selected', 'works.'],
-    lead: 'Six cases across corporate operations, data and digital products. Cases under NDA as an architecture overview.',
+    lead: 'Seven cases across corporate operations, applied AI and digital products. Cases under NDA as an architecture overview.',
     filterLabel: 'Filter cases by category',
     filters: [
       { id: 'todos', label: 'All' },
@@ -455,9 +454,8 @@ const en: typeof pt = {
     ndaTag: 'NDA / Architecture Overview',
     publicTag: 'Public',
     blueprintPrefix: 'Architecture blueprint for case',
-    imageAltPrefix: 'Visual composition for case',
-    wireframeLabel: 'Architectural wireframe',
-    wireframeNote: 'Production image pending — showing wireframe',
+    editorialCredit: 'Editorial photograph',
+    demo: 'View live demo',
     swipeHint: 'Swipe to explore the blueprint',
     legend: [
       { label: 'System node', kind: 'node' },
@@ -472,11 +470,11 @@ const en: typeof pt = {
     note: 'Proficiency varies by tool and is demonstrated in the dossiers — no progress bars.',
   },
   credentials: {
-    label: 'Education & certificates',
-    title: ['Education,', 'certificates.'],
-    lead: 'Academic credentials and certifications shown in full, with institution, workload and verification code.',
+    label: 'Education & certifications',
+    title: ['Education,', 'certifications.'],
+    lead: 'Academic credentials and certifications shown in full, with institution, workload, date and verification code.',
     educationTitle: 'Education',
-    certificatesTitle: 'Certificates',
+    certificatesTitle: 'Certifications',
     languagesLabel: 'Languages',
     languagesValue: 'Portuguese (native) · English (intermediate)',
   },

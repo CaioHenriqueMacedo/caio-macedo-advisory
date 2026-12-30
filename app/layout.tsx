@@ -34,21 +34,23 @@ export const metadata: Metadata = {
   metadataBase: new URL(resolveSiteUrl()),
   title: {
     default:
-      'Caio Henrique da Silva Macedo — IA Aplicada, Automação de Processos, IA Preditiva & IA Estratégica',
+      'Caio Henrique da Silva Macedo — IA Aplicada, Automação de Processos e Inteligência Preditiva',
     template: '%s — Caio Henrique da Silva Macedo',
   },
   description:
-    'Portfólio executivo de Caio Henrique da Silva Macedo — IA aplicada, IA preditiva, automação de processos e arquitetura web para negócios. Lins, São Paulo.',
+    'Portfólio executivo de Caio Henrique da Silva Macedo — IA aplicada, automação de processos e inteligência preditiva para negócios. Lins, São Paulo.',
   keywords: [
     'Caio Henrique da Silva Macedo',
     'IA aplicada',
+    'inteligência preditiva',
     'IA preditiva',
-    'IA estratégica para negócios',
     'automação de processos',
     'gestão de riscos',
     'arquitetura web',
-    'desenvolvimento web',
-    'full-stack',
+    'desenvolvimento full-stack',
+    'Next.js',
+    'OpenAI',
+    'Databricks',
     'AppSheet',
     'Lins',
     'São Paulo',
@@ -63,16 +65,15 @@ export const metadata: Metadata = {
     url: '/',
     siteName: 'Caio Henrique da Silva Macedo',
     title:
-      'Caio Henrique da Silva Macedo — IA Aplicada, Automação de Processos, IA Preditiva & IA Estratégica',
+      'Caio Henrique da Silva Macedo — IA Aplicada, Automação de Processos e Inteligência Preditiva',
     description:
-      'IA aplicada, IA preditiva, automação de processos e arquitetura web sob medida. Portfólio executivo entre operação corporativa, setor público e produtos digitais.',
+      'IA aplicada, automação de processos e inteligência preditiva. Portfólio executivo entre operação corporativa, setor público e produtos digitais.',
   },
   twitter: {
     card: 'summary_large_image',
     title:
-      'Caio Henrique da Silva Macedo — IA Aplicada, Automação de Processos, IA Preditiva & IA Estratégica',
-    description:
-      'IA aplicada, IA preditiva, automação de processos e arquitetura web sob medida.',
+      'Caio Henrique da Silva Macedo — IA Aplicada, Automação de Processos e Inteligência Preditiva',
+    description: 'IA aplicada, automação de processos e inteligência preditiva para negócios.',
   },
   robots: { index: true, follow: true },
   icons: {
@@ -97,10 +98,9 @@ const personJsonLd = {
   '@type': 'Person',
   name: 'Caio Henrique da Silva Macedo',
   alternateName: 'Caio Henrique',
-  jobTitle:
-    'Especialista em IA Aplicada, Automação de Processos, IA Preditiva e IA Estratégica para Negócios',
+  jobTitle: 'IA aplicada, automação de processos e inteligência preditiva',
   description:
-    'Especialista em IA aplicada, automação de processos, IA preditiva e IA estratégica para negócios, com experiência em governança de dados, arquitetura web e desenvolvimento full-stack.',
+    'Profissional de IA aplicada, automação de processos e inteligência preditiva para negócios, com experiência em governança de dados, arquitetura web e desenvolvimento full-stack.',
   url: resolveSiteUrl(),
   email: 'mailto:caiohenriquemacedo01@gmail.com',
   telephone: '+55 14 99863-7630',

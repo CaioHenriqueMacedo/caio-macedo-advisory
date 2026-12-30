@@ -24,7 +24,11 @@ export function buildExecutiveSummary(locale: Locale): string {
 
   lines.push('CAIO HENRIQUE DA SILVA MACEDO')
   lines.push(PROFILE.role[locale])
-  lines.push(isPt ? 'IA Aplicada · Automação de Processos · Web sob medida' : 'Applied AI · Process Automation · Bespoke Web')
+  lines.push(
+    isPt
+      ? 'IA aplicada · Automação de processos · Inteligência preditiva'
+      : 'Applied AI · Process automation · Predictive intelligence',
+  )
   lines.push(isPt ? 'Lins, São Paulo — Brasil · Remoto, híbrido e projetos corporativos' : 'Lins, São Paulo — Brazil · Remote, hybrid and corporate projects')
   lines.push(`E-mail: ${PROFILE.email}`)
   lines.push(`Telefone: ${PROFILE.phone}`)
@@ -82,7 +86,7 @@ export function buildExecutiveSummary(locale: Locale): string {
     lines.push(`- ${tx(item.title, locale)} — ${tx(item.org, locale)} (${tx(item.status, locale)})`)
   })
   lines.push('')
-  lines.push(isPt ? 'CERTIFICADOS' : 'CERTIFICATES')
+  lines.push(isPt ? 'CERTIFICAÇÕES' : 'CERTIFICATIONS')
   lines.push(SUB)
   certificates.forEach((item) => {
     lines.push(

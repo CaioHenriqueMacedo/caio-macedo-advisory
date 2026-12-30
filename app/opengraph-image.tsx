@@ -1,7 +1,7 @@
 import { ImageResponse } from 'next/og'
 
 export const alt =
-  'Caio Henrique da Silva Macedo — IA Aplicada, Automação de Processos, IA Preditiva & IA Estratégica'
+  'Caio Henrique da Silva Macedo — IA Aplicada, Automação de Processos e Inteligência Preditiva'
 export const size = { width: 1200, height: 630 }
 export const contentType = 'image/png'
 
