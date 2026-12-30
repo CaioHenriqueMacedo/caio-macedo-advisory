@@ -96,7 +96,23 @@
   font-variant-numeric: tabular-nums;
 }
 
+/* SentinelAI cover — editorial audit-console micro type */
+.sentinel-mono {
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  line-height: 1.45;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+}
+
+.sentinel-compact .sentinel-mono {
+  font-size: 0.46rem;
+  letter-spacing: 0.1em;
+}
+
 @utility display-hero {
+  overflow: visible;
   font-family: var(--font-display);
   font-weight: 600;
   font-size: clamp(2.8rem, 7.6vw, 7.8rem);
@@ -106,6 +122,7 @@
 }
 
 @utility display-hero-statement {
+  overflow: visible;
   font-family: var(--font-display);
   font-weight: 600;
   font-size: clamp(2.45rem, 5vw, 5.25rem);
@@ -115,6 +132,7 @@
 }
 
 @utility display-statement {
+  overflow: visible;
   font-family: var(--font-display);
   font-weight: 600;
   font-size: clamp(2.1rem, 4.4vw, 4.3rem);
@@ -123,6 +141,7 @@
 }
 
 @utility display-section {
+  overflow: visible;
   font-family: var(--font-display);
   font-weight: 600;
   font-size: clamp(2.2rem, 5vw, 4.6rem);
@@ -132,6 +151,7 @@
 }
 
 @utility display-row {
+  overflow: visible;
   font-family: var(--font-display);
   font-weight: 500;
   font-size: clamp(1.6rem, 3.4vw, 3rem);
@@ -140,6 +160,7 @@
 }
 
 @utility display-alt {
+  overflow: visible;
   font-family: var(--font-display);
   font-weight: 500;
   font-size: clamp(1.35rem, 2.2vw, 1.9rem);
@@ -282,6 +303,14 @@
 .btn-hairline:hover {
   border-color: var(--band-ink);
   background-color: color-mix(in srgb, var(--band-ink) 6%, transparent);
+}
+
+/* Pending public link slot — same geometry as a hairline button, no affordance */
+.btn-slot {
+  border-style: dashed;
+  border-color: var(--band-border);
+  color: var(--band-muted);
+  cursor: default;
 }
 
 /* ------------------------------------------------------------------ */

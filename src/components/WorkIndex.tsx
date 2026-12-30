@@ -15,6 +15,7 @@ import {
   SPRING_LAYOUT,
   useFinePointer,
 } from './MotionPrimitives'
+import { ScrollSettle } from './ScrollChoreography'
 import { SectionHeading } from './SectionHeading'
 
 type FilterId = 'todos' | CaseCategory
@@ -123,7 +124,8 @@ export function WorkIndex({ onOpenCase }: WorkIndexProps) {
           </p>
         </div>
 
-        <ul className="mt-10 md:mt-12">
+        <ScrollSettle scaleFrom={0.97} offset={['start end', 'start 35%']} className="mt-10 md:mt-12">
+        <ul>
           <AnimatePresence initial={false} mode="popLayout">
             {filtered.map((item) => (
               <motion.li
@@ -190,6 +192,7 @@ export function WorkIndex({ onOpenCase }: WorkIndexProps) {
             ))}
           </AnimatePresence>
         </ul>
+        </ScrollSettle>
       </div>
 
       {portalReady

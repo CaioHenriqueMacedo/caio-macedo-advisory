@@ -3,6 +3,7 @@
 import Image from 'next/image'
 import { motion } from 'framer-motion'
 import { ArrowDown, ArrowUpRight } from 'lucide-react'
+import { SilkShader } from '@/components/ui/silk-shader'
 import { copy } from '@/src/data/copy'
 import { Clock } from './Clock'
 import { useLocale } from './LocaleProvider'
@@ -23,6 +24,7 @@ export function Hero({ started }: HeroProps) {
       data-band="dark"
       className="band-dark relative z-10 isolate flex flex-col overflow-hidden md:min-h-[100svh]"
     >
+      <SilkShader />
       <div className="grain" aria-hidden />
 
       <div className="relative z-10 flex flex-1 flex-col px-5 pt-24 md:px-10 md:pt-28 lg:px-14 lg:pt-28">

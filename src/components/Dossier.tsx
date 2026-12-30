@@ -4,7 +4,7 @@ import { motion } from 'framer-motion'
 import { ArrowLeft, ArrowRight, ArrowUpRight, X } from 'lucide-react'
 import { useEffect, useRef } from 'react'
 import { copy } from '@/src/data/copy'
-import { cases, categoryLabels, type PortfolioCase } from '@/src/data/portfolio'
+import { cases, categoryLabels, type CaseLinkKey, type PortfolioCase } from '@/src/data/portfolio'
 import { Blueprint } from './Blueprint'
 import { CaseCover } from './CaseCover'
 import { useLocale } from './LocaleProvider'
@@ -88,6 +88,14 @@ export function Dossier({ item, onClose, onNavigate }: DossierProps) {
     { k: c.labels.classification, v: item.nda ? c.ndaTag : c.publicTag },
     { k: c.labels.context, v: item.context[locale] },
   ]
+
+  const linkSlots: Array<{ key: CaseLinkKey; label: string; href?: string }> = []
+  if (item.demo) linkSlots.push({ key: 'demo', label: c.demo, href: item.demo })
+  if (item.github) linkSlots.push({ key: 'github', label: c.github, href: item.github })
+  for (const key of item.pendingLinks ?? []) {
+    if (linkSlots.some((slot) => slot.key === key)) continue
+    linkSlots.push({ key, label: key === 'demo' ? c.demo : c.github })
+  }
 
   return (
     <div className="fixed inset-0 z-[80]">
@@ -181,16 +189,29 @@ export function Dossier({ item, onClose, onNavigate }: DossierProps) {
                 </p>
               ) : null}
 
-              {item.demo ? (
-                <a
-                  href={item.demo}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn btn-hairline mt-5"
-                >
-                  {c.demo}
-                  <ArrowUpRight aria-hidden className="size-4" strokeWidth={1.5} />
-                </a>
+              {linkSlots.length > 0 ? (
+                <div className="mt-5 flex flex-wrap items-center gap-3">
+                  {linkSlots.map((slot) =>
+                    slot.href ? (
+                      <a
+                        key={slot.key}
+                        href={slot.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="btn btn-hairline"
+                      >
+                        {slot.label}
+                        <ArrowUpRight aria-hidden className="size-4" strokeWidth={1.5} />
+                      </a>
+                    ) : (
+                      <span key={slot.key} className="btn btn-slot">
+                        {slot.label}
+                        <span aria-hidden className="h-3 w-px bg-hair-light" />
+                        <span>{c.linkPending}</span>
+                      </span>
+                    ),
+                  )}
+                </div>
               ) : null}
 
               <figure className="mt-8 md:mt-10">
@@ -201,7 +222,9 @@ export function Dossier({ item, onClose, onNavigate }: DossierProps) {
                   <span>{c.labels.visual}</span>
                   <span className="flex items-center gap-2">
                     <span aria-hidden className="size-1.5 bg-crimson" />
-                    {item.cover.mark ? item.cover.wordmark[locale] : c.editorialCredit}
+                    {item.cover.mark || item.cover.preview
+                      ? item.cover.wordmark[locale]
+                      : c.editorialCredit}
                   </span>
                 </figcaption>
               </figure>

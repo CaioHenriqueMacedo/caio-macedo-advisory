@@ -15,6 +15,7 @@ import { copy } from '@/src/data/copy'
 import { cn } from '@/lib/utils'
 import { useLocale } from './LocaleProvider'
 import { CinemaMask, EASE_SECONDARY } from './MotionPrimitives'
+import { ScrollSettle } from './ScrollChoreography'
 
 const CARD_VARIANTS: Variants = {
   hidden: { opacity: 0, y: 28 },
@@ -199,9 +200,10 @@ export function Services() {
         </div>
       </div>
 
-      <motion.div
-        ref={viewportRef}
-        className="relative z-10 overflow-hidden pb-24 pt-10 md:pb-36 md:pt-14"
+      <ScrollSettle driftY={-18} offset={['start end', 'center center']}>
+        <motion.div
+          ref={viewportRef}
+          className="relative z-10 overflow-hidden pb-24 pt-10 md:pb-36 md:pt-14"
         initial="hidden"
         whileInView="show"
         viewport={{ once: true, amount: 0.15 }}
@@ -271,7 +273,8 @@ export function Services() {
             </motion.li>
           ))}
         </motion.ul>
-      </motion.div>
+        </motion.div>
+      </ScrollSettle>
     </section>
   )
 }
