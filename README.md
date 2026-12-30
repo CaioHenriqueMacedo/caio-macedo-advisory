@@ -7,6 +7,14 @@
 Portfólio executivo com estética editorial minimalista (`#0A0A0B`, `#D9231A`, `#F4F3EF`), focado em performance, clareza visual e apresentação estruturada de cases reais e credenciais acadêmicas.
 
 <p>
+  <a href="https:/v0caiohenrique.vercel.app">
+ <img width="1889" height="1063" alt="image" src="https://github.com/user-attachments/assets/352cd270-f456-4140-ae42-8af110095962" />
+  </a>
+</p>
+
+
+<p>
+  <a href="https://SEU-DOMINIO.vercel.app">Site Oficial</a> •
   <a href="#projetos-em-destaque">Projetos</a> •
   <a href="#ferramentas-e-stack">Stack</a> •
   <a href="#formação-e-certificações">Formação</a> •
@@ -16,6 +24,9 @@ Portfólio executivo com estética editorial minimalista (`#0A0A0B`, `#D9231A`, 
 </div>
 
 ---
+
+<!-- Se quiser exibir um print do site aqui, basta arrastar a imagem para o editor do GitHub ou descomentar a linha abaixo -->
+<!-- <div align="center"><img src="./public/images/preview.png" alt="Preview do Portfólio" width="100%" /></div> -->
 
 ## Sobre o Projeto
 
