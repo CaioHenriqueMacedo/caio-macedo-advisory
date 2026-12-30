@@ -9,6 +9,7 @@ import { buildExecutiveSummary, summaryFilename } from '@/src/lib/summary'
 import { Colophon } from './Colophon'
 import { CommandPalette } from './CommandPalette'
 import { Contact } from './Contact'
+import { Credentials } from './Credentials'
 import { Dossier } from './Dossier'
 import { Header } from './Header'
 import { Hero } from './Hero'
@@ -133,17 +134,6 @@ function PortfolioExperience() {
   )
 
   useEffect(() => {
-    const onKeyDown = (event: KeyboardEvent) => {
-      if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
-        event.preventDefault()
-        setPaletteOpen((previous) => !previous)
-      }
-    }
-    window.addEventListener('keydown', onKeyDown)
-    return () => window.removeEventListener('keydown', onKeyDown)
-  }, [])
-
-  useEffect(() => {
     const locked = phase !== 'ready' || activeSlug !== null || paletteOpen
     if (!locked) return
     const { body, documentElement } = document
@@ -185,6 +175,7 @@ function PortfolioExperience() {
             <StrategicAI />
             <Services />
             <WorkIndex onOpenCase={openCase} />
+            <Credentials />
             <StackMatrix />
             <Contact />
           </main>

@@ -16,7 +16,6 @@ export function Header({ onOpenPalette }: { onOpenPalette: () => void }) {
   const [band, setBand] = useState<Band>('dark')
   const [active, setActive] = useState('home')
   const [scrolled, setScrolled] = useState(false)
-  const [shortcut, setShortcut] = useState('⌘K')
 
   useEffect(() => {
     const sections = Array.from(
@@ -69,11 +68,6 @@ export function Header({ onOpenPalette }: { onOpenPalette: () => void }) {
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
 
-  useEffect(() => {
-    const platform = navigator.platform || navigator.userAgent
-    setShortcut(/Mac|iPhone|iPad|iPod/i.test(platform) ? '⌘K' : 'Ctrl K')
-  }, [])
-
   return (
     <header
       className={cn(
@@ -84,6 +78,12 @@ export function Header({ onOpenPalette }: { onOpenPalette: () => void }) {
         scrolled && 'bg-band',
       )}
     >
+      {band === 'dark' && !scrolled ? (
+        <div
+          aria-hidden
+          className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-32 bg-gradient-to-b from-obsidian via-obsidian/85 to-transparent"
+        />
+      ) : null}
       <div
         className={cn(
           'border-b transition-colors duration-500',
@@ -134,16 +134,9 @@ export function Header({ onOpenPalette }: { onOpenPalette: () => void }) {
               type="button"
               onClick={onOpenPalette}
               aria-label={c.openIndexAria}
-              className="label-mono inline-flex h-10 items-center gap-2 px-2 text-band-muted transition-colors duration-300 hover:text-band"
+              className="inline-flex size-11 items-center justify-center text-band-muted transition-colors duration-300 hover:text-band"
             >
-              <Search aria-hidden className="size-4" strokeWidth={1.5} />
-              <span className="hidden whitespace-nowrap sm:inline">{c.indexLabel}</span>
-              <kbd
-                suppressHydrationWarning
-                className="hidden whitespace-nowrap rounded-[2px] border border-band px-1.5 py-0.5 font-mono text-[10px] text-band-muted 2xl:inline"
-              >
-                {shortcut}
-              </kbd>
+              <Search aria-hidden className="size-6" strokeWidth={2.1} />
             </button>
 
             <div

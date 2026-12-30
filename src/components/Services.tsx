@@ -23,6 +23,13 @@ const CARD_VARIANTS: Variants = {
 
 const SNAP = { type: 'spring', stiffness: 240, damping: 34 } as const
 
+const nearestIndex = (values: number[], position: number) =>
+  values.reduce(
+    (best, offset, index) =>
+      Math.abs(offset - position) < Math.abs(values[best] - position) ? index : best,
+    0,
+  )
+
 export function Services() {
   const { locale } = useLocale()
   const c = copy[locale].services
@@ -39,8 +46,10 @@ export function Services() {
   const trackRef = useRef<HTMLUListElement>(null)
   const x = useMotionValue(0)
   const [maxDrag, setMaxDrag] = useState(0)
-  const [offsets, setOffsets] = useState<number[]>([])
-  const [current, setCurrent] = useState(0)
+  const [stops, setStops] = useState<number[]>([])
+  const [cardOffsets, setCardOffsets] = useState<number[]>([])
+  const [currentStop, setCurrentStop] = useState(0)
+  const [activeCard, setActiveCard] = useState(0)
 
   const measure = useCallback(() => {
     const viewport = viewportRef.current
@@ -53,14 +62,17 @@ export function Services() {
     // page margin. The last card is clamped to the end of the rail; near-duplicate end
     // positions (a short leftover drag) are dropped so the arrows never nudge the rail.
     const gutter = cards[0]?.offsetLeft ?? 0
+    const raw = cards.map((card, index) =>
+      index === 0 ? 0 : Math.max(0, Math.min(card.offsetLeft - gutter, overflow)),
+    )
     const next: number[] = []
-    cards.forEach((card, index) => {
-      const offset = index === 0 ? 0 : Math.max(0, Math.min(card.offsetLeft - gutter, overflow))
+    raw.forEach((offset) => {
       if (!next.some((value) => Math.abs(value - offset) < 48)) next.push(offset)
     })
 
     setMaxDrag(overflow)
-    setOffsets(next)
+    setStops(next)
+    setCardOffsets(raw)
 
     if (next.length) {
       const position = -x.get()
@@ -88,37 +100,32 @@ export function Services() {
   }, [maxDrag, x])
 
   useMotionValueEvent(x, 'change', (value) => {
-    if (!offsets.length) return
+    if (!stops.length || !cardOffsets.length) return
     const position = -value
-    let closest = 0
-    offsets.forEach((offset, index) => {
-      if (Math.abs(offset - position) < Math.abs(offsets[closest] - position)) closest = index
-    })
-    setCurrent(closest)
+    setCurrentStop(nearestIndex(stops, position))
+    // The clamped end position is shared by the last cards, so the final card owns the
+    // last dot once the rail reaches the end.
+    const atRailEnd = maxDrag > 0 && position >= maxDrag - 1
+    setActiveCard(atRailEnd ? cardOffsets.length - 1 : nearestIndex(cardOffsets, position))
   })
 
   const goTo = useCallback(
     (index: number) => {
-      if (!offsets.length) return
-      const clamped = Math.max(0, Math.min(index, offsets.length - 1))
-      animate(x, -offsets[clamped], SNAP)
+      if (!stops.length) return
+      const clamped = Math.max(0, Math.min(index, stops.length - 1))
+      animate(x, -stops[clamped], SNAP)
     },
-    [offsets, x],
+    [stops, x],
   )
 
   const handleDragEnd = useCallback(() => {
-    if (!offsets.length) return
-    const position = -x.get()
-    let closest = 0
-    offsets.forEach((offset, index) => {
-      if (Math.abs(offset - position) < Math.abs(offsets[closest] - position)) closest = index
-    })
-    animate(x, -offsets[closest], SNAP)
-  }, [offsets, x])
+    if (!stops.length) return
+    animate(x, -stops[nearestIndex(stops, -x.get())], SNAP)
+  }, [stops, x])
 
   const hasOverflow = maxDrag > 0
-  const atStart = !hasOverflow || current === 0
-  const atEnd = !hasOverflow || current === offsets.length - 1
+  const atStart = !hasOverflow || currentStop === 0
+  const atEnd = !hasOverflow || currentStop === stops.length - 1
 
   return (
     <section id="servicos" data-band="dark" className="band-dark relative overflow-hidden">
@@ -155,7 +162,7 @@ export function Services() {
 
           <div className="flex items-center gap-6">
             <p className="sr-only" aria-live="polite">
-              {`${c.carouselLabel}: ${c.items[Math.min(current, c.items.length - 1)].title}`}
+              {`${c.carouselLabel}: ${c.items[Math.min(activeCard, c.items.length - 1)].title}`}
             </p>
             <div aria-hidden className="flex items-center gap-1.5">
               {c.items.map((item, index) => (
@@ -163,7 +170,7 @@ export function Services() {
                   key={item.title}
                   className={cn(
                     'h-[2px] w-6 transition-colors duration-300',
-                    index === current ? 'bg-crimson' : 'bg-hair-dark',
+                    index === activeCard ? 'bg-crimson' : 'bg-hair-dark',
                   )}
                 />
               ))}
@@ -171,7 +178,7 @@ export function Services() {
             <div className="flex gap-2">
               <button
                 type="button"
-                onClick={() => goTo(current - 1)}
+                onClick={() => goTo(currentStop - 1)}
                 disabled={atStart}
                 aria-label={c.prevAria}
                 className="flex size-11 items-center justify-center border border-band text-band transition-colors duration-300 enabled:hover:border-crimson enabled:hover:bg-crimson disabled:opacity-30"
@@ -180,7 +187,7 @@ export function Services() {
               </button>
               <button
                 type="button"
-                onClick={() => goTo(current + 1)}
+                onClick={() => goTo(currentStop + 1)}
                 disabled={atEnd}
                 aria-label={c.nextAria}
                 className="flex size-11 items-center justify-center border border-band text-band transition-colors duration-300 enabled:hover:border-crimson enabled:hover:bg-crimson disabled:opacity-30"
@@ -235,7 +242,7 @@ export function Services() {
 
               <div className="flex flex-1 flex-col p-6 md:p-7">
                 <span className="label-mono text-band-muted">{item.tag}</span>
-                <h3 className="mt-3 font-display text-[1.7rem] leading-[1.04] tracking-[-0.035em] text-band">
+                <h3 className="mt-3 overflow-visible text-pretty font-display text-[1.7rem] leading-[1.14] tracking-[-0.035em] text-band">
                   {item.title}
                 </h3>
                 <p className="mt-3 max-w-[36ch] text-base leading-relaxed text-band-muted">

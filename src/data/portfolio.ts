@@ -21,6 +21,22 @@ export interface Blueprint {
   edges: BlueprintEdge[]
 }
 
+export type CoverMark = 'databricks' | 'linktree' | 'openai'
+export type CoverGlyph = 'route' | 'book' | 'phone' | 'people'
+
+export interface CaseCoverMeta {
+  /** Production slot: replace `public/images/cases/<slug>.jpg` to swap the cover photo. */
+  image: string
+  /** Recognisable technology mark rendered over the photo. */
+  mark?: CoverMark
+  /** Minimal glyph for editorial covers without a third-party mark. */
+  glyph?: CoverGlyph
+  /** Large identity word rendered on the cover. */
+  wordmark: Localized
+  /** Secondary one-line descriptor. */
+  line: Localized
+}
+
 export interface PortfolioCase {
   slug: string
   title: Localized
@@ -35,13 +51,22 @@ export interface PortfolioCase {
   deliverables: Localized[]
   stack: string[]
   blueprint: Blueprint
+  /** Live demonstration, when the project is public. */
+  demo?: string
+  cover: CaseCoverMeta
 }
 
 export const PROFILE = {
   name: 'Caio Henrique da Silva Macedo',
   shortName: 'Caio Henrique',
+  role: {
+    pt: 'IA aplicada, automação de processos e inteligência preditiva para negócios',
+    en: 'Applied AI, process automation and predictive intelligence for business',
+  },
   location: 'Lins, São Paulo, Brazil',
   email: 'caiohenriquemacedo01@gmail.com',
+  phone: '(14) 99863-7630',
+  phoneHref: 'tel:+5514998637630',
   linkedin: 'https://www.linkedin.com/in/caio-henrique-0a91b0291?trk=contact-info',
   github: 'https://github.com/CaioHenriqueMacedo',
 } as const
@@ -55,7 +80,7 @@ export const cases: PortfolioCase[] = [
     category: 'automacao',
     role: {
       pt: 'Auxiliar Administrativo & Sistemas Operacionais',
-      en: 'Administrative Analyst & Operations Systems',
+      en: 'Administrative Assistant & Operations Systems',
     },
     context: {
       pt: 'Conservação viária · BR-153 · Lins, SP',
@@ -85,6 +110,12 @@ export const cases: PortfolioCase[] = [
       { pt: 'Veículos isentos, ordens de serviço e notas fiscais', en: 'Exempt vehicles, work orders and invoices' },
     ],
     stack: ['Google AppSheet', 'Google Sheets', 'Google Docs', 'PDF'],
+    cover: {
+      image: '/images/cases/triunfo-transbrasiliana.jpg',
+      glyph: 'route',
+      wordmark: { pt: 'BR-153', en: 'BR-153' },
+      line: { pt: 'Diários de serviço · AppSheet', en: 'Service logs · AppSheet' },
+    },
     blueprint: {
       nodes: [
         { id: 'campo', col: 0, row: 0, label: { pt: 'Roçada & Apoio', en: 'Mowing & Support' }, sub: { pt: 'Registro em campo', en: 'Field capture' } },
@@ -142,6 +173,12 @@ export const cases: PortfolioCase[] = [
       { pt: 'Modelagem e organização de dados de RH', en: 'HR data modelling and organisation' },
     ],
     stack: ['Databricks Lakehouse', 'Delta Lake', 'Unity Catalog', 'Lakebase Postgres', 'Databricks Apps', 'REST APIs'],
+    cover: {
+      image: '/images/cases/wstech-dashhcm.jpg',
+      mark: 'databricks',
+      wordmark: { pt: 'Databricks', en: 'Databricks' },
+      line: { pt: 'Lakehouse · Unity Catalog', en: 'Lakehouse · Unity Catalog' },
+    },
     blueprint: {
       nodes: [
         { id: 'fontes', col: 0, row: 0, label: { pt: 'Fontes de RH', en: 'HR sources' }, sub: { pt: 'Folha, ponto, cadastro', en: 'Payroll, time, records' } },
@@ -161,6 +198,73 @@ export const cases: PortfolioCase[] = [
         { from: 'pipelines', to: 'dashhcm' },
         { from: 'auth', to: 'dashhcm' },
         { from: 'pipelines', to: 'apps' },
+      ],
+    },
+  },
+  {
+    slug: 'fitmind',
+    title: { pt: 'FitMind', en: 'FitMind' },
+    org: { pt: 'Plataforma SaaS de fitness com IA', en: 'AI fitness SaaS platform' },
+    period: { pt: '2026', en: '2026' },
+    category: 'dados-ia',
+    role: {
+      pt: 'Desenvolvedor Full-Stack & Produto de IA',
+      en: 'Full-Stack Developer & AI Product',
+    },
+    context: {
+      pt: 'SaaS de fitness · Next.js + OpenAI',
+      en: 'Fitness SaaS · Next.js + OpenAI',
+    },
+    nda: false,
+    summary: {
+      pt: 'Plataforma SaaS de fitness com IA: treinos personalizados, AI Coach, evolução física e nutrição.',
+      en: 'AI-powered fitness SaaS: personalised workouts, an AI Coach, physical progress and nutrition.',
+    },
+    body: [
+      {
+        pt: 'FitMind gera treinos personalizados a partir do perfil e da evolução de cada pessoa. O AI Coach acompanha o histórico de treinos e responde em linguagem natural, enquanto o painel de evolução física e os planos de nutrição fecham o ciclo de acompanhamento.',
+        en: 'FitMind generates personalised workouts from each person’s profile and progress. The AI Coach follows training history and answers in natural language, while the physical progress dashboard and nutrition plans close the coaching loop.',
+      },
+      {
+        pt: 'Construído com Next.js App Router, o app chama a OpenAI API no servidor, isola os dados de cada usuário com Supabase Row Level Security, valida contratos com Zod e entrega continuamente na Vercel.',
+        en: 'Built with the Next.js App Router, the app calls the OpenAI API on the server, isolates each user’s data with Supabase Row Level Security, validates contracts with Zod and ships continuously on Vercel.',
+      },
+    ],
+    deliverables: [
+      { pt: 'Treinos personalizados gerados por IA', en: 'AI-generated personalised workouts' },
+      { pt: 'AI Coach com histórico de treinos', en: 'AI Coach with training history' },
+      { pt: 'Acompanhamento de evolução física', en: 'Physical progress tracking' },
+      { pt: 'Planos de nutrição', en: 'Nutrition plans' },
+      { pt: 'Supabase com RLS para dados por usuário', en: 'Supabase RLS for per-user data' },
+      { pt: 'OpenAI API com validação Zod', en: 'OpenAI API with Zod validation' },
+    ],
+    stack: ['Next.js App Router', 'OpenAI API', 'Supabase RLS', 'Zod', 'Vercel'],
+    demo: 'https://v0-apple-style-scroll-animation-3-jet-three.vercel.app/',
+    cover: {
+      image: '/images/cases/fitmind.jpg',
+      mark: 'openai',
+      wordmark: { pt: 'OpenAI', en: 'OpenAI' },
+      line: { pt: 'AI Coach · Next.js · Supabase', en: 'AI Coach · Next.js · Supabase' },
+    },
+    blueprint: {
+      nodes: [
+        { id: 'perfil', col: 0, row: 0, label: { pt: 'Perfil & objetivos', en: 'Profile & goals' }, sub: { pt: 'Anamnese', en: 'Assessment' } },
+        { id: 'historico', col: 0, row: 1, label: { pt: 'Histórico de treinos', en: 'Training history' }, sub: { pt: 'Evolução física', en: 'Physical progress' } },
+        { id: 'nutricao', col: 0, row: 2, label: { pt: 'Nutrição', en: 'Nutrition' }, sub: { pt: 'Planos alimentares', en: 'Meal plans' } },
+        { id: 'zod', col: 1, row: 0, label: { pt: 'Zod', en: 'Zod' }, sub: { pt: 'Contratos validados', en: 'Validated contracts' } },
+        { id: 'coach', col: 1, row: 1, accent: true, label: { pt: 'AI Coach & treinos', en: 'AI Coach & workouts' }, sub: { pt: 'OpenAI API', en: 'OpenAI API' } },
+        { id: 'rls', col: 1, row: 2, label: { pt: 'Supabase RLS', en: 'Supabase RLS' }, sub: { pt: 'Dados por usuário', en: 'Per-user data' } },
+        { id: 'app', col: 2, row: 0, label: { pt: 'App Next.js', en: 'Next.js app' }, sub: { pt: 'App Router', en: 'App Router' } },
+        { id: 'vercel', col: 2, row: 2, label: { pt: 'Vercel', en: 'Vercel' }, sub: { pt: 'Deploy contínuo', en: 'Continuous deploy' } },
+      ],
+      edges: [
+        { from: 'perfil', to: 'coach' },
+        { from: 'historico', to: 'coach' },
+        { from: 'nutricao', to: 'coach' },
+        { from: 'zod', to: 'coach' },
+        { from: 'coach', to: 'app' },
+        { from: 'rls', to: 'app' },
+        { from: 'app', to: 'vercel' },
       ],
     },
   },
@@ -200,6 +304,12 @@ export const cases: PortfolioCase[] = [
       { pt: 'Suporte técnico de hardware e impressoras', en: 'Hardware and printer technical support' },
     ],
     stack: ['Excel', 'Documents', 'Hardware support'],
+    cover: {
+      image: '/images/cases/prefeitura-lins.jpg',
+      glyph: 'people',
+      wordmark: { pt: 'Recursos Humanos', en: 'Human Resources' },
+      line: { pt: 'Gestão documental · Excel', en: 'Document management · Excel' },
+    },
     blueprint: {
       nodes: [
         { id: 'documentos', col: 0, row: 0, label: { pt: 'Documentos & processos', en: 'Documents & processes' }, sub: { pt: 'Entrada', en: 'Intake' } },
@@ -255,6 +365,12 @@ export const cases: PortfolioCase[] = [
       { pt: 'Persistência com JPA', en: 'JPA persistence' },
     ],
     stack: ['Java', 'JSP', 'Servlets', 'JPA', 'SQL'],
+    cover: {
+      image: '/images/cases/biblioteca-web.jpg',
+      glyph: 'book',
+      wordmark: { pt: 'Acervo', en: 'Acervo' },
+      line: { pt: 'Java EE · JSP · JPA', en: 'Java EE · JSP · JPA' },
+    },
     blueprint: {
       nodes: [
         { id: 'jsp', col: 0, row: 0, label: { pt: 'JSP & formulários', en: 'JSP & forms' }, sub: { pt: 'Camada de visão', en: 'View layer' } },
@@ -307,6 +423,12 @@ export const cases: PortfolioCase[] = [
       { pt: 'Base local em SQLite', en: 'Local SQLite database' },
     ],
     stack: ['Java', 'Android', 'SQLite'],
+    cover: {
+      image: '/images/cases/android-quiz-app.jpg',
+      glyph: 'phone',
+      wordmark: { pt: 'Quiz', en: 'Quiz' },
+      line: { pt: 'Android nativo · SQLite', en: 'Native Android · SQLite' },
+    },
     blueprint: {
       nodes: [
         { id: 'telas', col: 0, row: 0, label: { pt: 'Telas de quiz', en: 'Quiz screens' }, sub: { pt: 'Android Views', en: 'Android Views' } },
@@ -325,9 +447,9 @@ export const cases: PortfolioCase[] = [
     },
   },
   {
-    slug: 'fabio-cabelos',
-    title: { pt: 'Fábio Cabelos', en: 'Fábio Cabelos' },
-    org: { pt: 'Projeto de produto · Front-end & branding', en: 'Product project · Front-end & branding' },
+    slug: 'linktree',
+    title: { pt: 'Linktree', en: 'Linktree' },
+    org: { pt: 'Projeto de produto · Hub de links & branding', en: 'Product project · Link hub & branding' },
     period: { pt: '2025 – 2026', en: '2025 – 2026' },
     category: 'full-stack',
     role: {
@@ -335,38 +457,44 @@ export const cases: PortfolioCase[] = [
       en: 'Front-end, UI & Product Branding',
     },
     context: {
-      pt: 'Interface dark & gold · Produto físico e digital',
-      en: 'Dark & gold interface · Physical and digital product',
+      pt: 'Hub de links responsivo · Produto físico e digital',
+      en: 'Responsive link hub · Physical and digital product',
     },
     nda: false,
     summary: {
-      pt: 'Interface responsiva dark & gold, módulo de avaliação de clientes e sistema de rótulos para o Tônico Capilar.',
-      en: 'Responsive dark & gold interface, customer review module and a label system for the Tônico Capilar hair tonic.',
+      pt: 'Hub de links responsivo com módulo de avaliação de clientes e identidade visual aplicada ao rótulo do Tônico Capilar.',
+      en: 'Responsive link hub with a customer review module and a visual identity carried through to the Tônico Capilar label.',
     },
     body: [
       {
-        pt: 'Interface responsiva para o salão e sua linha de produtos, construída sobre uma direção visual dark & gold com tipografia editorial e leitura rápida no celular.',
-        en: 'A responsive interface for the salon and its product line, built on a dark & gold visual direction with editorial typography and quick reading on mobile.',
+        pt: 'Hub de links responsivo construído para concentrar canais, serviços e produtos em uma única página com leitura rápida no celular.',
+        en: 'A responsive link hub built to gather channels, services and products onto a single page that reads quickly on mobile.',
       },
       {
-        pt: 'Além do front-end, desenvolvi o módulo de avaliação de clientes e o sistema de rótulos do Tônico Capilar, levando a identidade visual consistente até o produto físico.',
-        en: 'Beyond the front end, I built the customer review module and the label system for Tônico Capilar, carrying a consistent visual identity through to the physical product.',
+        pt: 'Além do hub, desenvolvi o módulo de avaliação de clientes e o sistema de identidade visual e rótulo do Tônico Capilar, levando a marca consistente até o produto físico.',
+        en: 'Beyond the hub, I built the customer review module and the visual identity and label system for Tônico Capilar, carrying a consistent brand through to the physical product.',
       },
     ],
     deliverables: [
-      { pt: 'Direção visual dark & gold', en: 'Dark & gold visual direction' },
+      { pt: 'Hub de links responsivo', en: 'Responsive link hub' },
       { pt: 'Front-end responsivo', en: 'Responsive front end' },
       { pt: 'Módulo de avaliação de clientes', en: 'Customer review module' },
-      { pt: 'Sistema de rótulos do Tônico Capilar', en: 'Label system for Tônico Capilar' },
+      { pt: 'Identidade visual e rótulo do Tônico Capilar', en: 'Tônico Capilar visual identity and label' },
     ],
     stack: ['HTML', 'CSS', 'JavaScript', 'Figma', 'Branding'],
+    cover: {
+      image: '/images/cases/linktree.jpg',
+      mark: 'linktree',
+      wordmark: { pt: 'Linktree', en: 'Linktree' },
+      line: { pt: 'Hub de links · Branding', en: 'Link hub · Branding' },
+    },
     blueprint: {
       nodes: [
-        { id: 'marca', col: 0, row: 0, label: { pt: 'Identidade dark & gold', en: 'Dark & gold identity' }, sub: { pt: 'Direção visual', en: 'Visual direction' } },
+        { id: 'marca', col: 0, row: 0, label: { pt: 'Identidade visual', en: 'Visual identity' }, sub: { pt: 'Direção de marca', en: 'Brand direction' } },
         { id: 'ui', col: 0, row: 1, label: { pt: 'Interface responsiva', en: 'Responsive interface' }, sub: { pt: 'Front-end', en: 'Front end' } },
-        { id: 'site', col: 1, row: 0, accent: true, label: { pt: 'Site do salão', en: 'Salon website' }, sub: { pt: 'HTML · CSS · JavaScript', en: 'HTML · CSS · JavaScript' } },
+        { id: 'site', col: 1, row: 0, accent: true, label: { pt: 'Hub de links', en: 'Link hub' }, sub: { pt: 'HTML · CSS · JavaScript', en: 'HTML · CSS · JavaScript' } },
         { id: 'avaliacoes', col: 1, row: 1, label: { pt: 'Módulo de avaliações', en: 'Review module' }, sub: { pt: 'Clientes', en: 'Customers' } },
-        { id: 'rotulos', col: 2, row: 1, label: { pt: 'Rótulos do Tônico Capilar', en: 'Tônico Capilar labels' }, sub: { pt: 'Sistema de rótulos', en: 'Label system' } },
+        { id: 'rotulos', col: 2, row: 1, label: { pt: 'Rótulo do Tônico Capilar', en: 'Tônico Capilar label' }, sub: { pt: 'Identidade visual', en: 'Visual identity' } },
       ],
       edges: [
         { from: 'marca', to: 'site' },
@@ -392,9 +520,9 @@ export interface StackGroup {
 
 export const stackGroups: StackGroup[] = [
   {
-    title: { pt: 'Linguagens & Web', en: 'Languages & Web' },
+    title: { pt: 'Linguagens & Web', en: 'Programming & Web' },
     desc: { pt: 'Interfaces, serviços e integrações.', en: 'Interfaces, services and integrations.' },
-    items: ['HTML', 'CSS', 'JavaScript', 'PHP', 'Java', 'Python', 'SQL', 'REST / SOAP APIs'],
+    items: ['HTML', 'CSS', 'JavaScript', 'Next.js', 'PHP', 'Java', 'Python', 'SQL', 'REST / SOAP APIs', 'Zod'],
   },
   {
     title: { pt: 'Dados & IA', en: 'Data & AI' },
@@ -406,6 +534,7 @@ export const stackGroups: StackGroup[] = [
       'Lakebase Postgres',
       'Unity Catalog',
       'Databricks Apps',
+      'OpenAI API',
       'MySQL',
       'PostgreSQL',
       'Power BI',
@@ -424,33 +553,81 @@ export const stackGroups: StackGroup[] = [
   },
 ]
 
-export interface Credential {
+export interface Education {
   kind: Localized
   title: Localized
-  org: string
-  year: Localized
+  org: Localized
+  status: Localized
 }
 
-export const credentials: Credential[] = [
+export const education: Education[] = [
   {
     kind: { pt: 'Pós-graduação', en: 'Postgraduate' },
     title: {
       pt: 'Inteligência Artificial para a Gestão Estratégica de Negócios',
       en: 'Artificial Intelligence for Strategic Business Management',
     },
-    org: 'UNINTER',
-    year: { pt: '2027', en: '2027' },
+    org: { pt: 'UNINTER', en: 'UNINTER' },
+    status: { pt: 'Em andamento · Prev. 2027', en: 'In progress · Expected 2027' },
   },
   {
     kind: { pt: 'Tecnólogo', en: 'Associate degree' },
-    title: { pt: 'Sistemas para a Internet', en: 'Internet Systems' },
-    org: 'Fatec Lins — Prof. Antonio Seabra',
-    year: { pt: 'fev/2026', en: 'Feb/2026' },
+    title: {
+      pt: 'Tecnologia em Sistemas para a Internet',
+      en: 'Technology in Internet Systems',
+    },
+    org: { pt: 'Fatec Lins — Prof. Antonio Seabra', en: 'Fatec Lins — Prof. Antonio Seabra' },
+    status: {
+      pt: 'Concluído · Colação 02/2026 · Diploma 05/2026',
+      en: 'Completed · Graduation 02/2026 · Diploma 05/2026',
+    },
   },
   {
-    kind: { pt: 'Congresso', en: 'Conference' },
-    title: { pt: 'VIII Congresso de Inovação e Tecnologia', en: 'VIII Congress on Innovation and Technology' },
-    org: 'Fatec Lins',
-    year: { pt: 'nov/2025', en: 'Nov/2025' },
+    kind: { pt: 'Educação básica', en: 'Basic education' },
+    title: { pt: 'Ensino Médio', en: 'High School' },
+    org: { pt: 'ETL de Lins', en: 'ETL de Lins' },
+    status: { pt: 'Concluído', en: 'Completed' },
+  },
+]
+
+export interface Certificate {
+  title: Localized
+  org: Localized
+  workload: string
+  completed: Localized
+  codeLabel: Localized
+  code: string
+}
+
+export const certificates: Certificate[] = [
+  {
+    title: {
+      pt: 'Inteligência Artificial para Pequenas e Médias Empresas',
+      en: 'Artificial Intelligence for Small and Medium Enterprises',
+    },
+    org: {
+      pt: 'Fundação Bradesco / Escola Virtual — Microsoft',
+      en: 'Fundação Bradesco / Escola Virtual — Microsoft',
+    },
+    workload: '4h',
+    completed: { pt: '03/03/2026', en: '03/03/2026' },
+    codeLabel: { pt: 'cód.', en: 'code' },
+    code: '5A6EF576-4EFC-475C-B1FB-FD9290D2EA1B',
+  },
+  {
+    title: { pt: 'Python', en: 'Python' },
+    org: { pt: 'Santander Open Academy', en: 'Santander Open Academy' },
+    workload: '8h',
+    completed: { pt: '01/04/2025', en: '01/04/2025' },
+    codeLabel: { pt: 'série', en: 'series' },
+    code: 'OA-2025-0401000963274',
+  },
+  {
+    title: { pt: 'Inglês Intermediário', en: 'Intermediate English' },
+    org: { pt: 'Prime Cursos do Brasil / ABED', en: 'Prime Cursos do Brasil / ABED' },
+    workload: '50h',
+    completed: { pt: '05/2025', en: '05/2025' },
+    codeLabel: { pt: 'cód.', en: 'code' },
+    code: '10091-16469415',
   },
 ]

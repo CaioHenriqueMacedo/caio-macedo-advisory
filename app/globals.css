@@ -100,7 +100,7 @@
   font-family: var(--font-display);
   font-weight: 600;
   font-size: clamp(2.8rem, 7.6vw, 7.8rem);
-  line-height: 0.91;
+  line-height: 1.12;
   letter-spacing: -0.045em;
   text-transform: uppercase;
 }
@@ -109,7 +109,7 @@
   font-family: var(--font-display);
   font-weight: 600;
   font-size: clamp(2.45rem, 5vw, 5.25rem);
-  line-height: 0.94;
+  line-height: 1.14;
   letter-spacing: -0.04em;
   text-wrap: balance;
 }
@@ -118,7 +118,7 @@
   font-family: var(--font-display);
   font-weight: 600;
   font-size: clamp(2.1rem, 4.4vw, 4.3rem);
-  line-height: 0.96;
+  line-height: 1.14;
   letter-spacing: -0.04em;
 }
 
@@ -126,7 +126,7 @@
   font-family: var(--font-display);
   font-weight: 600;
   font-size: clamp(2.2rem, 5vw, 4.6rem);
-  line-height: 0.91;
+  line-height: 1.14;
   letter-spacing: -0.045em;
   text-transform: uppercase;
 }
@@ -135,7 +135,7 @@
   font-family: var(--font-display);
   font-weight: 500;
   font-size: clamp(1.6rem, 3.4vw, 3rem);
-  line-height: 1;
+  line-height: 1.18;
   letter-spacing: -0.04em;
 }
 
@@ -143,7 +143,7 @@
   font-family: var(--font-display);
   font-weight: 500;
   font-size: clamp(1.35rem, 2.2vw, 1.9rem);
-  line-height: 1.06;
+  line-height: 1.16;
   letter-spacing: -0.03em;
 }
 
@@ -408,38 +408,28 @@
       linear-gradient(
         to right,
         transparent 0%,
-        rgba(0, 0, 0, 0.08) 5%,
-        rgba(0, 0, 0, 0.2) 12%,
-        rgba(0, 0, 0, 0.45) 22%,
-        rgba(0, 0, 0, 0.78) 31%,
-        rgba(0, 0, 0, 0.95) 36%,
-        #000 40%,
-        #000 68%,
-        rgba(0, 0, 0, 0.72) 83%,
-        rgba(0, 0, 0, 0.25) 94%,
+        rgba(0, 0, 0, 0.12) 6%,
+        rgba(0, 0, 0, 0.35) 14%,
+        rgba(0, 0, 0, 0.72) 24%,
+        rgba(0, 0, 0, 0.94) 32%,
+        #000 38%,
+        #000 72%,
+        rgba(0, 0, 0, 0.82) 85%,
+        rgba(0, 0, 0, 0.28) 95%,
         transparent 100%
-      ),
-      linear-gradient(
-        to bottom,
-        transparent 0%,
-        transparent 4.2%,
-        rgba(0, 0, 0, 0.45) 5.6%,
-        rgba(0, 0, 0, 0.9) 7.2%,
-        #000 8.6%,
-        #000 100%
       ),
       linear-gradient(
         to top,
         transparent 0%,
-        rgba(0, 0, 0, 0.25) 6%,
-        rgba(0, 0, 0, 0.8) 14%,
-        #000 22%,
+        rgba(0, 0, 0, 0.3) 7%,
+        rgba(0, 0, 0, 0.85) 16%,
+        #000 26%,
         #000 100%
       ),
       radial-gradient(
-        ellipse 82% 86% at 54% 40%,
-        #000 56%,
-        rgba(0, 0, 0, 0.85) 80%,
+        ellipse 90% 94% at 54% 42%,
+        #000 62%,
+        rgba(0, 0, 0, 0.88) 84%,
         transparent 100%
       );
     -webkit-mask-composite: source-in;
@@ -447,38 +437,28 @@
       linear-gradient(
         to right,
         transparent 0%,
-        rgba(0, 0, 0, 0.08) 5%,
-        rgba(0, 0, 0, 0.2) 12%,
-        rgba(0, 0, 0, 0.45) 22%,
-        rgba(0, 0, 0, 0.78) 31%,
-        rgba(0, 0, 0, 0.95) 36%,
-        #000 40%,
-        #000 68%,
-        rgba(0, 0, 0, 0.72) 83%,
-        rgba(0, 0, 0, 0.25) 94%,
+        rgba(0, 0, 0, 0.12) 6%,
+        rgba(0, 0, 0, 0.35) 14%,
+        rgba(0, 0, 0, 0.72) 24%,
+        rgba(0, 0, 0, 0.94) 32%,
+        #000 38%,
+        #000 72%,
+        rgba(0, 0, 0, 0.82) 85%,
+        rgba(0, 0, 0, 0.28) 95%,
         transparent 100%
-      ),
-      linear-gradient(
-        to bottom,
-        transparent 0%,
-        transparent 4.2%,
-        rgba(0, 0, 0, 0.45) 5.6%,
-        rgba(0, 0, 0, 0.9) 7.2%,
-        #000 8.6%,
-        #000 100%
       ),
       linear-gradient(
         to top,
         transparent 0%,
-        rgba(0, 0, 0, 0.25) 6%,
-        rgba(0, 0, 0, 0.8) 14%,
-        #000 22%,
+        rgba(0, 0, 0, 0.3) 7%,
+        rgba(0, 0, 0, 0.85) 16%,
+        #000 26%,
         #000 100%
       ),
       radial-gradient(
-        ellipse 82% 86% at 54% 40%,
-        #000 56%,
-        rgba(0, 0, 0, 0.85) 80%,
+        ellipse 90% 94% at 54% 42%,
+        #000 62%,
+        rgba(0, 0, 0, 0.88) 84%,
         transparent 100%
       );
     mask-composite: intersect;
@@ -502,43 +482,24 @@
 }
 
 /* ------------------------------------------------------------------ */
-/*  Editorial marquee — seamless loop, frozen for reduced motion       */
+/*  Editorial marquee — single-line seamless loop, always running      */
 /* ------------------------------------------------------------------ */
 
-.marquee-track {
-  animation: marquee-x 42s linear infinite;
-  will-change: transform;
-}
-
-.marquee:hover .marquee-track {
-  animation-play-state: paused;
-}
-
-@keyframes marquee-x {
-  from {
+@keyframes portfolio-marquee-slow {
+  0% {
     transform: translate3d(0, 0, 0);
   }
-  to {
+  100% {
     transform: translate3d(-50%, 0, 0);
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .marquee-track {
-    animation: none;
-    width: 100%;
-  }
-
-  .marquee-track > ul {
-    flex-wrap: wrap;
-    width: 100%;
-    row-gap: 0.75rem;
-    padding-inline: clamp(1.25rem, 3.5vw, 3.5rem);
-  }
-
-  .marquee-clone {
-    display: none;
-  }
+.portfolio-marquee-track {
+  display: flex;
+  width: max-content;
+  flex-wrap: nowrap;
+  will-change: transform;
+  animation: portfolio-marquee-slow 48s linear infinite;
 }
 
 /* ------------------------------------------------------------------ */

@@ -33,19 +33,24 @@ function resolveSiteUrl() {
 export const metadata: Metadata = {
   metadataBase: new URL(resolveSiteUrl()),
   title: {
-    default: 'Caio Henrique da Silva Macedo — IA Aplicada, Automação de Processos & Desenvolvimento Web',
+    default:
+      'Caio Henrique da Silva Macedo — IA Aplicada, Automação de Processos e Inteligência Preditiva',
     template: '%s — Caio Henrique da Silva Macedo',
   },
   description:
-    'IA aplicada, automação de processos com Google AppSheet e desenvolvimento e design web sob medida. Portfólio executivo de Caio Henrique da Silva Macedo — Lins, São Paulo.',
+    'Portfólio executivo de Caio Henrique da Silva Macedo — IA aplicada, automação de processos e inteligência preditiva para negócios.',
   keywords: [
     'Caio Henrique da Silva Macedo',
     'IA aplicada',
+    'inteligência preditiva',
+    'IA preditiva',
     'automação de processos',
-    'desenvolvimento web',
-    'design web',
-    'IA estratégica para negócios',
-    'full-stack',
+    'gestão de riscos',
+    'arquitetura web',
+    'desenvolvimento full-stack',
+    'Next.js',
+    'OpenAI',
+    'Databricks',
     'AppSheet',
     'Lins',
     'São Paulo',
@@ -59,15 +64,16 @@ export const metadata: Metadata = {
     locale: 'pt_BR',
     url: '/',
     siteName: 'Caio Henrique da Silva Macedo',
-    title: 'Caio Henrique da Silva Macedo — IA Aplicada, Automação de Processos & Desenvolvimento Web',
+    title:
+      'Caio Henrique da Silva Macedo — IA Aplicada, Automação de Processos e Inteligência Preditiva',
     description:
-      'IA aplicada, automação de processos e desenvolvimento e design web sob medida. Portfólio executivo entre operação corporativa, setor público e produtos digitais.',
+      'IA aplicada, automação de processos e inteligência preditiva. Portfólio executivo entre operação corporativa, setor público e produtos digitais.',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Caio Henrique da Silva Macedo — IA Aplicada, Automação de Processos & Desenvolvimento Web',
-    description:
-      'IA aplicada, automação de processos e desenvolvimento e design web sob medida.',
+    title:
+      'Caio Henrique da Silva Macedo — IA Aplicada, Automação de Processos e Inteligência Preditiva',
+    description: 'IA aplicada, automação de processos e inteligência preditiva para negócios.',
   },
   robots: { index: true, follow: true },
   icons: {
@@ -92,11 +98,12 @@ const personJsonLd = {
   '@type': 'Person',
   name: 'Caio Henrique da Silva Macedo',
   alternateName: 'Caio Henrique',
-  jobTitle: 'Desenvolvedor de Software & Projetos de Dados',
+  jobTitle: 'IA aplicada, automação de processos e inteligência preditiva',
   description:
-    'Desenvolvedor de software e projetos de dados com experiência em automação de processos, pipelines de dados, desenvolvimento full-stack e aplicações Android.',
+    'Profissional de IA aplicada, automação de processos e inteligência preditiva para negócios, com experiência em governança de dados, arquitetura web e desenvolvimento full-stack.',
   url: resolveSiteUrl(),
   email: 'mailto:caiohenriquemacedo01@gmail.com',
+  telephone: '+55 14 99863-7630',
   address: {
     '@type': 'PostalAddress',
     addressLocality: 'Lins',
@@ -107,17 +114,22 @@ const personJsonLd = {
   alumniOf: [
     { '@type': 'CollegeOrUniversity', name: 'Fatec Lins - Prof. Antonio Seabra' },
     { '@type': 'CollegeOrUniversity', name: 'UNINTER' },
+    { '@type': 'EducationalOrganization', name: 'ETL de Lins' },
   ],
   sameAs: [
     'https://www.linkedin.com/in/caio-henrique-0a91b0291?trk=contact-info',
     'https://github.com/CaioHenriqueMacedo',
   ],
   knowsAbout: [
+    'IA aplicada',
+    'IA preditiva',
+    'IA estratégica para negócios',
     'Automação de processos',
+    'Gestão de riscos',
+    'Governança de dados',
+    'Arquitetura web',
     'Google AppSheet',
-    'Arquitetura lakehouse',
     'Ciência de dados',
-    'Inteligência artificial',
     'Desenvolvimento full-stack',
     'Java',
     'Python',

@@ -7,6 +7,7 @@ import { createPortal } from 'react-dom'
 import { copy } from '@/src/data/copy'
 import { cases, categoryLabels, type CaseCategory, type PortfolioCase } from '@/src/data/portfolio'
 import { cn } from '@/lib/utils'
+import { CaseCover } from './CaseCover'
 import { useLocale } from './LocaleProvider'
 import {
   EASE_PRIMARY,
@@ -20,7 +21,7 @@ type FilterId = 'todos' | CaseCategory
 
 const FILTER_IDS: FilterId[] = ['todos', 'dados-ia', 'full-stack', 'automacao']
 const PREVIEW_W = 320
-const PREVIEW_H = 300
+const PREVIEW_H = 440
 
 interface WorkIndexProps {
   onOpenCase: (slug: string, trigger: HTMLElement | null) => void
@@ -50,13 +51,6 @@ export function WorkIndex({ onOpenCase }: WorkIndexProps) {
   }, [previewVisible])
 
   const filtered = filter === 'todos' ? cases : cases.filter((item) => item.category === filter)
-
-  const counts: Record<FilterId, number> = {
-    todos: cases.length,
-    'dados-ia': cases.filter((item) => item.category === 'dados-ia').length,
-    'full-stack': cases.filter((item) => item.category === 'full-stack').length,
-    automacao: cases.filter((item) => item.category === 'automacao').length,
-  }
 
   const placePreview = useCallback(
     (clientX: number, clientY: number) => {
@@ -114,27 +108,18 @@ export function WorkIndex({ onOpenCase }: WorkIndexProps) {
                       aria-hidden
                     />
                   ) : null}
-                  <span className="relative z-10">
-                    {option?.label ?? id}
-                    <span className="ml-1.5 tabular-nums opacity-60">
-                      {String(counts[id]).padStart(2, '0')}
-                    </span>
-                  </span>
+                  <span className="relative z-10">{option?.label ?? id}</span>
                 </button>
               )
             })}
           </div>
 
           <p className="label-mono hidden items-center gap-3 text-band-muted md:flex">
-            <span className="tabular-nums text-band">
-              {String(filtered.length).padStart(2, '0')}
-            </span>
-            {c.resultsLabel}
-            <span aria-hidden className="mx-1 h-3 w-px bg-hair-light" />
+            <span aria-hidden className="size-1.5 bg-crimson" />
             {c.hint}
           </p>
           <p role="status" className="sr-only">
-            {String(filtered.length).padStart(2, '0')} {c.resultsLabel}
+            {filtered.length} {c.resultsLabel}
           </p>
         </div>
 
@@ -211,37 +196,48 @@ export function WorkIndex({ onOpenCase }: WorkIndexProps) {
         ? createPortal(
             <FloatingPreview visible={fine && previewVisible} x={px} y={py}>
               {previewCase ? (
-                <div className="band-dark w-[320px] border border-hair-dark bg-obsidian p-5 text-band">
-                  <div className="label-mono flex items-center justify-between gap-3 text-band-muted">
-                    <span>{categoryLabels[previewCase.category][locale]}</span>
-                    <span className="tabular-nums">{previewCase.period[locale]}</span>
+                <div className="band-dark w-[320px] border border-hair-dark bg-obsidian text-band">
+                  <div className="relative aspect-[16/9] w-full overflow-hidden border-b border-hair-dark">
+                    <CaseCover
+                      key={previewCase.slug}
+                      item={previewCase}
+                      locale={locale}
+                      variant="thumb"
+                    />
                   </div>
 
-                  <p className="mt-5 font-display text-[1.7rem] font-medium leading-[1.02] tracking-[-0.035em] text-band">
-                    {previewCase.title[locale]}
-                  </p>
-                  <p className="mt-2 text-sm leading-snug text-band-muted">{previewCase.org[locale]}</p>
+                  <div className="p-5">
+                    <div className="label-mono flex items-center justify-between gap-3 text-band-muted">
+                      <span>{categoryLabels[previewCase.category][locale]}</span>
+                      <span className="tabular-nums">{previewCase.period[locale]}</span>
+                    </div>
 
-                  <div className="mt-5 h-px w-full bg-hair-dark" />
+                    <p className="mt-3 text-pretty font-display text-[1.7rem] font-medium leading-[1.14] tracking-[-0.035em] text-band">
+                      {previewCase.title[locale]}
+                    </p>
+                    <p className="mt-1.5 text-sm leading-snug text-band-muted">
+                      {previewCase.org[locale]}
+                    </p>
 
-                  <div className="mt-4 flex flex-wrap gap-x-3 gap-y-1.5">
-                    {previewCase.stack.slice(0, 4).map((tool) => (
-                      <span key={tool} className="label-mono text-band-muted">
-                        {tool}
+                    <div className="mt-4 flex flex-wrap gap-x-3 gap-y-1.5">
+                      {previewCase.stack.slice(0, 4).map((tool) => (
+                        <span key={tool} className="label-mono text-band-muted">
+                          {tool}
+                        </span>
+                      ))}
+                    </div>
+
+                    <div className="mt-4 flex flex-wrap items-center justify-between gap-x-3 gap-y-2 border-t border-hair-dark pt-4">
+                      {previewCase.nda ? (
+                        <span className="label-mono text-rust">{d.ndaTag}</span>
+                      ) : (
+                        <span className="label-mono text-band-muted">{d.publicTag}</span>
+                      )}
+                      <span className="label-mono flex items-center gap-2 text-band">
+                        {c.open}
+                        <ArrowUpRight aria-hidden className="size-3.5" strokeWidth={1.5} />
                       </span>
-                    ))}
-                  </div>
-
-                  <div className="mt-5 flex flex-wrap items-center justify-between gap-x-3 gap-y-2 border-t border-hair-dark pt-4">
-                    {previewCase.nda ? (
-                      <span className="label-mono text-rust">{d.ndaTag}</span>
-                    ) : (
-                      <span className="label-mono text-band-muted">{d.publicTag}</span>
-                    )}
-                    <span className="label-mono flex items-center gap-2 text-band">
-                      {c.open}
-                      <ArrowUpRight aria-hidden className="size-3.5" strokeWidth={1.5} />
-                    </span>
+                    </div>
                   </div>
                 </div>
               ) : null}

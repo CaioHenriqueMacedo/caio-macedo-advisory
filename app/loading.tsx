@@ -11,7 +11,7 @@ export default function Loading() {
         <span className="font-display text-sm font-semibold uppercase tracking-[-0.03em] text-ink-dark">
           Caio Henrique
         </span>
-        <span>Portfólio — 2026</span>
+        <span>Portfólio executivo</span>
       </div>
 
       <div className="relative z-10">
@@ -23,7 +23,7 @@ export default function Loading() {
       </div>
 
       <div className="label-mono relative z-10 flex items-center justify-between gap-6 text-muted-dark">
-        <span>Lins, São Paulo — BR</span>
+        <span>Caio Henrique da Silva Macedo</span>
         <span className="hidden md:inline">Next.js · Tailwind CSS · Framer Motion</span>
       </div>
     </div>

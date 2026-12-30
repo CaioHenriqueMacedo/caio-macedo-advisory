@@ -25,7 +25,7 @@ export function Hero({ started }: HeroProps) {
     >
       <div className="grain" aria-hidden />
 
-      <div className="relative z-10 flex flex-1 flex-col px-5 pt-24 md:px-10 md:pt-28 lg:px-14 lg:pt-32">
+      <div className="relative z-10 flex flex-1 flex-col px-5 pt-24 md:px-10 md:pt-28 lg:px-14 lg:pt-28">
         <div className="label-mono flex flex-wrap items-center justify-between gap-x-6 gap-y-2 border-b border-band pb-4 text-band-muted">
           <span>{c.metaLeft}</span>
           <span className="flex items-center gap-3 md:gap-5">
@@ -38,7 +38,7 @@ export function Hero({ started }: HeroProps) {
           </span>
         </div>
 
-        <div className="grid flex-1 grid-cols-12 gap-x-6 pb-10 pt-10 md:pb-12 md:pt-14 lg:pb-14 lg:pt-16">
+        <div className="grid flex-1 grid-cols-12 gap-x-6 pb-8 pt-10 md:pb-8 md:pt-12 lg:pb-8 lg:pt-10">
           <div className="col-span-12 md:col-span-8 xl:col-span-7">
             <motion.p
               initial={{ opacity: 0 }}
@@ -47,7 +47,7 @@ export function Hero({ started }: HeroProps) {
               className="label-mono flex items-start gap-3 text-band-muted"
             >
               <span aria-hidden className="mt-[0.42em] size-2 shrink-0 bg-crimson" />
-              <span className="max-w-[50ch]">{c.eyebrow}</span>
+              <span className="text-pretty">{c.eyebrow}</span>
             </motion.p>
 
             <CinemaMask
@@ -56,7 +56,7 @@ export function Hero({ started }: HeroProps) {
               delay={0.18}
               stagger={0.09}
               as="h1"
-              className="display-hero-statement mt-6 text-band md:mt-8"
+              className="display-hero-statement mt-6 text-band md:mt-7"
               lines={c.lines.map((line, index) =>
                 index === lastLine ? (
                   <span key={line} className="text-crimson">
@@ -72,7 +72,7 @@ export function Hero({ started }: HeroProps) {
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: started ? 1 : 0, y: started ? 0 : 16 }}
               transition={{ duration: 0.8, ease: EASE_PRIMARY, delay: started ? 0.65 : 0 }}
-              className="mt-8 max-w-[40ch] text-base leading-relaxed text-band-muted md:mt-10 md:text-lg"
+              className="mt-6 max-w-[46ch] text-pretty text-base leading-relaxed text-band-muted md:mt-8 md:text-lg"
             >
               {c.subtitle}
             </motion.p>
@@ -80,7 +80,7 @@ export function Hero({ started }: HeroProps) {
         </div>
       </div>
 
-      <div className="relative z-10 flex flex-col gap-6 border-t border-band px-5 pb-8 pt-8 md:px-10 lg:px-14">
+      <div className="relative z-10 flex flex-col gap-8 border-t border-band px-5 pb-8 pt-6 md:px-10 lg:px-14">
         <motion.div
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: started ? 1 : 0, y: started ? 0 : 16 }}

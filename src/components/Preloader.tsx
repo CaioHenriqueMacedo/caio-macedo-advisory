@@ -73,13 +73,12 @@ export function Preloader({ onDone }: PreloaderProps) {
       <div className="relative z-10 flex items-end justify-between gap-6">
         <div>
           <p className="label-mono text-muted-dark">{c.loading}</p>
-          <p className="display-hero mt-5 tabular-nums leading-[0.82] text-ink-dark">
+          <p className="display-hero mt-5 tabular-nums leading-[1] text-ink-dark">
             {String(count).padStart(3, '0')}
           </p>
         </div>
         <div className="hidden pb-2 text-right md:block">
-          <p className="label-mono text-muted-dark">{c.place}</p>
-          <span aria-hidden className="mt-4 ml-auto block size-2 bg-crimson" />
+          <span aria-hidden className="ml-auto block size-2 bg-crimson" />
         </div>
       </div>
 

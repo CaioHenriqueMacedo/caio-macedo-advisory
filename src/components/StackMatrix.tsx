@@ -33,7 +33,7 @@ export function StackMatrix() {
               className="grid grid-cols-12 gap-x-6 gap-y-5 border-t border-band py-8 last:border-b md:py-10"
             >
               <div className="col-span-12 md:col-span-3">
-                <h3 className="font-display text-2xl leading-[1.05] tracking-[-0.03em] text-band md:text-[1.7rem]">
+                <h3 className="overflow-visible text-pretty font-display text-2xl leading-[1.14] tracking-[-0.03em] text-band md:text-[1.7rem]">
                   {group.title[locale]}
                 </h3>
                 <p className="mt-3 max-w-[30ch] text-sm leading-relaxed text-band-muted">
