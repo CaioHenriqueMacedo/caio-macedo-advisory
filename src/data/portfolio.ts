@@ -40,8 +40,14 @@ export interface PortfolioCase {
 export const PROFILE = {
   name: 'Caio Henrique da Silva Macedo',
   shortName: 'Caio Henrique',
+  role: {
+    pt: 'Especialista em IA Aplicada, Automação de Processos, IA Preditiva e IA Estratégica para Negócios',
+    en: 'Specialist in Applied AI, Process Automation, Predictive AI and Strategic AI for Business',
+  },
   location: 'Lins, São Paulo, Brazil',
   email: 'caiohenriquemacedo01@gmail.com',
+  phone: '(14) 99863-7630',
+  phoneHref: 'tel:+5514998637630',
   linkedin: 'https://www.linkedin.com/in/caio-henrique-0a91b0291?trk=contact-info',
   github: 'https://github.com/CaioHenriqueMacedo',
 } as const
@@ -325,9 +331,9 @@ export const cases: PortfolioCase[] = [
     },
   },
   {
-    slug: 'fabio-cabelos',
-    title: { pt: 'Fábio Cabelos', en: 'Fábio Cabelos' },
-    org: { pt: 'Projeto de produto · Front-end & branding', en: 'Product project · Front-end & branding' },
+    slug: 'linktree',
+    title: { pt: 'Linktree', en: 'Linktree' },
+    org: { pt: 'Projeto de produto · Hub de links & branding', en: 'Product project · Link hub & branding' },
     period: { pt: '2025 – 2026', en: '2025 – 2026' },
     category: 'full-stack',
     role: {
@@ -335,38 +341,38 @@ export const cases: PortfolioCase[] = [
       en: 'Front-end, UI & Product Branding',
     },
     context: {
-      pt: 'Interface dark & gold · Produto físico e digital',
-      en: 'Dark & gold interface · Physical and digital product',
+      pt: 'Hub de links responsivo · Produto físico e digital',
+      en: 'Responsive link hub · Physical and digital product',
     },
     nda: false,
     summary: {
-      pt: 'Interface responsiva dark & gold, módulo de avaliação de clientes e sistema de rótulos para o Tônico Capilar.',
-      en: 'Responsive dark & gold interface, customer review module and a label system for the Tônico Capilar hair tonic.',
+      pt: 'Hub de links responsivo com módulo de avaliação de clientes e identidade visual aplicada ao rótulo do Tônico Capilar.',
+      en: 'Responsive link hub with a customer review module and a visual identity carried through to the Tônico Capilar label.',
     },
     body: [
       {
-        pt: 'Interface responsiva para o salão e sua linha de produtos, construída sobre uma direção visual dark & gold com tipografia editorial e leitura rápida no celular.',
-        en: 'A responsive interface for the salon and its product line, built on a dark & gold visual direction with editorial typography and quick reading on mobile.',
+        pt: 'Hub de links responsivo construído para concentrar canais, serviços e produtos em uma única página com leitura rápida no celular.',
+        en: 'A responsive link hub built to gather channels, services and products onto a single page that reads quickly on mobile.',
       },
       {
-        pt: 'Além do front-end, desenvolvi o módulo de avaliação de clientes e o sistema de rótulos do Tônico Capilar, levando a identidade visual consistente até o produto físico.',
-        en: 'Beyond the front end, I built the customer review module and the label system for Tônico Capilar, carrying a consistent visual identity through to the physical product.',
+        pt: 'Além do hub, desenvolvi o módulo de avaliação de clientes e o sistema de identidade visual e rótulo do Tônico Capilar, levando a marca consistente até o produto físico.',
+        en: 'Beyond the hub, I built the customer review module and the visual identity and label system for Tônico Capilar, carrying a consistent brand through to the physical product.',
       },
     ],
     deliverables: [
-      { pt: 'Direção visual dark & gold', en: 'Dark & gold visual direction' },
+      { pt: 'Hub de links responsivo', en: 'Responsive link hub' },
       { pt: 'Front-end responsivo', en: 'Responsive front end' },
       { pt: 'Módulo de avaliação de clientes', en: 'Customer review module' },
-      { pt: 'Sistema de rótulos do Tônico Capilar', en: 'Label system for Tônico Capilar' },
+      { pt: 'Identidade visual e rótulo do Tônico Capilar', en: 'Tônico Capilar visual identity and label' },
     ],
     stack: ['HTML', 'CSS', 'JavaScript', 'Figma', 'Branding'],
     blueprint: {
       nodes: [
-        { id: 'marca', col: 0, row: 0, label: { pt: 'Identidade dark & gold', en: 'Dark & gold identity' }, sub: { pt: 'Direção visual', en: 'Visual direction' } },
+        { id: 'marca', col: 0, row: 0, label: { pt: 'Identidade visual', en: 'Visual identity' }, sub: { pt: 'Direção de marca', en: 'Brand direction' } },
         { id: 'ui', col: 0, row: 1, label: { pt: 'Interface responsiva', en: 'Responsive interface' }, sub: { pt: 'Front-end', en: 'Front end' } },
-        { id: 'site', col: 1, row: 0, accent: true, label: { pt: 'Site do salão', en: 'Salon website' }, sub: { pt: 'HTML · CSS · JavaScript', en: 'HTML · CSS · JavaScript' } },
+        { id: 'site', col: 1, row: 0, accent: true, label: { pt: 'Hub de links', en: 'Link hub' }, sub: { pt: 'HTML · CSS · JavaScript', en: 'HTML · CSS · JavaScript' } },
         { id: 'avaliacoes', col: 1, row: 1, label: { pt: 'Módulo de avaliações', en: 'Review module' }, sub: { pt: 'Clientes', en: 'Customers' } },
-        { id: 'rotulos', col: 2, row: 1, label: { pt: 'Rótulos do Tônico Capilar', en: 'Tônico Capilar labels' }, sub: { pt: 'Sistema de rótulos', en: 'Label system' } },
+        { id: 'rotulos', col: 2, row: 1, label: { pt: 'Rótulo do Tônico Capilar', en: 'Tônico Capilar label' }, sub: { pt: 'Identidade visual', en: 'Visual identity' } },
       ],
       edges: [
         { from: 'marca', to: 'site' },
@@ -424,33 +430,81 @@ export const stackGroups: StackGroup[] = [
   },
 ]
 
-export interface Credential {
+export interface Education {
   kind: Localized
   title: Localized
-  org: string
-  year: Localized
+  org: Localized
+  status: Localized
 }
 
-export const credentials: Credential[] = [
+export const education: Education[] = [
   {
     kind: { pt: 'Pós-graduação', en: 'Postgraduate' },
     title: {
       pt: 'Inteligência Artificial para a Gestão Estratégica de Negócios',
       en: 'Artificial Intelligence for Strategic Business Management',
     },
-    org: 'UNINTER',
-    year: { pt: '2027', en: '2027' },
+    org: { pt: 'UNINTER', en: 'UNINTER' },
+    status: { pt: 'Em andamento · Prev. 2027', en: 'In progress · Expected 2027' },
   },
   {
     kind: { pt: 'Tecnólogo', en: 'Associate degree' },
-    title: { pt: 'Sistemas para a Internet', en: 'Internet Systems' },
-    org: 'Fatec Lins — Prof. Antonio Seabra',
-    year: { pt: 'fev/2026', en: 'Feb/2026' },
+    title: {
+      pt: 'Tecnologia em Sistemas para a Internet',
+      en: 'Technology in Internet Systems',
+    },
+    org: { pt: 'Fatec Lins — Prof. Antonio Seabra', en: 'Fatec Lins — Prof. Antonio Seabra' },
+    status: {
+      pt: 'Concluído · Colação 02/2026 · Diploma 05/2026',
+      en: 'Completed · Graduation 02/2026 · Diploma 05/2026',
+    },
   },
   {
-    kind: { pt: 'Congresso', en: 'Conference' },
-    title: { pt: 'VIII Congresso de Inovação e Tecnologia', en: 'VIII Congress on Innovation and Technology' },
-    org: 'Fatec Lins',
-    year: { pt: 'nov/2025', en: 'Nov/2025' },
+    kind: { pt: 'Ensino médio', en: 'High school' },
+    title: { pt: 'Ensino Médio Completo', en: 'Complete High School' },
+    org: { pt: 'ETL de Lins', en: 'ETL de Lins' },
+    status: { pt: 'Concluído', en: 'Completed' },
+  },
+]
+
+export interface Certificate {
+  title: Localized
+  org: Localized
+  workload: string
+  completed: Localized
+  codeLabel: Localized
+  code: string
+}
+
+export const certificates: Certificate[] = [
+  {
+    title: {
+      pt: 'Inteligência Artificial para Pequenas e Médias Empresas',
+      en: 'Artificial Intelligence for Small and Medium Enterprises',
+    },
+    org: {
+      pt: 'Fundação Bradesco / Escola Virtual (Microsoft)',
+      en: 'Fundação Bradesco / Escola Virtual (Microsoft)',
+    },
+    workload: '4h',
+    completed: { pt: 'Concluído em 03/03/2026', en: 'Completed on 03/03/2026' },
+    codeLabel: { pt: 'Cód.', en: 'Code' },
+    code: '5A6EF576-4EFC-475C-B1FB-FD9290D2EA1B',
+  },
+  {
+    title: { pt: 'Python', en: 'Python' },
+    org: { pt: 'Santander Open Academy', en: 'Santander Open Academy' },
+    workload: '8h',
+    completed: { pt: 'Concluído em 01/04/2025', en: 'Completed on 01/04/2025' },
+    codeLabel: { pt: 'Série', en: 'Series' },
+    code: 'OA-2025-0401000963274',
+  },
+  {
+    title: { pt: 'Inglês Intermediário', en: 'Intermediate English' },
+    org: { pt: 'Prime Cursos do Brasil (ABED)', en: 'Prime Cursos do Brasil (ABED)' },
+    workload: '50h',
+    completed: { pt: 'Concluído em 05/2025', en: 'Completed in 05/2025' },
+    codeLabel: { pt: 'Cód.', en: 'Code' },
+    code: '10091-16469415',
   },
 ]

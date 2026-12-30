@@ -1,13 +1,14 @@
 const pt = {
   meta: {
-    title: 'Caio Henrique da Silva Macedo — IA Aplicada, Automação de Processos & Desenvolvimento Web',
+    title:
+      'Caio Henrique da Silva Macedo — IA Aplicada, Automação de Processos, IA Preditiva & IA Estratégica',
     description:
-      'Portfólio de Caio Henrique da Silva Macedo — IA aplicada, automação de processos com Google AppSheet e desenvolvimento e design web sob medida. Lins, São Paulo.',
+      'Portfólio executivo de Caio Henrique da Silva Macedo — IA aplicada, IA preditiva, automação de processos e arquitetura web para negócios. Lins, São Paulo.',
   },
   a11y: {
     skip: 'Pular para o conteúdo',
     main: 'Conteúdo principal',
-    openMenu: 'Abrir índice rápido',
+    openMenu: 'Abrir busca rápida',
   },
   cursor: {
     open: 'Abrir',
@@ -20,10 +21,9 @@ const pt = {
   },
   header: {
     wordmark: 'Caio Henrique',
-    tagline: 'IA Aplicada · Automação de Processos · Web',
+    tagline: 'IA Aplicada · Automação de Processos · IA Preditiva',
     navLabel: 'Seções do portfólio',
-    indexLabel: 'Índice',
-    openIndexAria: 'Abrir índice rápido (⌘K)',
+    openIndexAria: 'Abrir busca rápida',
     languageLabel: 'Idioma',
     langPT: 'PT',
     langEN: 'EN',
@@ -34,7 +34,7 @@ const pt = {
       { href: '#ia-estrategica', id: 'ia-estrategica', label: 'IA Estratégica' },
       { href: '#servicos', id: 'servicos', label: 'Serviços' },
       { href: '#projetos', id: 'projetos', label: 'Projetos' },
-      { href: '#stack', id: 'stack', label: 'Stack' },
+      { href: '#formacao', id: 'formacao', label: 'Formação' },
       { href: '#contato', id: 'contato', label: 'Contato' },
     ],
   },
@@ -47,7 +47,7 @@ const pt = {
     subtitle:
       'Pós-graduando em IA para Gestão Estratégica (UNINTER). Automação operacional, leitura preditiva e arquitetura web em Lins/SP.',
     ctaPrimary: 'Entre em contato',
-    ctaSecondary: 'Ver projetos',
+    ctaSecondary: 'Explorar trabalhos',
     portraitAlt:
       'Retrato em preto e branco de Caio Henrique em longa exposição, cercado pelo movimento desfocado de pessoas ao redor',
     status: ['Lins, SP — BR', 'Remoto & híbrido', 'Disponível para projetos corporativos'],
@@ -55,10 +55,11 @@ const pt = {
   strategic: {
     tag: 'Filosofia & IA Estratégica',
     lines: ['Negócios são complexos.', 'Sua arquitetura de', 'tecnologia não deve ser.'],
-    lead: [
-      'IA aplicada só gera valor quando nasce de uma decisão de negócio — não de uma ferramenta.',
-      'Mapeio custo, tempo e risco na operação — e desenho a arquitetura que resolve isso com dados confiáveis.',
-    ],
+    lead:
+      'IA aplicada só gera valor quando nasce de uma decisão de negócio. Mapeio custo, tempo e risco na operação — e desenho a arquitetura que resolve isso com dados confiáveis.',
+    degreeLabel: 'Pós-graduação em andamento',
+    degreeTitle: 'IA para a Gestão Estratégica de Negócios',
+    degreeMeta: 'UNINTER · Prev. 2027',
     pillarsLabel: 'Como isso se traduz em arquitetura',
     pillars: [
       {
@@ -66,16 +67,25 @@ const pt = {
         body: 'Processo, custos e decisões críticas mapeados antes de qualquer escolha tecnológica.',
       },
       {
-        title: 'Lakehouse como fundação',
-        body: 'Ingestão, transformação e governança em Delta Lake: uma única fonte de verdade para BI e IA.',
+        title: 'IA preditiva & prevenção',
+        body: 'Indicadores que antecipam gargalos, desvios e cenários antes que virem custo.',
       },
       {
-        title: 'Eficiência que permanece',
+        title: 'Automação que permanece',
         body: 'Rotinas e relatórios automatizados liberam a equipe para o que exige julgamento.',
       },
     ],
     marqueeLabel: 'Domínios e princípios',
-    marquee: ['Architecture', 'Lakehouse', 'Automation', 'Applied AI', 'Data Governance'],
+    marquee: [
+      'IA Estratégica',
+      'IA Preditiva',
+      'Automação de Processos',
+      'Governança de Dados',
+      'Arquitetura Web',
+      'Gestão Executiva',
+      'Análise de Riscos',
+      'Eficiência Operacional',
+    ],
   },
   services: {
     tag: 'Soluções & Serviços',
@@ -94,7 +104,7 @@ const pt = {
         body: 'Ingestão, transformação e governança para leitura executiva.',
         image: '/images/services/data-pipelines.jpg',
         alt: 'Corredor de data center em preto e branco com trilhas de luz e pequenos LEDs vermelhos',
-        tag: 'Lakehouse · Delta Lake',
+        tag: 'Ingestão · Governança',
       },
       {
         title: 'Automação Operacional',
@@ -109,6 +119,13 @@ const pt = {
         image: '/images/services/fullstack.jpg',
         alt: 'Teclado em preto e branco com uma tecla vermelha em destaque diante de uma tela desfocada',
         tag: 'Web · APIs',
+      },
+      {
+        title: 'IA Preditiva & Gestão de Riscos',
+        body: 'Antecipação de gargalos, cenários e desvios operacionais com leitura preditiva.',
+        image: '/images/services/predictive-risk.png',
+        alt: 'Peças de dominó em preto e branco com uma única peça vermelha em destaque sobre um fio vermelho',
+        tag: 'Previsibilidade · Decisão',
       },
     ],
     carouselLabel: 'Soluções e serviços — carrossel horizontal',
@@ -175,16 +192,26 @@ const pt = {
     lead: 'Ferramentas que uso com frequência, organizadas por camada do trabalho.',
     note: 'A proficiência varia por ferramenta e fica evidente nos dossiês — sem barras de progresso.',
   },
-  contact: {
-    label: 'Formação & contato',
-    title: ['Formação', 'e contato.'],
-    credTitle: 'Formação & credenciais',
+  credentials: {
+    label: 'Formação & certificados',
+    title: ['Formação,', 'certificados.'],
+    lead: 'Formações acadêmicas e certificações exibidas por escrito, com instituição, carga horária e código de validação.',
+    educationTitle: 'Formações',
+    certificatesTitle: 'Certificados',
     languagesLabel: 'Idiomas',
     languagesValue: 'Português (nativo) · Inglês (intermediário)',
-    inviteTitle: 'Vamos construir o próximo sistema?',
-    inviteBody:
-      'Aberto a oportunidades remotas, híbridas e projetos corporativos em dados, automação e desenvolvimento full-stack.',
+  },
+  contact: {
+    label: 'Contato',
+    title: ['Entre em', 'contato.'],
+    lead: 'Aberto a projetos corporativos, consultorias e posições remotas ou híbridas.',
+    directLabel: 'Canais diretos',
+    baseLabel: 'Base',
+    baseValue: 'Lins, São Paulo — BR · Remoto & híbrido',
+    languagesLabel: 'Idiomas',
+    languagesValue: 'Português (nativo) · Inglês (intermediário)',
     emailLabel: 'E-mail',
+    phoneLabel: 'Telefone',
     copy: 'Copiar',
     copied: 'Copiado',
     copyError: 'Não foi possível copiar',
@@ -227,14 +254,15 @@ const pt = {
     topAria: 'Voltar ao topo da página',
   },
   palette: {
-    title: 'Índice rápido',
-    placeholder: 'Buscar seção, caso ou ação',
+    title: 'Busca rápida',
+    placeholder: 'Buscar seção, projeto ou credencial',
     sectionsTitle: 'Seções',
-    casesTitle: 'Casos',
+    casesTitle: 'Projetos',
+    credentialsTitle: 'Credenciais',
     actionsTitle: 'Ações',
     empty: 'Nada encontrado para essa busca.',
     hint: '↑ ↓ navegar · Enter abrir · Esc fechar',
-    closeAria: 'Fechar índice rápido',
+    closeAria: 'Fechar busca rápida',
     actions: {
       language: 'Alternar idioma (PT / EN)',
       summary: 'Baixar resumo executivo (.txt)',
@@ -251,14 +279,15 @@ const pt = {
 
 const en: typeof pt = {
   meta: {
-    title: 'Caio Henrique da Silva Macedo — Applied AI, Process Automation & Web Development',
+    title:
+      'Caio Henrique da Silva Macedo — Applied AI, Process Automation, Predictive AI & Strategic AI',
     description:
-      'Portfolio of Caio Henrique da Silva Macedo — applied AI, process automation with Google AppSheet and bespoke web development and design. Lins, São Paulo, Brazil.',
+      'Executive portfolio of Caio Henrique da Silva Macedo — applied AI, predictive AI, process automation and web architecture for business. Lins, São Paulo, Brazil.',
   },
   a11y: {
     skip: 'Skip to content',
     main: 'Main content',
-    openMenu: 'Open quick index',
+    openMenu: 'Open quick search',
   },
   cursor: {
     open: 'Open',
@@ -271,10 +300,9 @@ const en: typeof pt = {
   },
   header: {
     wordmark: 'Caio Henrique',
-    tagline: 'Applied AI · Process Automation · Web',
+    tagline: 'Applied AI · Process Automation · Predictive AI',
     navLabel: 'Portfolio sections',
-    indexLabel: 'Index',
-    openIndexAria: 'Open quick index (⌘K)',
+    openIndexAria: 'Open quick search',
     languageLabel: 'Language',
     langPT: 'PT',
     langEN: 'EN',
@@ -285,7 +313,7 @@ const en: typeof pt = {
       { href: '#ia-estrategica', id: 'ia-estrategica', label: 'Strategic AI' },
       { href: '#servicos', id: 'servicos', label: 'Services' },
       { href: '#projetos', id: 'projetos', label: 'Projects' },
-      { href: '#stack', id: 'stack', label: 'Stack' },
+      { href: '#formacao', id: 'formacao', label: 'Credentials' },
       { href: '#contato', id: 'contato', label: 'Contact' },
     ],
   },
@@ -298,7 +326,7 @@ const en: typeof pt = {
     subtitle:
       'Postgraduate in AI for Strategic Management (UNINTER). Operational automation, predictive insights, and web architecture in Lins/SP.',
     ctaPrimary: 'Contact',
-    ctaSecondary: 'View projects',
+    ctaSecondary: 'Explore work',
     portraitAlt:
       'Black-and-white long-exposure portrait of Caio Henrique surrounded by the blurred motion of people passing by',
     status: ['Lins, SP — BR', 'Remote & hybrid', 'Available for corporate projects'],
@@ -306,10 +334,11 @@ const en: typeof pt = {
   strategic: {
     tag: 'Philosophy & Strategic AI',
     lines: ['Business is complex.', 'Your technology', "architecture shouldn't be."],
-    lead: [
-      'Applied AI only creates value when it starts from a business decision — not a tool.',
-      'I map cost, time and risk in the operation — and design the architecture that solves it with trustworthy data.',
-    ],
+    lead:
+      'Applied AI only creates value when it starts from a business decision. I map cost, time and risk in the operation — and design the architecture that solves it with trustworthy data.',
+    degreeLabel: 'Ongoing postgraduate degree',
+    degreeTitle: 'AI for Strategic Business Management',
+    degreeMeta: 'UNINTER · Expected 2027',
     pillarsLabel: 'How that translates into architecture',
     pillars: [
       {
@@ -317,16 +346,25 @@ const en: typeof pt = {
         body: 'Process, costs and critical decisions mapped before any technology choice.',
       },
       {
-        title: 'Lakehouse as the foundation',
-        body: 'Ingestion, transformation and governance in Delta Lake: one source of truth for BI and AI.',
+        title: 'Predictive AI & prevention',
+        body: 'Indicators that anticipate bottlenecks, drift and scenarios before they become cost.',
       },
       {
-        title: 'Efficiency that stays',
+        title: 'Automation that remains',
         body: 'Automated routines and reports free the team for work that takes judgement.',
       },
     ],
     marqueeLabel: 'Domains and principles',
-    marquee: ['Architecture', 'Lakehouse', 'Automation', 'Applied AI', 'Data Governance'],
+    marquee: [
+      'Strategic AI',
+      'Predictive AI',
+      'Process Automation',
+      'Data Governance',
+      'Web Architecture',
+      'Executive Management',
+      'Risk Analysis',
+      'Operational Efficiency',
+    ],
   },
   services: {
     tag: 'Solutions & Services',
@@ -345,7 +383,7 @@ const en: typeof pt = {
         body: 'Ingestion, transformation and governance for executive reading.',
         image: '/images/services/data-pipelines.jpg',
         alt: 'Black-and-white data centre corridor with light trails and small red LEDs',
-        tag: 'Lakehouse · Delta Lake',
+        tag: 'Ingestion · Governance',
       },
       {
         title: 'Operational Automation',
@@ -360,6 +398,13 @@ const en: typeof pt = {
         image: '/images/services/fullstack.jpg',
         alt: 'Black-and-white keyboard with a single red key in front of a blurred screen',
         tag: 'Web · APIs',
+      },
+      {
+        title: 'Predictive AI & Risk Management',
+        body: 'Anticipating bottlenecks, scenarios and operational drift with predictive reading.',
+        image: '/images/services/predictive-risk.png',
+        alt: 'Black-and-white domino blocks with a single red piece highlighted along a red thread',
+        tag: 'Predictive · Decision',
       },
     ],
     carouselLabel: 'Solutions and services — horizontal carousel',
@@ -426,16 +471,26 @@ const en: typeof pt = {
     lead: 'Tools I use regularly, organised by layer of the work.',
     note: 'Proficiency varies by tool and is demonstrated in the dossiers — no progress bars.',
   },
-  contact: {
-    label: 'Credentials & contact',
-    title: ['Credentials', '& contact.'],
-    credTitle: 'Education & credentials',
+  credentials: {
+    label: 'Education & certificates',
+    title: ['Education,', 'certificates.'],
+    lead: 'Academic credentials and certifications shown in full, with institution, workload and verification code.',
+    educationTitle: 'Education',
+    certificatesTitle: 'Certificates',
     languagesLabel: 'Languages',
     languagesValue: 'Portuguese (native) · English (intermediate)',
-    inviteTitle: 'Shall we build the next system?',
-    inviteBody:
-      'Open to remote and hybrid roles and corporate projects in data, automation and full-stack development.',
+  },
+  contact: {
+    label: 'Contact',
+    title: ['Get in', 'touch.'],
+    lead: 'Open to corporate projects, consulting and remote or hybrid positions.',
+    directLabel: 'Direct channels',
+    baseLabel: 'Base',
+    baseValue: 'Lins, São Paulo — BR · Remote & hybrid',
+    languagesLabel: 'Languages',
+    languagesValue: 'Portuguese (native) · English (intermediate)',
     emailLabel: 'Email',
+    phoneLabel: 'Phone',
     copy: 'Copy',
     copied: 'Copied',
     copyError: 'Could not copy',
@@ -478,14 +533,15 @@ const en: typeof pt = {
     topAria: 'Back to top of page',
   },
   palette: {
-    title: 'Quick index',
-    placeholder: 'Search sections, cases or actions',
+    title: 'Quick search',
+    placeholder: 'Search sections, projects or credentials',
     sectionsTitle: 'Sections',
-    casesTitle: 'Cases',
+    casesTitle: 'Projects',
+    credentialsTitle: 'Credentials',
     actionsTitle: 'Actions',
     empty: 'Nothing matches that search.',
     hint: '↑ ↓ navigate · Enter open · Esc close',
-    closeAria: 'Close quick index',
+    closeAria: 'Close quick search',
     actions: {
       language: 'Switch language (PT / EN)',
       summary: 'Download executive summary (.txt)',

@@ -1,6 +1,7 @@
 import { ImageResponse } from 'next/og'
 
-export const alt = 'Caio Henrique da Silva Macedo — IA Aplicada, Automação de Processos & Desenvolvimento Web'
+export const alt =
+  'Caio Henrique da Silva Macedo — IA Aplicada, Automação de Processos, IA Preditiva & IA Estratégica'
 export const size = { width: 1200, height: 630 }
 export const contentType = 'image/png'
 
@@ -115,7 +116,7 @@ export default async function OpengraphImage() {
               color: '#9A9AA2',
             }}
           >
-            IA APLICADA · AUTOMAÇÃO DE PROCESSOS · DESENVOLVIMENTO &amp; DESIGN WEB
+            IA APLICADA · AUTOMAÇÃO DE PROCESSOS · IA PREDITIVA · IA ESTRATÉGICA
           </span>
         </div>
 

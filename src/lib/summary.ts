@@ -1,5 +1,12 @@
 import { copy } from '@/src/data/copy'
-import { PROFILE, cases, categoryLabels, credentials, stackGroups } from '@/src/data/portfolio'
+import {
+  PROFILE,
+  cases,
+  categoryLabels,
+  certificates,
+  education,
+  stackGroups,
+} from '@/src/data/portfolio'
 import type { Locale } from '@/src/lib/i18n'
 import { tx } from '@/src/lib/i18n'
 
@@ -16,9 +23,11 @@ export function buildExecutiveSummary(locale: Locale): string {
   const lines: string[] = []
 
   lines.push('CAIO HENRIQUE DA SILVA MACEDO')
+  lines.push(PROFILE.role[locale])
   lines.push(isPt ? 'IA Aplicada · Automação de Processos · Web sob medida' : 'Applied AI · Process Automation · Bespoke Web')
   lines.push(isPt ? 'Lins, São Paulo — Brasil · Remoto, híbrido e projetos corporativos' : 'Lins, São Paulo — Brazil · Remote, hybrid and corporate projects')
   lines.push(`E-mail: ${PROFILE.email}`)
+  lines.push(`Telefone: ${PROFILE.phone}`)
   lines.push(`LinkedIn: ${PROFILE.linkedin}`)
   lines.push(`GitHub: ${PROFILE.github}`)
   lines.push('')
@@ -29,10 +38,8 @@ export function buildExecutiveSummary(locale: Locale): string {
 
   lines.push(isPt ? 'FILOSOFIA & IA ESTRATÉGICA' : 'PHILOSOPHY & STRATEGIC AI')
   lines.push(SUB)
-  c.strategic.lead.forEach((paragraph) => {
-    lines.push(paragraph)
-    lines.push('')
-  })
+  lines.push(c.strategic.lead)
+  lines.push('')
   c.strategic.pillars.forEach((pillar) => {
     lines.push(`- ${pillar.title}`)
     lines.push(`    ${pillar.body}`)
@@ -69,10 +76,18 @@ export function buildExecutiveSummary(locale: Locale): string {
     lines.push('')
   })
 
-  lines.push(isPt ? 'FORMAÇÃO & CREDENCIAIS' : 'EDUCATION & CREDENTIALS')
+  lines.push(isPt ? 'FORMAÇÕES' : 'EDUCATION')
   lines.push(SUB)
-  credentials.forEach((credential) => {
-    lines.push(`- ${tx(credential.title, locale)} — ${credential.org} (${tx(credential.kind, locale)}, ${tx(credential.year, locale)})`)
+  education.forEach((item) => {
+    lines.push(`- ${tx(item.title, locale)} — ${tx(item.org, locale)} (${tx(item.status, locale)})`)
+  })
+  lines.push('')
+  lines.push(isPt ? 'CERTIFICADOS' : 'CERTIFICATES')
+  lines.push(SUB)
+  certificates.forEach((item) => {
+    lines.push(
+      `- ${tx(item.title, locale)} — ${tx(item.org, locale)} · ${item.workload} · ${tx(item.completed, locale)} · ${tx(item.codeLabel, locale)} ${item.code}`,
+    )
   })
   lines.push(`- ${c.contact.languagesLabel}: ${c.contact.languagesValue}`)
   lines.push('')

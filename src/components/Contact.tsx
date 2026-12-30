@@ -3,7 +3,7 @@
 import { ArrowUpRight, Check, Copy, Mail } from 'lucide-react'
 import { useRef, useState, type ChangeEvent, type FormEvent, type RefObject } from 'react'
 import { copy } from '@/src/data/copy'
-import { PROFILE, credentials } from '@/src/data/portfolio'
+import { PROFILE } from '@/src/data/portfolio'
 import { copyText } from '@/src/lib/export'
 import { useLocale } from './LocaleProvider'
 import { SectionHeading } from './SectionHeading'
@@ -102,67 +102,49 @@ export function Contact() {
   return (
     <section id="contato" data-band="light" className="band-light relative">
       <div className="relative z-10 px-5 py-24 md:px-10 md:py-36 lg:px-14 lg:py-44">
-        <SectionHeading label={c.label} lines={c.title} />
+        <SectionHeading label={c.label} lines={c.title} lead={c.lead} />
 
-        <div className="mt-12 grid grid-cols-12 gap-x-6 gap-y-16 md:mt-16">
-          <div className="col-span-12 lg:col-span-5">
-            <h3 className="label-mono border-b border-band pb-4 text-band-muted">{c.credTitle}</h3>
+        <div className="mt-12 grid grid-cols-1 gap-12 md:mt-16 lg:grid-cols-12 lg:gap-12">
+          <div className="lg:col-span-5">
+            <h3 className="label-mono border-b border-band pb-4 text-band-muted">{c.directLabel}</h3>
             <ol>
-              {credentials.map((credential) => (
-                <li key={credential.title.pt} className="border-b border-band py-5">
-                  <div className="label-mono flex items-center justify-between gap-4 text-band-muted">
-                    <span>{credential.kind[locale]}</span>
-                    <span className="tabular-nums">{credential.year[locale]}</span>
-                  </div>
-                  <p className="mt-2 font-display text-xl leading-[1.1] tracking-[-0.02em] text-band">
-                    {credential.title[locale]}
-                  </p>
-                  <p className="mt-1.5 text-sm text-band-muted">{credential.org}</p>
-                </li>
-              ))}
-              <li className="py-5">
-                <p className="label-mono text-band-muted">{c.languagesLabel}</p>
-                <p className="mt-2 text-base text-band">{c.languagesValue}</p>
+              <li className="border-b border-band py-6">
+                <p className="label-mono text-band-muted">{c.emailLabel}</p>
+                <div className="mt-3 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+                  <a
+                    href={`mailto:${PROFILE.email}`}
+                    className="break-all font-display text-[1.1rem] leading-tight tracking-[-0.02em] text-band underline decoration-[var(--band-border)] decoration-1 underline-offset-[6px] transition-colors duration-300 hover:decoration-[var(--band-ink)] sm:text-[1.2rem]"
+                  >
+                    {PROFILE.email}
+                  </a>
+                  <button type="button" onClick={handleCopyEmail} className="btn btn-hairline shrink-0">
+                    {emailState === 'copied' ? (
+                      <Check aria-hidden className="size-4 text-rust" strokeWidth={1.5} />
+                    ) : (
+                      <Copy aria-hidden className="size-4" strokeWidth={1.5} />
+                    )}
+                    {emailState === 'copied' ? c.copied : c.copy}
+                  </button>
+                </div>
+                <p role="status" aria-live="polite" className="label-mono mt-3 min-h-4 text-band-muted">
+                  {emailState === 'copied'
+                    ? full.status.emailCopied
+                    : emailState === 'error'
+                      ? full.status.emailCopyError
+                      : ''}
+                </p>
               </li>
-            </ol>
-          </div>
 
-          <div className="col-span-12 lg:col-span-6 lg:col-start-7">
-            <h3 className="font-display text-[1.9rem] font-medium leading-[1.05] tracking-[-0.035em] text-band md:text-[2.4rem]">
-              {c.inviteTitle}
-            </h3>
-            <p className="mt-4 max-w-[52ch] text-base leading-relaxed text-band-muted md:text-lg">
-              {c.inviteBody}
-            </p>
-
-            <div className="mt-8 border-y border-band py-5">
-              <p className="label-mono text-band-muted">{c.emailLabel}</p>
-              <div className="mt-3 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+              <li className="border-b border-band py-6">
+                <p className="label-mono text-band-muted">{c.phoneLabel}</p>
                 <a
-                  href={`mailto:${PROFILE.email}`}
-                  className="break-all font-display text-[1.3rem] leading-tight tracking-[-0.025em] text-band underline decoration-[var(--band-border)] decoration-1 underline-offset-[6px] transition-colors duration-300 hover:decoration-[var(--band-ink)] sm:text-[1.5rem]"
+                  href={PROFILE.phoneHref}
+                  className="mt-3 inline-block font-display text-[1.3rem] leading-tight tracking-[-0.025em] text-band underline decoration-[var(--band-border)] decoration-1 underline-offset-[6px] transition-colors duration-300 hover:decoration-[var(--band-ink)] sm:text-[1.4rem]"
                 >
-                  {PROFILE.email}
+                  {PROFILE.phone}
                 </a>
-                <button type="button" onClick={handleCopyEmail} className="btn btn-hairline shrink-0">
-                  {emailState === 'copied' ? (
-                    <Check aria-hidden className="size-4 text-rust" strokeWidth={1.5} />
-                  ) : (
-                    <Copy aria-hidden className="size-4" strokeWidth={1.5} />
-                  )}
-                  {emailState === 'copied' ? c.copied : c.copy}
-                </button>
-              </div>
-              <p role="status" aria-live="polite" className="label-mono mt-3 min-h-4 text-band-muted">
-                {emailState === 'copied'
-                  ? full.status.emailCopied
-                  : emailState === 'error'
-                    ? full.status.emailCopyError
-                    : ''}
-              </p>
-            </div>
+              </li>
 
-            <ul>
               {socials.map((link) => (
                 <li key={link.label} className="border-b border-band">
                   <a
@@ -180,12 +162,23 @@ export function Contact() {
                   </a>
                 </li>
               ))}
-            </ul>
 
-            <form noValidate onSubmit={handleSubmit} className="mt-12" aria-labelledby="contact-form-title">
-              <h4 id="contact-form-title" className="label-mono border-b border-band pb-4 text-band">
+              <li className="border-b border-band py-6">
+                <p className="label-mono text-band-muted">{c.baseLabel}</p>
+                <p className="mt-2 text-base text-band">{c.baseValue}</p>
+              </li>
+              <li className="py-6">
+                <p className="label-mono text-band-muted">{c.languagesLabel}</p>
+                <p className="mt-2 text-base text-band">{c.languagesValue}</p>
+              </li>
+            </ol>
+          </div>
+
+          <div className="lg:col-span-6 lg:col-start-7">
+            <form noValidate onSubmit={handleSubmit} aria-labelledby="contact-form-title">
+              <h3 id="contact-form-title" className="label-mono border-b border-band pb-4 text-band">
                 {c.formTitle}
-              </h4>
+              </h3>
 
               <div className="mt-6 grid grid-cols-1 gap-x-6 gap-y-8 sm:grid-cols-2">
                 <div>

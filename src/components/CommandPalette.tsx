@@ -11,7 +11,7 @@ import {
   type KeyboardEvent as ReactKeyboardEvent,
 } from 'react'
 import { copy } from '@/src/data/copy'
-import { PROFILE, cases, categoryLabels } from '@/src/data/portfolio'
+import { PROFILE, cases, categoryLabels, certificates, education } from '@/src/data/portfolio'
 import { cn } from '@/lib/utils'
 import { useLocale } from './LocaleProvider'
 import { EASE_PRIMARY } from './MotionPrimitives'
@@ -25,7 +25,7 @@ interface CommandPaletteProps {
   onCopyEmail: () => Promise<boolean>
 }
 
-type GroupId = 'sections' | 'cases' | 'actions'
+type GroupId = 'sections' | 'cases' | 'credentials' | 'actions'
 
 interface PaletteEntry {
   id: string
@@ -88,6 +88,23 @@ export function CommandPalette({
       run: () => onOpenCase(item.slug),
     }))
 
+    const credentialEntries: PaletteEntry[] = [
+      ...education.map((item) => ({
+        id: `education-${item.kind.pt}`,
+        group: 'credentials' as const,
+        label: item.title[locale],
+        meta: item.org[locale],
+        run: () => goToSection('formacao'),
+      })),
+      ...certificates.map((item) => ({
+        id: `certificate-${item.title.pt}`,
+        group: 'credentials' as const,
+        label: item.title[locale],
+        meta: item.org[locale],
+        run: () => goToSection('formacao'),
+      })),
+    ]
+
     const actions: PaletteEntry[] = [
       {
         id: 'action-language',
@@ -133,7 +150,7 @@ export function CommandPalette({
       },
     ]
 
-    return [...sections, ...caseEntries, ...actions]
+    return [...sections, ...caseEntries, ...credentialEntries, ...actions]
   }, [c, locale, nav, onClose, onCopyEmail, onDownloadSummary, onOpenCase, onToggleLocale, status])
 
   const normalizedQuery = normalize(query.trim())
@@ -215,7 +232,13 @@ export function CommandPalette({
   }
 
   const groupTitle = (group: GroupId) =>
-    group === 'sections' ? c.sectionsTitle : group === 'cases' ? c.casesTitle : c.actionsTitle
+    group === 'sections'
+      ? c.sectionsTitle
+      : group === 'cases'
+        ? c.casesTitle
+        : group === 'credentials'
+          ? c.credentialsTitle
+          : c.actionsTitle
 
   let lastGroup: GroupId | null = null
 
