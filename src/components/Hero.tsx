@@ -30,9 +30,9 @@ export function Hero({ started }: HeroProps) {
       <div className="relative z-10 flex flex-1 flex-col px-5 pt-24 md:px-10 md:pt-28 lg:px-14 lg:pt-28">
         <div className="label-mono flex flex-wrap items-center justify-between gap-x-6 gap-y-2 border-b border-band pb-4 text-band-muted">
           <span>{c.metaLeft}</span>
-          <span className="flex items-center gap-3 md:gap-5">
+          <span className="flex items-center gap-3 text-band md:gap-5">
             <span className="hidden sm:inline">{c.metaRight}</span>
-            <span aria-hidden className="hidden h-3 w-px bg-hair-dark sm:inline-block" />
+            <span aria-hidden className="hidden h-3 w-px bg-ink-dark/40 sm:inline-block" />
             <span className="flex items-center gap-2">
               <span className="hidden md:inline">{c.clockLabel}</span>
               <Clock className="text-band" />
@@ -142,6 +142,13 @@ export function Hero({ started }: HeroProps) {
           className="select-none object-cover object-center"
         />
       </div>
+
+      {/* Top scrim: keeps the location/clock readout legible over the bright
+          areas of the portrait without touching the content above it. */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-x-0 top-0 z-[1] h-40 bg-gradient-to-b from-obsidian from-50% via-obsidian/85 via-75% to-transparent"
+      />
     </section>
   )
 }
