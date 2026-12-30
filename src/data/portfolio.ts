@@ -23,10 +23,15 @@ export interface Blueprint {
 
 export type CoverMark = 'databricks' | 'linktree' | 'openai'
 export type CoverGlyph = 'route' | 'book' | 'phone' | 'people'
+/** Code-drawn editorial cover used when the case has no photograph. */
+export type CoverPreview = 'sentinel'
+export type CaseLinkKey = 'demo' | 'github'
 
 export interface CaseCoverMeta {
   /** Production slot: replace `public/images/cases/<slug>.jpg` to swap the cover photo. */
-  image: string
+  image?: string
+  /** Code-drawn backdrop layered under the cover typography. */
+  preview?: CoverPreview
   /** Recognisable technology mark rendered over the photo. */
   mark?: CoverMark
   /** Minimal glyph for editorial covers without a third-party mark. */
@@ -53,6 +58,10 @@ export interface PortfolioCase {
   blueprint: Blueprint
   /** Live demonstration, when the project is public. */
   demo?: string
+  /** Public source repository, when available. */
+  github?: string
+  /** Public link slots kept visible in the dossier before URLs are supplied. */
+  pendingLinks?: CaseLinkKey[]
   cover: CaseCoverMeta
 }
 
@@ -501,6 +510,115 @@ export const cases: PortfolioCase[] = [
         { from: 'ui', to: 'avaliacoes' },
         { from: 'site', to: 'avaliacoes' },
         { from: 'avaliacoes', to: 'rotulos' },
+      ],
+    },
+  },
+  {
+    slug: 'sentinelai',
+    title: { pt: 'SentinelAI', en: 'SentinelAI' },
+    org: { pt: 'Console de referência client-side', en: 'Client-side reference console' },
+    period: { pt: '2026', en: '2026' },
+    category: 'dados-ia',
+    role: {
+      pt: 'Concepção, arquitetura e desenvolvimento',
+      en: 'Concept, architecture and development',
+    },
+    context: {
+      pt: 'IA Aplicada · AI Firewall & Governança LLM',
+      en: 'Applied AI · LLM Firewall & Governance',
+    },
+    nda: false,
+    summary: {
+      pt: 'Console de referência client-side para inspeção pré e pós-LLM, combinando detecção de prompt injection, redação de PII e segredos, verificação de grounding (RAG), Red Team automatizado e trilha forense encadeada por SHA-256.',
+      en: 'Browser-only reference console for pre- and post-LLM inspection, combining prompt-injection detection, PII and secret redaction, RAG grounding verification, automated red teaming, and a SHA-256 hash-chained audit log.',
+    },
+    body: [
+      {
+        pt: 'SentinelAI é um console de referência que roda inteiramente no navegador e inspeciona o tráfego de uma aplicação LLM antes e depois do modelo. O Pre-LLM Guardrail Engine atua em três camadas: detecção de prompt injection e jailbreak; redação de PII e segredos (CPF validado, e-mail, telefone, cartão, JWT, sk-…, AIza… e ghp_…); e política com FinOps (Strict, Balanced e Audit-Only), com decisões explícitas ALLOWED, REDACTED e BLOCKED e cálculo de economia em tokens e dólares a US$ 5 por 1M de tokens.',
+        en: 'SentinelAI is a reference console that runs entirely in the browser and inspects an LLM application’s traffic before and after the model. The Pre-LLM Guardrail Engine works in three layers: prompt-injection and jailbreak detection; PII and secret redaction (validated CPF, email, phone, card, JWT, sk-…, AIza… and ghp_…); and policy with FinOps (Strict, Balanced and Audit-Only), with explicit ALLOWED, REDACTED and BLOCKED decisions and token and dollar savings calculated at US$ 5 per 1M tokens.',
+      },
+      {
+        pt: 'O LLM Gateway oferece modo Sandbox sem configuração e modo Live API opcional, com endpoint compatível com OpenAI e chave de API de sessão protegida via Web Crypto AES-GCM. Depois do modelo, o Post-LLM Grounding Check cruza números, datas e termos com o contexto RAG autorizado para sinalizar desvios de preço e SLA. O controle fica por conta do Red Team Autopilot (cinco ataques automatizados e nota de resiliência de A+ a F), do Kill-Switch por cabeçalho e de um ledger SHA-256 encadeado (prevHash → blockHash) com Tamper Test e Restore. A interface tem PT-BR e EN, suporte a teclado e ARIA e respeita preferência por movimento reduzido.',
+        en: 'The LLM Gateway offers a zero-config Sandbox mode and an optional Live API mode, with an OpenAI-compatible endpoint and a session-scoped API key protected through Web Crypto AES-GCM. After the model, the Post-LLM Grounding Check cross-checks numbers, dates and terms against the authorised RAG context to flag price and SLA drift. Controls are handled by Red Team Autopilot (five automated attacks and a resilience grade from A+ to F), a header Kill-Switch circuit breaker, and a SHA-256 hash-chained ledger (prevHash → blockHash) with Tamper Test and Restore. The interface ships in PT-BR and EN, with keyboard and ARIA support and reduced-motion respect.',
+      },
+      {
+        pt: 'Escopo: as heurísticas client-side existem para demonstração e referência. Em produção, o mesmo desenho exige guardrails no servidor, gestão de segredos em Vault ou KMS e ancoragem externa dos hashes.',
+        en: 'Scope: the client-side heuristics are for demonstration and reference only. In production, the same design requires server-side guardrails, secret management in Vault or KMS, and external anchoring of the hashes.',
+      },
+    ],
+    deliverables: [
+      {
+        pt: 'Pre-LLM Guardrail Engine em três camadas: injection, redação e política',
+        en: 'Three-layer Pre-LLM Guardrail Engine: injection, redaction and policy',
+      },
+      {
+        pt: 'Detecção de prompt injection e jailbreak',
+        en: 'Prompt-injection and jailbreak detection',
+      },
+      {
+        pt: 'Redação de PII e segredos — CPF validado, e-mail, telefone, cartão, JWT, sk-…, AIza…, ghp_…',
+        en: 'PII and secret redaction — validated CPF, email, phone, card, JWT, sk-…, AIza…, ghp_…',
+      },
+      {
+        pt: 'Política & FinOps — Strict, Balanced, Audit-Only · ALLOWED / REDACTED / BLOCKED · economia em tokens e USD a US$ 5 / 1M',
+        en: 'Policy & FinOps — Strict, Balanced, Audit-Only · ALLOWED / REDACTED / BLOCKED · token and USD savings at US$ 5 / 1M',
+      },
+      {
+        pt: 'LLM Gateway — Sandbox sem configuração e Live API OpenAI-compatível com chave de sessão via Web Crypto AES-GCM',
+        en: 'LLM Gateway — zero-config Sandbox and OpenAI-compatible Live API with a session key via Web Crypto AES-GCM',
+      },
+      {
+        pt: 'Grounding pós-LLM — números, datas e termos contra o contexto RAG autorizado, sinalizando desvios de preço e SLA',
+        en: 'Post-LLM grounding — numbers, dates and terms against authorised RAG context, flagging price and SLA drift',
+      },
+      {
+        pt: 'Red Team Autopilot — 5 ataques automatizados e nota de resiliência de A+ a F',
+        en: 'Red Team Autopilot — 5 automated attacks and a resilience grade from A+ to F',
+      },
+      {
+        pt: 'Kill-Switch por cabeçalho e ledger SHA-256 (prevHash → blockHash) com Tamper Test / Restore',
+        en: 'Header Kill-Switch and SHA-256 ledger (prevHash → blockHash) with Tamper Test / Restore',
+      },
+      {
+        pt: 'Acessibilidade e escopo — PT-BR / EN, teclado e ARIA, movimento reduzido; heurísticas client-side para demonstração',
+        en: 'Accessibility and scope — PT-BR / EN, keyboard and ARIA, reduced motion; client-side heuristics for demonstration',
+      },
+    ],
+    stack: [
+      'Single-File HTML/JS',
+      'Web Crypto API (SHA-256 & AES-GCM)',
+      'RAG Grounding',
+      'Red Team',
+      'PT-BR / EN',
+      'MIT',
+    ],
+    pendingLinks: ['demo', 'github'],
+    cover: {
+      preview: 'sentinel',
+      wordmark: { pt: 'Sentinel', en: 'Sentinel' },
+      line: { pt: 'AI Firewall · Governança LLM', en: 'LLM Firewall & Governance' },
+    },
+    blueprint: {
+      nodes: [
+        { id: 'entrada', col: 0, row: 0, label: { pt: 'Entrada do prompt', en: 'Prompt input' }, sub: { pt: 'Requisição do app', en: 'App request' } },
+        { id: 'injection', col: 0, row: 1, label: { pt: 'Injection & jailbreak', en: 'Injection & jailbreak' }, sub: { pt: 'Detecção', en: 'Detection' } },
+        { id: 'redacao', col: 0, row: 2, label: { pt: 'PII & segredos', en: 'PII & secrets' }, sub: { pt: 'CPF · JWT · chaves', en: 'CPF · JWT · keys' } },
+        { id: 'politica', col: 1, row: 0, label: { pt: 'Política & FinOps', en: 'Policy & FinOps' }, sub: { pt: 'Strict · Balanced · Audit-Only', en: 'Strict · Balanced · Audit-Only' } },
+        { id: 'gateway', col: 1, row: 1, accent: true, label: { pt: 'LLM Gateway', en: 'LLM Gateway' }, sub: { pt: 'Sandbox · Live API', en: 'Sandbox · Live API' } },
+        { id: 'ledger', col: 1, row: 2, label: { pt: 'Ledger SHA-256', en: 'SHA-256 ledger' }, sub: { pt: 'prevHash → blockHash', en: 'prevHash → blockHash' } },
+        { id: 'redteam', col: 2, row: 0, label: { pt: 'Red Team Autopilot', en: 'Red Team Autopilot' }, sub: { pt: 'Ataques automatizados', en: 'Automated attacks' } },
+        { id: 'grounding', col: 2, row: 1, label: { pt: 'Grounding (RAG)', en: 'Grounding (RAG)' }, sub: { pt: 'Números, datas, termos', en: 'Numbers, dates, terms' } },
+        { id: 'saida', col: 2, row: 2, label: { pt: 'Saída inspecionada', en: 'Inspected output' }, sub: { pt: 'ALLOWED · REDACTED · BLOCKED', en: 'ALLOWED · REDACTED · BLOCKED' } },
+      ],
+      edges: [
+        { from: 'entrada', to: 'injection' },
+        { from: 'injection', to: 'politica' },
+        { from: 'redacao', to: 'politica' },
+        { from: 'politica', to: 'gateway' },
+        { from: 'gateway', to: 'grounding' },
+        { from: 'grounding', to: 'saida' },
+        { from: 'gateway', to: 'ledger' },
+        { from: 'redteam', to: 'gateway' },
       ],
     },
   },

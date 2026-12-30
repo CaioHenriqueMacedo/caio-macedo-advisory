@@ -11,6 +11,7 @@ import {
 } from '@/src/data/portfolio'
 import type { Locale } from '@/src/lib/i18n'
 import { cn } from '@/lib/utils'
+import { SentinelBackdrop } from './SentinelCover'
 
 /* Technology marks (Simple Icons paths) for cases built on a recognisable platform. */
 const BRAND_MARKS: Record<CoverMark, string> = {
@@ -44,6 +45,8 @@ export function CaseCover({ item, locale, variant = 'full', className }: CaseCov
   const longWordmark = wordmark.length > 12
   const markPath = cover.mark ? BRAND_MARKS[cover.mark] : null
   const Glyph = cover.glyph ? GLYPHS[cover.glyph] : null
+  const isSentinel = cover.preview === 'sentinel'
+  const coverImage = cover.image
 
   return (
     <div
@@ -52,11 +55,13 @@ export function CaseCover({ item, locale, variant = 'full', className }: CaseCov
         className,
       )}
     >
-      {failed ? (
+      {isSentinel ? (
+        <SentinelBackdrop compact={thumb} />
+      ) : failed || !coverImage ? (
         <CoverPlate wordmark={wordmark} compact={thumb} />
       ) : (
         <Image
-          src={cover.image}
+          src={coverImage}
           alt=""
           aria-hidden
           fill
@@ -68,11 +73,21 @@ export function CaseCover({ item, locale, variant = 'full', className }: CaseCov
 
       <div
         aria-hidden
-        className="absolute inset-0 bg-gradient-to-r from-obsidian via-obsidian/80 to-obsidian/15"
+        className={cn(
+          'absolute inset-0 bg-gradient-to-r',
+          isSentinel
+            ? 'from-obsidian via-obsidian/70 to-obsidian/5'
+            : 'from-obsidian via-obsidian/80 to-obsidian/15',
+        )}
       />
       <div
         aria-hidden
-        className="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/10 to-obsidian/50"
+        className={cn(
+          'absolute inset-0 bg-gradient-to-t',
+          isSentinel
+            ? 'from-obsidian via-obsidian/20 to-obsidian/35'
+            : 'from-obsidian via-obsidian/10 to-obsidian/50',
+        )}
       />
       <span aria-hidden className="absolute left-0 top-0 h-1/3 w-[2px] bg-crimson" />
 

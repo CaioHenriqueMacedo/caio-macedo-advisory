@@ -134,7 +134,7 @@ const pt = {
   work: {
     label: 'Projetos',
     title: ['Trabalhos', 'selecionados.'],
-    lead: 'Sete casos entre operação corporativa, IA aplicada e produtos digitais. Casos sob NDA são apresentados em visão arquitetural.',
+    lead: 'Oito casos entre operação corporativa, IA aplicada e produtos digitais. Casos sob NDA são apresentados em visão arquitetural.',
     filterLabel: 'Filtrar casos por categoria',
     filters: [
       { id: 'todos', label: 'Todos' },
@@ -174,6 +174,8 @@ const pt = {
     blueprintPrefix: 'Blueprint de arquitetura do caso',
     editorialCredit: 'Fotografia editorial',
     demo: 'Ver demonstração',
+    github: 'GitHub',
+    linkPending: 'Link em breve',
     swipeHint: 'Deslize para explorar o blueprint',
     legend: [
       { label: 'Nó do sistema', kind: 'node' },
@@ -406,7 +408,7 @@ const en: typeof pt = {
   work: {
     label: 'Projects',
     title: ['Selected', 'works.'],
-    lead: 'Seven cases across corporate operations, applied AI and digital products. Cases under NDA are shown as an architecture overview.',
+    lead: 'Eight cases across corporate operations, applied AI and digital products. Cases under NDA are shown as an architecture overview.',
     filterLabel: 'Filter cases by category',
     filters: [
       { id: 'todos', label: 'All' },
@@ -446,6 +448,8 @@ const en: typeof pt = {
     blueprintPrefix: 'Architecture blueprint for case',
     editorialCredit: 'Editorial photograph',
     demo: 'View live demo',
+    github: 'GitHub',
+    linkPending: 'Link coming soon',
     swipeHint: 'Swipe to explore the blueprint',
     legend: [
       { label: 'System node', kind: 'node' },
